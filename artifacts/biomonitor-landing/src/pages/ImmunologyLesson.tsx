@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
@@ -1489,8 +1489,26 @@ const ExamPracticeQuestions = () => {
 
 const ImmunologyLesson = () => {
   const [, navigate] = useLocation();
-  const [selectedStage, setSelectedStage] = useState<number>(0);
-  const [visitedStages, setVisitedStages] = useState<Set<number>>(new Set([0]));
+  const [selectedStage, setSelectedStage] = useState<number>(() => {
+    try {
+      const mode = new URLSearchParams(window.location.search).get('mode');
+      if (mode === 'continue') {
+        const saved = localStorage.getItem('biomonitor-immunology-last-stage');
+        if (saved !== null) return Math.max(0, Math.min(parseInt(saved, 10), PATHWAY_STAGES.length - 1));
+      }
+    } catch {}
+    return 0;
+  });
+  const [visitedStages, setVisitedStages] = useState<Set<number>>(() => {
+    try {
+      const mode = new URLSearchParams(window.location.search).get('mode');
+      if (mode === 'continue') {
+        const saved = localStorage.getItem('biomonitor-immunology-visited-stages');
+        if (saved) return new Set(JSON.parse(saved) as number[]);
+      }
+    } catch {}
+    return new Set([0]);
+  });
   const [phagoCStep, setPhagoCStep] = useState(0);
   const [studentAnswer, setStudentAnswer] = useState('');
   const [showExample, setShowExample] = useState(false);
@@ -1518,6 +1536,28 @@ const ImmunologyLesson = () => {
     setSelectedStage(idx);
     setVisitedStages(prev => new Set([...prev, idx]));
   };
+
+  // Persist stage progress so the dashboard can offer "Continue" / "View Again"
+  useEffect(() => {
+    try { localStorage.setItem('biomonitor-immunology-last-stage', String(selectedStage)); } catch {}
+  }, [selectedStage]);
+
+  useEffect(() => {
+    try { localStorage.setItem('biomonitor-immunology-visited-stages', JSON.stringify([...visitedStages])); } catch {}
+  }, [visitedStages]);
+
+  // Auto-scroll to the pathway section when reopened in continue mode
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      if (new URLSearchParams(window.location.search).get('mode') === 'continue') {
+        timer = setTimeout(() => {
+          pathwayRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 500);
+      }
+    } catch {}
+    return () => { if (timer !== undefined) clearTimeout(timer); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const currentStage = PATHWAY_STAGES[selectedStage];
 
@@ -1597,11 +1637,16 @@ const ImmunologyLesson = () => {
                 size="lg"
                 className="rounded-full px-7 bg-gradient-to-r from-primary to-[hsl(191_95%_38%)] text-white shadow-md shadow-primary/20 hover:opacity-90 hover:scale-[1.02] transition-all"
                 onClick={() => {
-                  handleSelectStage(0);
+                  if (visitedStages.size <= 1 && !lessonComplete) handleSelectStage(0);
                   pathwayRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }}
               >
-                <PlayCircle className="mr-2 h-4 w-4" />Start Lesson
+                <PlayCircle className="mr-2 h-4 w-4" />
+                {lessonComplete
+                  ? 'Review Lesson'
+                  : visitedStages.size > 1
+                    ? 'Continue Lesson'
+                    : 'Start Lesson'}
               </Button>
               <Button
                 size="lg"

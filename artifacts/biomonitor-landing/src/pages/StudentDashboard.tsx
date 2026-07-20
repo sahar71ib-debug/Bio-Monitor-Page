@@ -1,10 +1,31 @@
+import { useState } from 'react';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { BookOpen, ArrowLeft, ChevronRight } from 'lucide-react';
+import { BookOpen, ArrowLeft, PlayCircle, RefreshCcw, CheckCircle2 } from 'lucide-react';
+
+function readLessonState() {
+  try {
+    const complete = localStorage.getItem('biomonitor-immunology-complete') === 'true';
+    const lastStageRaw = localStorage.getItem('biomonitor-immunology-last-stage');
+    const visitedRaw = localStorage.getItem('biomonitor-immunology-visited-stages');
+    const lastStage = lastStageRaw !== null ? parseInt(lastStageRaw, 10) : null;
+    const visitedSize = visitedRaw ? (JSON.parse(visitedRaw) as number[]).length : 0;
+    // "started" = student has visited at least 2 stages, or completed the lesson
+    const hasStarted = complete || (lastStage !== null && visitedSize > 1);
+    return { complete, hasStarted, lastStage: lastStage ?? 0, visitedSize };
+  } catch {
+    return { complete: false, hasStarted: false, lastStage: 0, visitedSize: 0 };
+  }
+}
 
 export default function StudentDashboard() {
   const [, navigate] = useLocation();
+  const [lesson] = useState(readLessonState);
+
+  const progressPct = lesson.complete
+    ? 100
+    : Math.round((lesson.visitedSize / 9) * 100);
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -48,22 +69,68 @@ export default function StudentDashboard() {
         <Card className="max-w-sm border border-border/60 shadow-sm">
           <CardHeader className="pb-3">
             <div className="flex items-center gap-3 mb-1">
-              <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
+              <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                 <BookOpen className="h-5 w-5 text-primary" />
               </div>
-              <CardTitle className="text-base font-semibold text-foreground leading-tight">
-                Immunology Lesson
-              </CardTitle>
+              <div className="flex-1 min-w-0">
+                <CardTitle className="text-base font-semibold text-foreground leading-tight">
+                  Immunology Lesson
+                </CardTitle>
+                {lesson.hasStarted && (
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    {lesson.complete ? 'Completed' : `${progressPct}% explored`}
+                  </p>
+                )}
+              </div>
+              {lesson.complete && (
+                <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+              )}
             </div>
+
+            {/* Progress bar — only when lesson has been started */}
+            {lesson.hasStarted && (
+              <div className="mt-2">
+                <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-500"
+                    style={{ width: `${progressPct}%` }}
+                  />
+                </div>
+              </div>
+            )}
           </CardHeader>
-          <CardContent className="pt-0">
-            <Button
-              className="w-full rounded-lg bg-gradient-to-r from-primary to-accent text-white font-semibold hover:opacity-90 transition-opacity gap-2"
-              onClick={() => navigate('/lessons/immunology')}
-            >
-              Open Lesson
-              <ChevronRight className="h-4 w-4" />
-            </Button>
+
+          <CardContent className="pt-0 space-y-2">
+            {lesson.hasStarted ? (
+              <>
+                {/* Continue — resumes at the last visited stage */}
+                <Button
+                  className="w-full rounded-lg bg-gradient-to-r from-primary to-accent text-white font-semibold hover:opacity-90 transition-opacity gap-2"
+                  onClick={() => navigate('/lessons/immunology?mode=continue')}
+                >
+                  <PlayCircle className="h-4 w-4" />
+                  Continue Lesson
+                </Button>
+
+                {/* View again — starts from stage 0, keeps saved score */}
+                <Button
+                  variant="outline"
+                  className="w-full rounded-lg border-border/60 text-foreground font-medium hover:bg-muted/50 gap-2"
+                  onClick={() => navigate('/lessons/immunology?mode=review')}
+                >
+                  <RefreshCcw className="h-4 w-4" />
+                  View Lesson Again
+                </Button>
+              </>
+            ) : (
+              <Button
+                className="w-full rounded-lg bg-gradient-to-r from-primary to-accent text-white font-semibold hover:opacity-90 transition-opacity gap-2"
+                onClick={() => navigate('/lessons/immunology')}
+              >
+                <PlayCircle className="h-4 w-4" />
+                Start Lesson
+              </Button>
+            )}
           </CardContent>
         </Card>
       </main>
