@@ -5,6 +5,7 @@ import { Route, Switch, Router as WouterRouter } from 'wouter';
 import LandingPage from '@/pages/LandingPage';
 import StudentDashboard from '@/pages/StudentDashboard';
 import ImmunologyLesson from '@/pages/ImmunologyLesson';
+import AITutorPage from '@/pages/AITutorPage';
 import NotFound from '@/pages/not-found';
 
 const queryClient = new QueryClient();
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/lessons/immunology" component={ImmunologyLesson} />
       {/* Alias without the plural so both spellings always work */}
       <Route path="/lesson/immunology" component={ImmunologyLesson} />
+      <Route path="/ai-tutor" component={AITutorPage} />
       <Route component={NotFound} />
     </Switch>
   );
