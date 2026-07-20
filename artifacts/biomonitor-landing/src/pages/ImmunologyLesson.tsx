@@ -1914,24 +1914,12 @@ const ImmunologyLesson = () => {
               <h2 className="font-display text-xl font-bold text-foreground">Innate vs. Specific Immunity</h2>
             </div>
             <div className="bg-white rounded-2xl border border-border/50 shadow-sm p-5 sm:p-6 mb-4">
-              <div className="overflow-x-auto mb-5">
-                <svg viewBox="0 0 560 160" className="w-full h-auto min-w-[420px]" fill="none">
-                  <line x1="30" y1="80" x2="530" y2="80" stroke="#E2E8F0" strokeWidth="2" />
-                  <path d="M 526,76 L 534,80 L 526,84" fill="#E2E8F0" />
-                  <text x="280" y="155" fontSize="10" fill="#94A3B8" textAnchor="middle" fontFamily="DM Sans, sans-serif">Time after infection →</text>
-                  <line x1="60" y1="30" x2="60" y2="140" stroke="#EF4444" strokeWidth="1.5" strokeDasharray="4 3" />
-                  <circle cx="60" cy="80" r="5" fill="#EF4444" />
-                  <rect x="24" y="18" width="72" height="14" rx="4" fill="#FEF2F2" stroke="#FECACA" strokeWidth="1" />
-                  <text x="60" y="28" fontSize="8" fill="#DC2626" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontWeight="600">Infection</text>
-                  <rect x="65" y="55" width="160" height="18" rx="5" fill="#FB923C" opacity="0.85" />
-                  <text x="145" y="68" fontSize="8.5" fill="white" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontWeight="600">Innate Response (minutes → days)</text>
-                  {['Rapid', 'Non-specific', 'Inflammation', 'Phagocytosis'].map((f, i) => (
-                    <text key={f} x={70 + i * 42} y={88} fontSize="7.5" fill="#EA580C" fontFamily="DM Sans, sans-serif">{f}</text>
-                  ))}
-                  <rect x="180" y="96" width="310" height="18" rx="5" fill="#1D4ED8" opacity="0.85" />
-                  <text x="335" y="109" fontSize="8.5" fill="white" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontWeight="600">Specific Response (days → weeks)</text>
-                  <text x="335" y="128" fontSize="7.5" fill="#1D4ED8" textAnchor="middle" fontFamily="DM Sans, sans-serif">B cells · T cells · Antibodies · Memory</text>
-                </svg>
+              <div className="flex justify-center mb-5">
+                <img
+                  src="/images/innate-vs-adaptive.png"
+                  alt="Comparison between innate and specific adaptive immune responses"
+                  className="w-full max-w-3xl rounded-xl shadow-md object-contain"
+                />
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="rounded-xl border border-orange-200 overflow-hidden">
