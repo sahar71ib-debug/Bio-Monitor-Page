@@ -1,0 +1,142 @@
+Requirements:
+
+1. Replace the current phagocytosis diagrams
+
+Remove the existing generic or inaccurate phagocytosis visuals from this section.
+
+Do not modify any other illustrations in the lesson.
+
+2. Show one stage at a time
+
+Create six clickable step buttons or tabs:
+
+- Step 1
+- Step 2
+- Step 3
+- Step 4
+- Step 5
+- Step 6
+
+When the student clicks a step:
+- Show only the corresponding stage from the uploaded image
+- Highlight the active step
+- Update the explanation below it
+- Keep the other stages hidden
+
+3. Crop the uploaded image into six equal horizontal sections
+
+The uploaded image is one wide image containing six stages from left to right.
+
+Use CSS cropping or background positioning to display each stage separately.
+
+Do not permanently edit or distort the source image.
+
+Each stage should:
+- Preserve its proportions
+- Stay clear and readable
+- Be centered
+- Use a consistent display size
+- Work on desktop and mobile
+- Avoid stretching or blurring
+
+4. Add these titles and explanations
+
+Step 1:
+Title: Recognition and Adhesion
+Explanation:
+“The phagocyte recognizes the pathogen through membrane receptors and adheres to its surface.”
+
+Step 2:
+Title: Engulfment
+Explanation:
+“The phagocyte extends pseudopods around the pathogen and encloses it.”
+
+Step 3:
+Title: Phagosome Formation
+Explanation:
+“The pathogen becomes enclosed inside a membrane-bound vesicle called a phagosome.”
+
+Step 4:
+Title: Fusion with Lysosome
+Explanation:
+“The phagosome fuses with a lysosome containing digestive enzymes, forming a phagolysosome.”
+
+Step 5:
+Title: Digestion
+Explanation:
+“Digestive enzymes break down the pathogen into small, harmless fragments.”
+
+Step 6:
+Title: Elimination
+Explanation:
+“Undigested residues are expelled from the phagocyte by exocytosis.”
+
+5. Add navigation controls
+
+Add:
+- Previous Step
+- Next Step
+- Replay Process
+
+Behavior:
+- Previous Step goes to the previous stage
+- Next Step goes to the next stage
+- Replay Process returns to Step 1
+- Disable Previous Step on Step 1
+- Disable Next Step on Step 6
+
+6. Add progress feedback
+
+Display:
+
+“Step X of 6”
+
+Add a horizontal progress bar that updates as the student moves through the stages.
+
+7. Add optional automatic playback
+
+Add a button:
+
+“Play Full Process”
+
+When clicked:
+- Automatically advance through the six stages
+- Use a short delay between stages
+- Stop after Step 6
+
+Add a Pause button during playback.
+
+8. Mobile layout
+
+On mobile:
+- Stack the stage image above the explanation
+- Keep buttons large enough to tap
+- Prevent horizontal overflow
+- Keep the cropped stage centered
+
+9. Accessibility
+
+Add meaningful alternative text for each stage, for example:
+
+“Phagocyte recognizing and adhering to a pathogen”
+
+“Phagocyte engulfing a pathogen”
+
+“Pathogen enclosed inside a phagosome”
+
+“Phagosome fusing with a lysosome”
+
+“Pathogen undergoing enzymatic digestion”
+
+“Phagocyte eliminating undigested residues”
+
+10. Technical requirements
+
+- Use React and TypeScript
+- Reuse the existing lesson component
+- Use local state only
+- Do not add a backend
+- Do not change the uploaded image
+- Do not create a new page
+- Make sure the image path works in Preview
+- Test all six steps, Previous, Next, Replay, Play, and Pause
