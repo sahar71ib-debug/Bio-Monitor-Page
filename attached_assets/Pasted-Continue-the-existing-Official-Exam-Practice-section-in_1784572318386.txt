@@ -1,0 +1,161 @@
+Continue the existing “Official Exam Practice” section in the Immunology lesson.
+
+Keep the demonstration graph exactly as it is and do not modify the graph section.
+
+Add the following content immediately after the graph.
+
+1. Add two separate official-style questions
+
+Question 1:
+“Using values from the graph, show that the secondary immune response is faster and more amplified than the primary immune response.”
+
+Display:
+- Action verb: Show that
+- Maximum score: 4 marks
+- Recommended time: 5 minutes
+
+Question 2:
+“Explain why the secondary immune response is faster and more amplified than the primary immune response.”
+
+Display:
+- Action verb: Explain
+- Maximum score: 2 marks
+- Recommended time: 3 minutes
+
+2. Add an “Understand the Question” guidance box
+
+For Question 1, display:
+“To show that a statement is correct, extract precise evidence from the document and use it to support each part of the statement.”
+
+Expected answer structure for Question 1:
+1. Indicate the latency period of the primary immune response.
+2. Indicate the latency period of the secondary immune response.
+3. Use both values to show that the secondary immune response is faster.
+4. Indicate the maximum antibody concentration during the primary immune response.
+5. Indicate the maximum antibody concentration during the secondary immune response.
+6. Use both values to show that the secondary immune response is more amplified.
+
+For Question 2, display:
+“To explain, identify the biological cause responsible for the observed result.”
+
+Expected scientific ideas for Question 2:
+- Specific memory lymphocytes were formed after the first exposure.
+- During the second exposure, these memory lymphocytes rapidly multiply and differentiate into effector cells.
+- This leads to faster and greater antibody production.
+
+3. Add two separate answer areas
+
+Create:
+- A text area titled “Answer to Question 1”
+- A text area titled “Answer to Question 2”
+
+Each answer area should include:
+- Placeholder text: “Write or paste your answer here…”
+- Live word count
+- Save Draft button
+- Clear Answer button
+
+Add one main button below both answer areas:
+- Submit My Answers
+
+Save drafts locally in the browser if possible.
+
+4. Add demonstration correction only
+
+Do not connect a real AI model yet.
+
+When the student clicks “Submit My Answers”, display a structured demonstration correction section.
+
+Use the following demonstration graph values:
+- Primary immune response latency period: 6 days
+- Secondary immune response latency period: 2 days
+- Maximum antibody concentration in the primary immune response: 40 a.u.
+- Maximum antibody concentration in the secondary immune response: 120 a.u.
+
+5. Correction rubric for Question 1
+
+Correct Question 1 out of 4 using these criteria:
+
+Criterion 1:
+Indicates that the latency period of the primary immune response is 6 days — 0.5 mark
+
+Criterion 2:
+Indicates that the latency period of the secondary immune response is 2 days — 0.5 mark
+
+Criterion 3:
+Uses both latency-period values to show that the secondary immune response is faster — 1 mark
+
+Criterion 4:
+Indicates that the maximum antibody concentration during the primary immune response is 40 a.u. — 0.5 mark
+
+Criterion 5:
+Indicates that the maximum antibody concentration during the secondary immune response is 120 a.u. — 0.5 mark
+
+Criterion 6:
+Uses both maximum-antibody values to show that the secondary immune response is more amplified — 1 mark
+
+Model answer for Question 1:
+“The latency period of the primary immune response is 6 days, whereas that of the secondary immune response is 2 days. Therefore, the secondary immune response is faster than the primary immune response. In addition, the maximum antibody concentration reaches 40 a.u. during the primary immune response and 120 a.u. during the secondary immune response. Therefore, the secondary immune response is more amplified than the primary immune response.”
+
+Important:
+Do not give full credit for general statements such as:
+“The secondary response is faster and more amplified.”
+The student must support the answer with numerical values from the graph.
+
+6. Correction rubric for Question 2
+
+Correct Question 2 out of 2 using these criteria:
+
+Criterion 1:
+Mentions the presence of specific memory lymphocytes formed after the first exposure — 1 mark
+
+Criterion 2:
+Explains that these memory lymphocytes rapidly multiply and differentiate into effector cells during the second exposure, causing faster and greater antibody production — 1 mark
+
+Model answer for Question 2:
+“The secondary immune response is faster and more amplified because specific memory lymphocytes were formed during the first exposure to the antigen. During the second exposure, these memory lymphocytes rapidly multiply and differentiate into effector cells, resulting in faster and greater antibody production.”
+
+7. Display the correction results clearly
+
+After submission, display:
+
+- Question 1 score out of 4
+- Question 2 score out of 2
+- Total score out of 6
+- Values correctly extracted from the graph
+- Missing numerical evidence
+- Scientific explanation achieved or missing
+- Improved answer for each question
+
+Organize the result into cards:
+- Your Score
+- What You Did Well
+- What Is Missing
+- Action Verb Check
+- Improved Answer
+- Next Recommendation
+
+Add this label clearly:
+“Demonstration correction — real AI correction will be connected later.”
+
+8. Add follow-up buttons
+
+At the bottom of the correction section, add:
+- Improve My Answer
+- Try Another Question
+- Return to Lesson
+- View Progress
+
+The “Improve My Answer” button should reopen the answer areas without deleting the original response.
+
+9. Keep the same design style
+
+Maintain:
+- blue, teal, soft green, and white
+- rounded cards
+- soft shadows
+- professional scientific appearance
+- clean typography
+- responsive design for desktop and mobile
+
+Do not change the rest of the lesson.

@@ -12,7 +12,7 @@ import {
   FlaskConical, Zap, Droplets, Target, ShieldCheck, Shield,
   RefreshCw, ChevronLeft, FileText, Lightbulb, Save, Eye, Info,
   Activity, Brain, BookMarked, Bug, XCircle, RotateCcw, Trophy, X,
-  GraduationCap, Award, ListChecks, ArrowRight,
+  GraduationCap, Award, ListChecks, ArrowRight, Sparkles,
 } from 'lucide-react';
 
 /* ─────────────────── PATHWAY DATA ─────────────────── */
@@ -858,6 +858,626 @@ const QuizSection = ({ onContinue }: { onContinue?: () => void }) => {
   );
 };
 
+/* ─────────────────── EXAM PRACTICE CRITERIA & COMPONENT ─────────────────── */
+
+const Q1_CRITERIA: { id: number; marks: number; text: string; check: (t: string) => boolean }[] = [
+  {
+    id: 0, marks: 0.5,
+    text: 'Indicates the latency period of the primary immune response is 6 days',
+    check: t => /\b6\b/.test(t) && /primary|first|latency/.test(t),
+  },
+  {
+    id: 1, marks: 0.5,
+    text: 'Indicates the latency period of the secondary immune response is 2 days',
+    check: t => /\b2\b/.test(t) && /secondary|second|latency/.test(t),
+  },
+  {
+    id: 2, marks: 1.0,
+    text: 'Uses both latency values to show the secondary response is faster',
+    check: t => /\b6\b/.test(t) && /\b2\b/.test(t) && /faster|shorter|less|quicker|more rapid/.test(t),
+  },
+  {
+    id: 3, marks: 0.5,
+    text: 'Indicates maximum antibody concentration during the primary response (40 a.u.)',
+    check: t => /\b40\b/.test(t) && /primary|first|peak|maximum|concentration|a\.u/.test(t),
+  },
+  {
+    id: 4, marks: 0.5,
+    text: 'Indicates maximum antibody concentration during the secondary response (120 a.u.)',
+    check: t => /\b120\b/.test(t) && /secondary|second|peak|maximum|concentration|a\.u/.test(t),
+  },
+  {
+    id: 5, marks: 1.0,
+    text: 'Uses both concentration values to show the secondary response is more amplified',
+    check: t => /\b40\b/.test(t) && /\b120\b/.test(t) && /amplified|higher|greater|more|stronger|larger|intense/.test(t),
+  },
+];
+
+const Q2_CRITERIA: { id: number; marks: number; text: string; check: (t: string) => boolean }[] = [
+  {
+    id: 0, marks: 1.0,
+    text: 'Mentions specific memory lymphocytes formed after the first exposure',
+    check: t => /memory/.test(t) && /first|primary|form|previous|produc/.test(t),
+  },
+  {
+    id: 1, marks: 1.0,
+    text: 'Explains memory lymphocytes rapidly multiply and differentiate into effector cells during the second exposure',
+    check: t => /memory/.test(t) && /multipl|differentiat|proliferat|effector|second|rapid|quick/.test(t),
+  },
+];
+
+const Q1_MODEL_ANSWER = `The latency period of the primary immune response is 6 days, whereas that of the secondary immune response is 2 days. Therefore, the secondary immune response is faster than the primary immune response. In addition, the maximum antibody concentration reaches 40 a.u. during the primary immune response and 120 a.u. during the secondary immune response. Therefore, the secondary immune response is more amplified than the primary immune response.`;
+
+const Q2_MODEL_ANSWER = `The secondary immune response is faster and more amplified because specific memory lymphocytes were formed during the first exposure to the antigen. During the second exposure, these memory lymphocytes rapidly multiply and differentiate into effector cells, resulting in faster and greater antibody production.`;
+
+const ExamPracticeQuestions = () => {
+  const [answer1, setAnswer1] = useState<string>(() => {
+    try { return localStorage.getItem('biomonitor-exam-q1-draft') ?? ''; } catch { return ''; }
+  });
+  const [answer2, setAnswer2] = useState<string>(() => {
+    try { return localStorage.getItem('biomonitor-exam-q2-draft') ?? ''; } catch { return ''; }
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const [improving, setImproving] = useState(false);
+  const [showGuidance1, setShowGuidance1] = useState(true);
+  const [showGuidance2, setShowGuidance2] = useState(true);
+  const [savedNotice1, setSavedNotice1] = useState(false);
+  const [savedNotice2, setSavedNotice2] = useState(false);
+  const [scores, setScores] = useState<{
+    q1: { achieved: boolean[]; total: number };
+    q2: { achieved: boolean[]; total: number };
+  } | null>(null);
+
+  const wc = (text: string) => (text.trim() ? text.trim().split(/\s+/).length : 0);
+
+  const saveDraft = (q: 1 | 2) => {
+    try {
+      if (q === 1) {
+        localStorage.setItem('biomonitor-exam-q1-draft', answer1);
+        setSavedNotice1(true);
+        setTimeout(() => setSavedNotice1(false), 2200);
+      } else {
+        localStorage.setItem('biomonitor-exam-q2-draft', answer2);
+        setSavedNotice2(true);
+        setTimeout(() => setSavedNotice2(false), 2200);
+      }
+    } catch {}
+  };
+
+  const handleSubmit = () => {
+    if (!answer1.trim() && !answer2.trim()) return;
+    const t1 = answer1.toLowerCase();
+    const t2 = answer2.toLowerCase();
+    const q1achieved = Q1_CRITERIA.map(c => c.check(t1));
+    const q1total = Q1_CRITERIA.reduce((sum, c, i) => sum + (q1achieved[i] ? c.marks : 0), 0);
+    const q2achieved = Q2_CRITERIA.map(c => c.check(t2));
+    const q2total = Q2_CRITERIA.reduce((sum, c, i) => sum + (q2achieved[i] ? c.marks : 0), 0);
+    setScores({ q1: { achieved: q1achieved, total: q1total }, q2: { achieved: q2achieved, total: q2total } });
+    setSubmitted(true);
+    setImproving(false);
+  };
+
+  const handleImprove = () => setImproving(true);
+
+  const handleNewAttempt = () => {
+    setSubmitted(false);
+    setImproving(false);
+    setScores(null);
+    setAnswer1('');
+    setAnswer2('');
+    try {
+      localStorage.removeItem('biomonitor-exam-q1-draft');
+      localStorage.removeItem('biomonitor-exam-q2-draft');
+    } catch {}
+  };
+
+  const showAnswerAreas = !submitted || improving;
+  const totalScore = scores ? Math.round((scores.q1.total + scores.q2.total) * 10) / 10 : 0;
+  const totalPct = scores ? Math.round(((scores.q1.total + scores.q2.total) / 6) * 100) : 0;
+
+  const q1WellItems = scores ? Q1_CRITERIA.filter((_, i) => scores.q1.achieved[i]) : [];
+  const q1MissingItems = scores ? Q1_CRITERIA.filter((_, i) => !scores.q1.achieved[i]) : [];
+  const q2WellItems = scores ? Q2_CRITERIA.filter((_, i) => scores.q2.achieved[i]) : [];
+  const q2MissingItems = scores ? Q2_CRITERIA.filter((_, i) => !scores.q2.achieved[i]) : [];
+
+  const q1ActionVerbOk = scores
+    ? (scores.q1.achieved[0] || scores.q1.achieved[3]) && (scores.q1.achieved[1] || scores.q1.achieved[4])
+    : false;
+  const q2ActionVerbOk = scores ? scores.q2.achieved[0] : false;
+
+  const getRecommendation = () => {
+    if (totalScore >= 5) return { text: 'Excellent performance. You are ready to move to the next lesson topic.', color: '#059669', bg: '#F0FDF4', border: '#A7F3D0' };
+    if (totalScore >= 3) return { text: 'Good progress. Review the missing criteria, focus on using numerical values from the graph, and try again.', color: '#0369A1', bg: '#F0F9FF', border: '#BAE6FD' };
+    return { text: 'Review the sections on immunological memory and the graph before retrying. Focus on including specific values from the document in your answer.', color: '#B45309', bg: '#FFFBEB', border: '#FDE68A' };
+  };
+
+  return (
+    <div className="space-y-5 mt-6">
+
+      {/* ── Q1 Card ── */}
+      <div className="rounded-2xl border border-border/50 bg-white shadow-sm overflow-hidden">
+        <div className="px-5 py-4 border-b border-border/30 bg-gradient-to-r from-primary/5 to-accent/5 flex flex-wrap items-start gap-3">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary/10 mt-0.5">
+            <span className="text-xs font-bold text-primary">Q1</span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 mb-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">Action verb: Show that</span>
+              <span className="text-[10px] font-semibold text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-full">4 marks · 5 min</span>
+            </div>
+            <p className="text-sm font-semibold text-foreground leading-snug">Show, by referring to the graph, that the secondary immune response is faster and more amplified than the primary immune response.</p>
+          </div>
+        </div>
+        {/* Q1 Guidance toggle */}
+        <button
+          onClick={() => setShowGuidance1(g => !g)}
+          className="w-full flex items-center justify-between px-5 py-3 text-left hover:bg-muted/30 transition-colors border-b border-border/20"
+        >
+          <div className="flex items-center gap-2">
+            <Lightbulb className="h-3.5 w-3.5 text-amber-600" />
+            <span className="text-xs font-semibold text-amber-700">Understand the Question</span>
+          </div>
+          <ChevronRight className={`h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 ${showGuidance1 ? 'rotate-90' : ''}`} />
+        </button>
+        <AnimatePresence>
+          {showGuidance1 && (
+            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} className="overflow-hidden">
+              <div className="px-5 py-4 bg-amber-50/60 border-b border-amber-100/60">
+                <p className="text-xs text-amber-900 leading-relaxed mb-3 italic">
+                  To show that a statement is correct, extract precise evidence from the document and use it to support each part of the statement.
+                </p>
+                <p className="text-[10px] font-bold text-amber-800 uppercase tracking-wide mb-2.5">Expected answer structure</p>
+                <ol className="space-y-1.5">
+                  {[
+                    'Indicate the latency period of the primary immune response.',
+                    'Indicate the latency period of the secondary immune response.',
+                    'Use both values to show that the secondary immune response is faster.',
+                    'Indicate the maximum antibody concentration during the primary immune response.',
+                    'Indicate the maximum antibody concentration during the secondary immune response.',
+                    'Use both values to show that the secondary immune response is more amplified.',
+                  ].map((step, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white text-[9px] font-bold mt-0.5">{i + 1}</span>
+                      <span className="text-xs text-amber-900 leading-snug">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* ── Q2 Card ── */}
+      <div className="rounded-2xl border border-border/50 bg-white shadow-sm overflow-hidden">
+        <div className="px-5 py-4 border-b border-border/30 bg-gradient-to-r from-secondary/5 to-accent/5 flex flex-wrap items-start gap-3">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-secondary/10 mt-0.5">
+            <span className="text-xs font-bold text-secondary">Q2</span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 mb-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-secondary/10 text-secondary border border-secondary/20">Action verb: Explain</span>
+              <span className="text-[10px] font-semibold text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-full">2 marks · 3 min</span>
+            </div>
+            <p className="text-sm font-semibold text-foreground leading-snug">Explain why the secondary immune response is faster and more amplified than the primary immune response.</p>
+          </div>
+        </div>
+        {/* Q2 Guidance toggle */}
+        <button
+          onClick={() => setShowGuidance2(g => !g)}
+          className="w-full flex items-center justify-between px-5 py-3 text-left hover:bg-muted/30 transition-colors"
+        >
+          <div className="flex items-center gap-2">
+            <Lightbulb className="h-3.5 w-3.5 text-amber-600" />
+            <span className="text-xs font-semibold text-amber-700">Understand the Question</span>
+          </div>
+          <ChevronRight className={`h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 ${showGuidance2 ? 'rotate-90' : ''}`} />
+        </button>
+        <AnimatePresence>
+          {showGuidance2 && (
+            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} className="overflow-hidden">
+              <div className="px-5 py-4 bg-amber-50/60">
+                <p className="text-xs text-amber-900 leading-relaxed mb-3 italic">
+                  To explain, identify the biological cause responsible for the observed result.
+                </p>
+                <p className="text-[10px] font-bold text-amber-800 uppercase tracking-wide mb-2.5">Expected scientific ideas</p>
+                <ul className="space-y-1.5">
+                  {[
+                    'Specific memory lymphocytes were formed after the first exposure.',
+                    'During the second exposure, these memory lymphocytes rapidly multiply and differentiate into effector cells.',
+                    'This leads to a faster and more amplified immune response.',
+                  ].map((idea, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <div className="h-1.5 w-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
+                      <span className="text-xs text-amber-900 leading-snug">{idea}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* ── Answer Areas ── */}
+      <AnimatePresence>
+        {showAnswerAreas && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28 }}
+            className="space-y-4"
+          >
+            {/* Answer 1 */}
+            <div className="rounded-2xl border border-border/50 bg-white shadow-sm overflow-hidden">
+              <div className="px-5 py-3 border-b border-border/30 bg-primary/3 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <FileText className="h-4 w-4 text-primary" />
+                  <span className="text-sm font-semibold text-primary">Answer to Question 1</span>
+                </div>
+                <span className="text-xs text-muted-foreground tabular-nums">{wc(answer1)} word{wc(answer1) !== 1 ? 's' : ''}</span>
+              </div>
+              <div className="p-4">
+                <Textarea
+                  value={answer1}
+                  onChange={e => setAnswer1(e.target.value)}
+                  placeholder="Write or paste your answer here…"
+                  className="min-h-[130px] text-sm resize-none border-border/50 focus:border-primary/50 rounded-xl"
+                />
+                <div className="flex items-center gap-2 mt-3 flex-wrap">
+                  <Button size="sm" variant="outline" className="rounded-full text-xs border-primary/30 text-primary hover:bg-primary/5" onClick={() => saveDraft(1)}>
+                    <Save className="mr-1.5 h-3 w-3" />{savedNotice1 ? 'Saved ✓' : 'Save Draft'}
+                  </Button>
+                  <Button size="sm" variant="outline" className="rounded-full text-xs text-muted-foreground hover:text-foreground" onClick={() => setAnswer1('')}>
+                    <X className="mr-1.5 h-3 w-3" />Clear Answer
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Answer 2 */}
+            <div className="rounded-2xl border border-border/50 bg-white shadow-sm overflow-hidden">
+              <div className="px-5 py-3 border-b border-border/30 bg-secondary/5 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <FileText className="h-4 w-4 text-secondary" />
+                  <span className="text-sm font-semibold text-secondary">Answer to Question 2</span>
+                </div>
+                <span className="text-xs text-muted-foreground tabular-nums">{wc(answer2)} word{wc(answer2) !== 1 ? 's' : ''}</span>
+              </div>
+              <div className="p-4">
+                <Textarea
+                  value={answer2}
+                  onChange={e => setAnswer2(e.target.value)}
+                  placeholder="Write or paste your answer here…"
+                  className="min-h-[110px] text-sm resize-none border-border/50 focus:border-secondary/50 rounded-xl"
+                />
+                <div className="flex items-center gap-2 mt-3 flex-wrap">
+                  <Button size="sm" variant="outline" className="rounded-full text-xs border-secondary/30 text-secondary hover:bg-secondary/5" onClick={() => saveDraft(2)}>
+                    <Save className="mr-1.5 h-3 w-3" />{savedNotice2 ? 'Saved ✓' : 'Save Draft'}
+                  </Button>
+                  <Button size="sm" variant="outline" className="rounded-full text-xs text-muted-foreground hover:text-foreground" onClick={() => setAnswer2('')}>
+                    <X className="mr-1.5 h-3 w-3" />Clear Answer
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Submit */}
+            <div className="flex items-center justify-between flex-wrap gap-3 pt-1">
+              <p className="text-xs text-muted-foreground leading-snug max-w-sm">Answer one or both questions before submitting for demonstration correction.</p>
+              <Button
+                onClick={handleSubmit}
+                disabled={!answer1.trim() && !answer2.trim()}
+                className="rounded-full px-6 bg-gradient-to-r from-primary to-[hsl(191_95%_38%)] text-white shadow-md hover:opacity-90 disabled:opacity-40"
+              >
+                <CheckCircle2 className="mr-2 h-4 w-4" />Submit My Answers
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ── Correction Section ── */}
+      <AnimatePresence>
+        {submitted && !improving && scores && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+            className="space-y-4"
+          >
+            {/* Demo label */}
+            <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl border border-amber-300 bg-amber-50">
+              <Info className="h-4 w-4 text-amber-700 shrink-0" />
+              <p className="text-xs font-semibold text-amber-800">Demonstration correction — real AI correction will be connected later.</p>
+            </div>
+
+            {/* Score overview */}
+            <div className="rounded-2xl border border-border/50 bg-white shadow-sm overflow-hidden">
+              <div className="px-5 py-4 border-b border-border/30 bg-gradient-to-r from-primary/5 to-accent/5 flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
+                  <Trophy className="h-5 w-5 text-primary" />
+                </div>
+                <div>
+                  <h4 className="font-display text-sm font-bold text-foreground">Your Score</h4>
+                  <p className="text-xs text-muted-foreground">Demonstration correction based on keyword detection</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-3 divide-x divide-border/30">
+                {[
+                  { label: 'Question 1', value: `${scores.q1.total} / 4`, color: '#1D4ED8' },
+                  { label: 'Question 2', value: `${scores.q2.total} / 2`, color: '#0D9488' },
+                  { label: 'Total', value: `${totalScore} / 6`, color: totalPct >= 83 ? '#059669' : totalPct >= 50 ? '#0369A1' : '#B45309' },
+                ].map(s => (
+                  <div key={s.label} className="px-4 py-4 text-center">
+                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">{s.label}</p>
+                    <p className="font-display text-2xl font-bold" style={{ color: s.color }}>{s.value}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="px-5 pb-4 pt-1">
+                <div className="flex justify-between text-xs font-semibold mb-1.5 text-muted-foreground">
+                  <span>Overall</span><span>{totalPct}%</span>
+                </div>
+                <div className="h-2.5 rounded-full bg-muted overflow-hidden">
+                  <motion.div
+                    className="h-full rounded-full bg-gradient-to-r from-primary to-[hsl(191_95%_38%)]"
+                    initial={{ width: 0 }}
+                    animate={{ width: `${totalPct}%` }}
+                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Q1 rubric */}
+            <div className="rounded-2xl border border-border/50 bg-white shadow-sm overflow-hidden">
+              <div className="px-5 py-3 border-b border-border/30 bg-primary/3 flex items-center justify-between">
+                <span className="text-sm font-bold text-primary">Question 1 Rubric — {scores.q1.total} / 4</span>
+                <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">Show that</span>
+              </div>
+              <div className="divide-y divide-border/20">
+                {Q1_CRITERIA.map((c, i) => (
+                  <div key={c.id} className={`px-5 py-3 flex items-start gap-3 ${scores.q1.achieved[i] ? 'bg-emerald-50/50' : ''}`}>
+                    <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full mt-0.5 ${scores.q1.achieved[i] ? 'bg-emerald-500' : 'bg-muted border border-border/60'}`}>
+                      {scores.q1.achieved[i]
+                        ? <CheckCircle2 className="h-3 w-3 text-white" />
+                        : <XCircle className="h-3 w-3 text-muted-foreground" />}
+                    </div>
+                    <p className="flex-1 text-xs text-foreground/80 leading-snug">{c.text}</p>
+                    <span className={`text-xs font-bold shrink-0 tabular-nums ${scores.q1.achieved[i] ? 'text-emerald-600' : 'text-muted-foreground'}`}>
+                      {scores.q1.achieved[i] ? `+${c.marks}` : `0 / ${c.marks}`}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Q2 rubric */}
+            <div className="rounded-2xl border border-border/50 bg-white shadow-sm overflow-hidden">
+              <div className="px-5 py-3 border-b border-border/30 bg-secondary/5 flex items-center justify-between">
+                <span className="text-sm font-bold text-secondary">Question 2 Rubric — {scores.q2.total} / 2</span>
+                <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">Explain</span>
+              </div>
+              <div className="divide-y divide-border/20">
+                {Q2_CRITERIA.map((c, i) => (
+                  <div key={c.id} className={`px-5 py-3 flex items-start gap-3 ${scores.q2.achieved[i] ? 'bg-emerald-50/50' : ''}`}>
+                    <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full mt-0.5 ${scores.q2.achieved[i] ? 'bg-emerald-500' : 'bg-muted border border-border/60'}`}>
+                      {scores.q2.achieved[i]
+                        ? <CheckCircle2 className="h-3 w-3 text-white" />
+                        : <XCircle className="h-3 w-3 text-muted-foreground" />}
+                    </div>
+                    <p className="flex-1 text-xs text-foreground/80 leading-snug">{c.text}</p>
+                    <span className={`text-xs font-bold shrink-0 tabular-nums ${scores.q2.achieved[i] ? 'text-emerald-600' : 'text-muted-foreground'}`}>
+                      {scores.q2.achieved[i] ? `+${c.marks}` : `0 / ${c.marks}`}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Analysis cards 2×2 grid */}
+            <div className="grid sm:grid-cols-2 gap-4">
+
+              {/* What You Did Well */}
+              <div className="rounded-2xl border border-emerald-200 bg-white shadow-sm overflow-hidden">
+                <div className="px-4 py-3 border-b border-emerald-100 bg-emerald-50 flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <span className="text-sm font-bold text-emerald-800">What You Did Well</span>
+                </div>
+                <div className="p-4">
+                  {(q1WellItems.length + q2WellItems.length) === 0 ? (
+                    <p className="text-xs text-muted-foreground italic">No criteria achieved yet — use the guidance to structure your answer.</p>
+                  ) : (
+                    <ul className="space-y-2">
+                      {q1WellItems.map(c => (
+                        <li key={`q1-${c.id}`} className="flex items-start gap-2">
+                          <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
+                          <span className="text-xs text-foreground/80 leading-snug">{c.text}</span>
+                        </li>
+                      ))}
+                      {q2WellItems.map(c => (
+                        <li key={`q2-${c.id}`} className="flex items-start gap-2">
+                          <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
+                          <span className="text-xs text-foreground/80 leading-snug">{c.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+
+              {/* What Is Missing */}
+              <div className="rounded-2xl border border-red-200 bg-white shadow-sm overflow-hidden">
+                <div className="px-4 py-3 border-b border-red-100 bg-red-50 flex items-center gap-2">
+                  <XCircle className="h-4 w-4 text-red-500" />
+                  <span className="text-sm font-bold text-red-700">What Is Missing</span>
+                </div>
+                <div className="p-4">
+                  {(q1MissingItems.length + q2MissingItems.length) === 0 ? (
+                    <p className="text-xs text-emerald-700 font-semibold">All criteria achieved — excellent work!</p>
+                  ) : (
+                    <ul className="space-y-2">
+                      {q1MissingItems.map(c => (
+                        <li key={`q1-${c.id}`} className="flex items-start gap-2">
+                          <div className="h-1.5 w-1.5 rounded-full bg-red-400 mt-1.5 shrink-0" />
+                          <span className="text-xs text-foreground/80 leading-snug">{c.text}</span>
+                        </li>
+                      ))}
+                      {q2MissingItems.map(c => (
+                        <li key={`q2-${c.id}`} className="flex items-start gap-2">
+                          <div className="h-1.5 w-1.5 rounded-full bg-red-400 mt-1.5 shrink-0" />
+                          <span className="text-xs text-foreground/80 leading-snug">{c.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+
+              {/* Values correctly extracted */}
+              <div className="rounded-2xl border border-sky-200 bg-white shadow-sm overflow-hidden">
+                <div className="px-4 py-3 border-b border-sky-100 bg-sky-50 flex items-center gap-2">
+                  <BarChart2 className="h-4 w-4 text-sky-600" />
+                  <span className="text-sm font-bold text-sky-800">Values Extracted from Graph</span>
+                </div>
+                <div className="p-4 space-y-2">
+                  {[
+                    { label: 'Primary latency: 6 days', achieved: scores.q1.achieved[0] },
+                    { label: 'Secondary latency: 2 days', achieved: scores.q1.achieved[1] },
+                    { label: 'Primary peak: 40 a.u.', achieved: scores.q1.achieved[3] },
+                    { label: 'Secondary peak: 120 a.u.', achieved: scores.q1.achieved[4] },
+                  ].map(v => (
+                    <div key={v.label} className="flex items-center gap-2.5">
+                      {v.achieved
+                        ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                        : <XCircle className="h-3.5 w-3.5 text-red-400 shrink-0" />}
+                      <span className={`text-xs leading-snug ${v.achieved ? 'text-emerald-700 font-semibold' : 'text-muted-foreground line-through'}`}>{v.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Verb Check */}
+              <div className="rounded-2xl border border-amber-200 bg-white shadow-sm overflow-hidden">
+                <div className="px-4 py-3 border-b border-amber-100 bg-amber-50 flex items-center gap-2">
+                  <Lightbulb className="h-4 w-4 text-amber-600" />
+                  <span className="text-sm font-bold text-amber-800">Action Verb Check</span>
+                </div>
+                <div className="p-4 space-y-3.5">
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      {q1ActionVerbOk
+                        ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                        : <XCircle className="h-3.5 w-3.5 text-red-400 shrink-0" />}
+                      <span className="text-xs font-bold text-foreground">Q1 — "Show that"</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-snug ml-5.5">
+                      {q1ActionVerbOk
+                        ? 'Numerical values from the graph were used to support the statement. ✓'
+                        : '"Show that" requires precise data from the graph. Include: 6 days, 2 days, 40 a.u., 120 a.u. General statements such as "the secondary response is faster" are insufficient.'}
+                    </p>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      {q2ActionVerbOk
+                        ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                        : <XCircle className="h-3.5 w-3.5 text-red-400 shrink-0" />}
+                      <span className="text-xs font-bold text-foreground">Q2 — "Explain"</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-snug ml-5.5">
+                      {q2ActionVerbOk
+                        ? 'The biological cause was identified (memory lymphocytes). ✓'
+                        : '"Explain" requires identifying the biological cause. Mention memory lymphocytes formed during the first exposure.'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Improved Answers */}
+            <div className="rounded-2xl border border-border/50 bg-white shadow-sm overflow-hidden">
+              <div className="px-5 py-3 border-b border-border/30 bg-gradient-to-r from-primary/5 to-secondary/5 flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-primary" />
+                <span className="text-sm font-bold text-foreground">Improved Answer</span>
+                <span className="ml-auto text-xs text-muted-foreground">Model answers based on curriculum criteria</span>
+              </div>
+              <div className="p-5 space-y-5">
+                <div>
+                  <p className="text-xs font-bold text-primary uppercase tracking-wide mb-2">Question 1 — Model Answer (4 / 4)</p>
+                  <div className="rounded-xl border border-primary/20 bg-primary/3 p-4">
+                    <p className="text-sm text-foreground/85 leading-relaxed">{Q1_MODEL_ANSWER}</p>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-secondary uppercase tracking-wide mb-2">Question 2 — Model Answer (2 / 2)</p>
+                  <div className="rounded-xl border border-secondary/20 bg-secondary/5 p-4">
+                    <p className="text-sm text-foreground/85 leading-relaxed">{Q2_MODEL_ANSWER}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Next Recommendation */}
+            {(() => {
+              const rec = getRecommendation();
+              return (
+                <div className="rounded-xl border p-4 flex items-start gap-3" style={{ background: rec.bg, borderColor: rec.border }}>
+                  <ArrowRight className="h-4 w-4 shrink-0 mt-0.5" style={{ color: rec.color }} />
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wide mb-0.5" style={{ color: rec.color }}>Next Recommendation</p>
+                    <p className="text-sm font-semibold leading-snug" style={{ color: rec.color }}>{rec.text}</p>
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* Follow-up buttons */}
+            <div className="flex flex-wrap gap-2.5 pt-2 border-t border-border/30">
+              <Button
+                size="sm"
+                className="rounded-full text-xs bg-primary text-white hover:opacity-90"
+                onClick={handleImprove}
+              >
+                <RefreshCw className="mr-1.5 h-3.5 w-3.5" />Improve My Answer
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                className="rounded-full text-xs"
+                onClick={handleNewAttempt}
+              >
+                <RotateCcw className="mr-1.5 h-3.5 w-3.5" />Try Another Question
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                className="rounded-full text-xs"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              >
+                <ArrowLeft className="mr-1.5 h-3.5 w-3.5" />Return to Lesson
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                className="rounded-full text-xs"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              >
+                <BarChart2 className="mr-1.5 h-3.5 w-3.5" />View Progress
+              </Button>
+            </div>
+
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+    </div>
+  );
+};
+
 /* ─────────────────── MAIN PAGE ─────────────────── */
 
 const ImmunologyLesson = () => {
@@ -1676,18 +2296,7 @@ const ImmunologyLesson = () => {
                   </div>
                 </div>
 
-                {/* Placeholder for the exam question input (coming soon) */}
-                <div className="rounded-xl border-2 border-dashed border-primary/25 bg-primary/3 p-6 flex flex-col items-center gap-3 text-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10">
-                    <GraduationCap className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-foreground text-sm mb-1">Official Exam Question</p>
-                    <p className="text-xs text-muted-foreground leading-relaxed max-w-md">
-                      The interactive exam question with AI-powered correction and official scoring criteria will be available in the full platform. The graph above is a demonstration of the scientific document you will analyse.
-                    </p>
-                  </div>
-                </div>
+                <ExamPracticeQuestions />
               </div>
             </div>
           </motion.section>
