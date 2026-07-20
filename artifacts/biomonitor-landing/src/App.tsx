@@ -3,6 +3,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 import LandingPage from '@/pages/LandingPage';
+import StudentDashboard from '@/pages/StudentDashboard';
 import ImmunologyLesson from '@/pages/ImmunologyLesson';
 import NotFound from '@/pages/not-found';
 
@@ -12,6 +13,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={LandingPage} />
+      <Route path="/dashboard" component={StudentDashboard} />
       <Route path="/lessons/immunology" component={ImmunologyLesson} />
       <Route component={NotFound} />
     </Switch>

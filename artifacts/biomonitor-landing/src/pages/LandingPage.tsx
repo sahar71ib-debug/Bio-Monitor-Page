@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'wouter';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -38,6 +39,7 @@ const slideRight: Variants = {
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [, navigate] = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -90,7 +92,7 @@ const Navbar = () => {
           <div className="flex items-center gap-3">
             <Button
               className="hidden sm:flex rounded-full px-6 bg-gradient-to-r from-primary to-accent text-white font-semibold shadow-lg shadow-primary/25 hover:opacity-90 hover:scale-105 transition-all"
-              onClick={() => document.querySelector('#cta')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => navigate('/dashboard')}
             >
               Start Learning
             </Button>
@@ -131,7 +133,7 @@ const Navbar = () => {
                 className="mt-4 rounded-full bg-gradient-to-r from-primary to-accent text-white font-semibold"
                 onClick={() => {
                   setMobileOpen(false);
-                  document.querySelector('#cta')?.scrollIntoView({ behavior: 'smooth' });
+                  navigate('/dashboard');
                 }}
               >
                 Start Learning
@@ -708,7 +710,9 @@ const BiologyIllustration = () => {
   );
 };
 
-const Hero = () => (
+const Hero = () => {
+  const [, navigate] = useLocation();
+  return (
   <section className="relative bg-white pt-28 pb-20 lg:pt-36 lg:pb-28" style={{ clipPath: 'inset(0)' }}>
 
     {/* Background glows */}
@@ -763,7 +767,7 @@ const Hero = () => (
             <Button
               size="lg"
               className="h-12 px-7 text-base font-semibold rounded-full bg-gradient-to-r from-primary to-[hsl(191_95%_38%)] text-white shadow-lg shadow-primary/25 hover:opacity-90 hover:scale-[1.02] transition-all duration-200"
-              onClick={() => document.querySelector('#cta')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => navigate('/dashboard')}
             >
               Start Learning
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -822,7 +826,8 @@ const Hero = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 /* ══════════════════════════════════════════════════════════════════════════
    FEATURE CARDS — 4 cards
