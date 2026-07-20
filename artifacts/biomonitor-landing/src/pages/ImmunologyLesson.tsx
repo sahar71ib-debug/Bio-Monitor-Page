@@ -2257,35 +2257,63 @@ const ImmunologyLesson = () => {
               </div>
               <h2 className="font-display text-xl font-bold text-foreground">Humoral Immune Response</h2>
             </div>
-            <div className="bg-white rounded-2xl border border-border/50 shadow-sm p-5 sm:p-6">
-              <div className="overflow-x-auto mb-5">
-                <div className="flex items-center gap-1.5 min-w-max py-2">
+            <div className="bg-white rounded-2xl border border-border/50 shadow-sm p-5 sm:p-6 space-y-5">
+
+              {/* Explanation paragraph */}
+              <div className="bg-sky-50 rounded-xl border border-sky-200 p-4">
+                <div className="flex items-start gap-2.5">
+                  <Info className="h-4 w-4 text-sky-700 mt-0.5 shrink-0" />
+                  <p className="text-sm text-sky-900 leading-relaxed">
+                    In the humoral immune response, a <strong>specific B lymphocyte</strong> binds its matching antigen. After helper T4 activation, the <strong>T4 lymphocyte</strong> secretes <strong>IL-4</strong>, which helps activate the specific B lymphocyte. The B lymphocyte undergoes <strong>clonal expansion</strong> and differentiates into <strong>plasma cells</strong> and <strong>memory B cells</strong>. Plasma cells produce <strong>specific antibodies</strong> that bind to the antigen and <strong>neutralize</strong> it.
+                  </p>
+                </div>
+              </div>
+
+              {/* Main illustration */}
+              <div className="flex justify-center">
+                <div className="w-full max-w-2xl rounded-2xl overflow-hidden shadow-md border border-border/40">
+                  <img
+                    src="/images/humoral-response-simple.png"
+                    alt="Humoral immune response showing B-cell activation, IL-4 secretion, clonal expansion, plasma cells, memory B cells, antibody neutralization, and specificity"
+                    className="w-full h-auto object-contain block"
+                  />
+                </div>
+              </div>
+
+              {/* Step-by-step summary */}
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">Step-by-step summary</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   {[
-                    { label: 'Specific B Lymphocyte', color: '#0369A1' },
-                    { label: 'Clonal Expansion', color: '#0369A1' },
-                    { label: 'Plasma Cells + Memory B Cells', color: '#0369A1' },
-                    { label: 'Antibody Production', color: '#0EA5E9' },
-                    { label: 'Antigen Neutralization', color: '#059669' },
-                  ].map((step, i) => (
-                    <React.Fragment key={i}>
-                      <div className="h-11 rounded-xl px-3 flex items-center justify-center text-white shadow-sm min-w-[100px]" style={{ background: step.color }}>
-                        <span className="text-[11px] font-bold text-center leading-tight">{step.label}</span>
+                    { n: 1, title: 'Antigen binding', body: 'A specific B lymphocyte binds its matching antigen.', color: '#0369A1', bg: '#F0F9FF', border: '#BAE6FD' },
+                    { n: 2, title: 'T4 activation', body: 'A helper T lymphocyte (T4) is activated after antigen presentation.', color: '#4338CA', bg: '#EEF2FF', border: '#C7D2FE' },
+                    { n: 3, title: 'IL-4 secretion', body: 'The activated T4 lymphocyte secretes IL-4.', color: '#7C3AED', bg: '#F5F3FF', border: '#DDD6FE' },
+                    { n: 4, title: 'B lymphocyte activation', body: 'IL-4 helps activate the specific B lymphocyte.', color: '#0D9488', bg: '#F0FDFA', border: '#99F6E4' },
+                    { n: 5, title: 'Clonal expansion', body: 'The B lymphocyte undergoes clonal expansion.', color: '#0369A1', bg: '#F0F9FF', border: '#BAE6FD' },
+                    { n: 6, title: 'Differentiation', body: 'The B lymphocyte differentiates into plasma cells and memory B cells.', color: '#0EA5E9', bg: '#E0F2FE', border: '#BAE6FD' },
+                    { n: 7, title: 'Antibody secretion', body: 'Plasma cells secrete specific antibodies.', color: '#0284C7', bg: '#F0F9FF', border: '#7DD3FC' },
+                    { n: 8, title: 'Neutralization', body: 'Antibodies bind specifically to the antigen and neutralize it.', color: '#059669', bg: '#ECFDF5', border: '#A7F3D0' },
+                  ].map(step => (
+                    <div
+                      key={step.n}
+                      className="rounded-xl border p-3.5 flex gap-3 items-start"
+                      style={{ background: step.bg, borderColor: step.border }}
+                    >
+                      <div
+                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white text-xs font-bold mt-0.5"
+                        style={{ background: step.color }}
+                      >
+                        {step.n}
                       </div>
-                      {i < 4 && <ChevronRight className="h-4 w-4 text-sky-300 shrink-0" />}
-                    </React.Fragment>
+                      <div>
+                        <p className="text-xs font-bold leading-tight mb-1" style={{ color: step.color }}>{step.title}</p>
+                        <p className="text-xs text-slate-700 leading-snug">{step.body}</p>
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
-              <div className="rounded-xl bg-sky-50 border border-sky-100 p-4 mb-4">
-                <HumoralDiagram />
-              </div>
-              <div className="rounded-xl border-2 border-dashed border-sky-200 bg-sky-50/50 p-5 flex flex-col items-center gap-3 text-center">
-                <div className="h-12 w-12 rounded-2xl bg-sky-100 flex items-center justify-center"><PlayCircle className="h-6 w-6 text-sky-600" /></div>
-                <div>
-                  <p className="font-semibold text-foreground text-sm">Animation: How Antibodies Neutralize an Antigen</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">Available in the full platform</p>
-                </div>
-              </div>
+
             </div>
           </motion.section>
 
