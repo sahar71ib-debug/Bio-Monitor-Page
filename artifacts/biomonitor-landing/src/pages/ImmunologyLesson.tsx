@@ -1544,6 +1544,9 @@ const ImmunologyLesson = () => {
     } catch {}
     return new Set([0]);
   });
+  // viewStage = current display position (session-only, does not persist progress)
+  // selectedStage = last saved progress position (persisted to localStorage)
+  const [viewStage, setViewStage] = useState<number>(selectedStage);
   const [phagoCStep, setPhagoCStep] = useState(0);
   const [phagoCPlaying, setPhagoCPlaying] = useState(false);
   const phagoCTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -1596,14 +1599,29 @@ const ImmunologyLesson = () => {
   };
 
   const handleSelectStage = (idx: number) => {
+    setViewStage(idx);
     setSelectedStage(idx);
     setVisitedStages(prev => new Set([...prev, idx]));
   };
 
+  // "Start from Beginning" — resets visual position only, preserves all saved progress
+  const handleStartFromBeginning = () => {
+    setViewStage(0);
+    setPhagoCStep(0);
+    setPhagoCPlaying(false);
+    setTimeout(() => {
+      const el = document.getElementById('lesson-start');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 50);
+  };
+
   const handleRestart = () => {
+    setViewStage(0);
     setSelectedStage(0);
     setVisitedStages(new Set([0]));
     setPhagoCStep(0);
+    setPhagoCPlaying(false);
     setStudentAnswer('');
     setShowExample(false);
     setShowRestartConfirm(false);
@@ -1636,7 +1654,7 @@ const ImmunologyLesson = () => {
     return () => { if (timer !== undefined) clearTimeout(timer); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const currentStage = PATHWAY_STAGES[selectedStage];
+  const currentStage = PATHWAY_STAGES[viewStage];
 
   const fadeIn = {
     initial: { opacity: 0, y: 16 },
@@ -1685,7 +1703,10 @@ const ImmunologyLesson = () => {
               size="sm"
               variant="outline"
               className="rounded-full text-xs h-7 px-3 gap-1.5"
-              onClick={() => pathwayRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              onClick={() => {
+                setViewStage(selectedStage);
+                setTimeout(() => pathwayRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+              }}
             >
               <PlayCircle className="h-3.5 w-3.5" />Continue from Last Section
             </Button>
@@ -1693,10 +1714,7 @@ const ImmunologyLesson = () => {
               size="sm"
               variant="outline"
               className="rounded-full text-xs h-7 px-3 gap-1.5"
-              onClick={() => {
-                handleSelectStage(0);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              onClick={handleStartFromBeginning}
             >
               <RotateCcw className="h-3.5 w-3.5" />Start from Beginning
             </Button>
@@ -1711,7 +1729,7 @@ const ImmunologyLesson = () => {
           </div>
         </div>
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
+        <div id="lesson-start" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
 
           {/* ── META + CTA ── */}
           <motion.div {...fadeIn} className="bg-white rounded-2xl border border-border/50 shadow-sm p-5 sm:p-6">
@@ -1908,7 +1926,7 @@ const ImmunologyLesson = () => {
             {/* Detail panel */}
             <AnimatePresence mode="wait">
               <motion.div
-                key={selectedStage}
+                key={viewStage}
                 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3 }}
                 className="rounded-2xl border-2 overflow-hidden shadow-sm"
@@ -1916,17 +1934,17 @@ const ImmunologyLesson = () => {
               >
                 <div className="px-5 py-4 flex items-center gap-3" style={{ background: currentStage.color + '18' }}>
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl shrink-0 bg-white" style={{ border: `1.5px solid ${currentStage.color}50`, boxShadow: `0 0 0 2px ${currentStage.color}18` }}>
-                    <div className="h-7 w-7"><StageIcon stageId={selectedStage} /></div>
+                    <div className="h-7 w-7"><StageIcon stageId={viewStage} /></div>
                   </div>
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider" style={{ color: currentStage.color }}>Stage {selectedStage + 1} of {PATHWAY_STAGES.length}</span>
+                    <span className="text-xs font-bold uppercase tracking-wider" style={{ color: currentStage.color }}>Stage {viewStage + 1} of {PATHWAY_STAGES.length}</span>
                     <h3 className="font-display text-lg font-bold text-foreground leading-tight">{currentStage.title}</h3>
                   </div>
                   <div className="ml-auto flex gap-2">
-                    <button onClick={() => handleSelectStage(Math.max(0, selectedStage - 1))} disabled={selectedStage === 0} className="p-1.5 rounded-lg border border-border/40 bg-white/80 text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors">
+                    <button onClick={() => handleSelectStage(Math.max(0, viewStage - 1))} disabled={viewStage === 0} className="p-1.5 rounded-lg border border-border/40 bg-white/80 text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors">
                       <ChevronLeft className="h-4 w-4" />
                     </button>
-                    <button onClick={() => handleSelectStage(Math.min(PATHWAY_STAGES.length - 1, selectedStage + 1))} disabled={selectedStage === PATHWAY_STAGES.length - 1} className="p-1.5 rounded-lg border border-border/40 bg-white/80 text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors">
+                    <button onClick={() => handleSelectStage(Math.min(PATHWAY_STAGES.length - 1, viewStage + 1))} disabled={viewStage === PATHWAY_STAGES.length - 1} className="p-1.5 rounded-lg border border-border/40 bg-white/80 text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors">
                       <ChevronRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -1934,7 +1952,7 @@ const ImmunologyLesson = () => {
                 <div className="bg-white p-5 grid sm:grid-cols-3 gap-5">
                   <div className="sm:col-span-1">
                     <div className="rounded-xl overflow-hidden border border-border/30 p-3" style={currentStage.bgStyle}>
-                      <PathwayIllustration stageId={selectedStage} />
+                      <PathwayIllustration stageId={viewStage} />
                       <div className="flex flex-wrap gap-1.5 justify-center mt-2">
                         {currentStage.cells.map(cell => (
                           <span key={cell} className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/80 border" style={{ color: currentStage.color, borderColor: currentStage.color + '30' }}>{cell}</span>
@@ -1952,8 +1970,8 @@ const ImmunologyLesson = () => {
                         ))}
                       </div>
                     </div>
-                    {selectedStage < PATHWAY_STAGES.length - 1 ? (
-                      <Button size="sm" className="rounded-full text-white shadow-sm hover:opacity-90" style={{ background: currentStage.color }} onClick={() => handleSelectStage(selectedStage + 1)}>
+                    {viewStage < PATHWAY_STAGES.length - 1 ? (
+                      <Button size="sm" className="rounded-full text-white shadow-sm hover:opacity-90" style={{ background: currentStage.color }} onClick={() => handleSelectStage(viewStage + 1)}>
                         Next Stage <ChevronRight className="ml-1.5 h-3.5 w-3.5" />
                       </Button>
                     ) : (
