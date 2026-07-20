@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'wouter';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -9,7 +9,8 @@ import { Input } from '@/components/ui/input';
 import { 
   Shield, Microscope, Dna, Activity, Brain, Target, 
   CheckCircle2, ChevronRight, Zap, BookOpen, 
-  ArrowRight, Search, FileText, Share2, PlayCircle, Star, Quote
+  ArrowRight, Search, FileText, Share2, PlayCircle, Star, Quote,
+  Menu, X, FlaskConical
 } from 'lucide-react';
 
 import heroImg from '@assets/generated_images/hero-immune-cells.jpg';
@@ -31,32 +32,135 @@ const staggerContainer: Variants = {
   }
 };
 
-const Navbar = () => (
-  <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl">
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="flex h-16 items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-            <Shield className="h-5 w-5" />
+const Navbar = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const links = [
+    { label: 'Home', href: '#' },
+    { label: 'Features', href: '#concepts' },
+    { label: 'About', href: '#curriculum' },
+  ];
+
+  return (
+    <>
+      <nav
+        data-testid="navbar"
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? 'bg-background/95 backdrop-blur-xl border-b border-border/60 shadow-sm py-3'
+            : 'bg-white/80 backdrop-blur-md border-b border-border/30 shadow-sm py-4'
+        }`}
+      >
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+
+          {/* Logo + App name */}
+          <a
+            href="#"
+            data-testid="nav-logo"
+            className="flex items-center gap-2.5 group"
+            onClick={() => setMobileOpen(false)}
+          >
+            {/* Icon badge: two overlapping icons to suggest biology + AI */}
+            <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent shadow-md shadow-primary/20 group-hover:scale-105 transition-transform">
+              <FlaskConical className="h-5 w-5 text-white" />
+              <Activity className="absolute -bottom-1 -right-1 h-3.5 w-3.5 text-white/90 bg-accent rounded-full p-0.5" />
+            </div>
+            <span
+              className={`font-display text-lg font-bold tracking-tight leading-tight transition-colors ${
+                scrolled ? 'text-foreground' : 'text-white drop-shadow'
+              }`}
+            >
+              BioMonitor AI{' '}
+              <span className={`font-normal ${scrolled ? 'text-primary' : 'text-accent'}`}>
+                Lebanon
+              </span>
+            </span>
+          </a>
+
+          {/* Desktop nav links */}
+          <div className="hidden md:flex items-center gap-8">
+            {links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                data-testid={`nav-link-${link.label.toLowerCase()}`}
+                className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors relative after:absolute after:-bottom-0.5 after:left-0 after:w-0 after:h-px after:bg-accent after:transition-all hover:after:w-full"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
-          <span className="font-display text-xl font-bold tracking-tight text-foreground">
-            BioMonitor AI
-          </span>
+
+          {/* CTA + mobile toggle */}
+          <div className="flex items-center gap-3">
+            <Button
+              data-testid="nav-cta"
+              className="hidden sm:flex rounded-full px-6 bg-gradient-to-r from-primary to-accent text-white font-semibold shadow-lg shadow-primary/25 hover:opacity-90 hover:scale-105 transition-all"
+              onClick={() => document.querySelector('#cta')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Start Learning
+            </Button>
+
+            {/* Mobile hamburger */}
+            <button
+              data-testid="nav-mobile-toggle"
+              className={`md:hidden p-2 rounded-lg transition-colors ${scrolled ? 'text-foreground hover:bg-muted' : 'text-white hover:bg-white/10'}`}
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-label="Toggle menu"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
-        <div className="hidden md:flex items-center space-x-8 text-sm font-medium">
-          <a href="#pillars" className="text-muted-foreground hover:text-primary transition-colors">Immunity Pillars</a>
-          <a href="#concepts" className="text-muted-foreground hover:text-primary transition-colors">Key Concepts</a>
-          <a href="#ai-correction" className="text-muted-foreground hover:text-primary transition-colors">AI Correction</a>
-          <a href="#curriculum" className="text-muted-foreground hover:text-primary transition-colors">Curriculum</a>
-        </div>
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" className="hidden sm:flex">Log In</Button>
-          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">Get Early Access</Button>
-        </div>
-      </div>
-    </div>
-  </nav>
-);
+      </nav>
+
+      {/* Mobile drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl flex flex-col pt-24 px-8 md:hidden"
+          >
+            <nav className="flex flex-col gap-6">
+              {links.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  data-testid={`mobile-nav-link-${link.label.toLowerCase()}`}
+                  className="text-2xl font-display font-semibold text-foreground hover:text-primary transition-colors border-b border-border/40 pb-4"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {link.label}
+                </a>
+              ))}
+              <Button
+                data-testid="mobile-nav-cta"
+                size="lg"
+                className="mt-4 rounded-full bg-gradient-to-r from-primary to-accent text-white font-semibold"
+                onClick={() => {
+                  setMobileOpen(false);
+                  document.querySelector('#cta')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                Start Learning
+              </Button>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
 
 const Hero = () => (
   <section className="relative overflow-hidden pt-24 pb-32 lg:pt-32 lg:pb-40">
@@ -616,7 +720,7 @@ const FAQ = () => {
 };
 
 const FinalCTA = () => (
-  <section className="py-24 relative overflow-hidden bg-primary text-primary-foreground">
+  <section id="cta" className="py-24 relative overflow-hidden bg-primary text-primary-foreground">
     <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff10_1px,transparent_1px),linear-gradient(to_bottom,#ffffff10_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
       <motion.div
