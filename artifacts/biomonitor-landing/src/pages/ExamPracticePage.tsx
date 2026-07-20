@@ -58,7 +58,7 @@ const Q2_CRITERIA: { id: number; marks: number; text: string; check: (t: string)
   },
 ];
 
-const Q1_MODEL = `The latency period of the primary immune response is 6 days, whereas that of the secondary immune response is 2 days. Therefore, the secondary immune response is faster than the primary immune response. The maximum amount of antibodies reaches 40 a.u. during the primary immune response and 120 a.u. during the secondary immune response. Therefore, the secondary immune response is more amplified than the primary immune response.`;
+const Q1_MODEL = `The latency period of the primary immune response is 6 days, which is longer than the 2-day latency period of the secondary immune response. Therefore, the secondary immune response is faster than the primary immune response.\n\nThe maximum amount of antibodies reaches 40 a.u. during the primary immune response, which is lower than the 120 a.u. reached during the secondary immune response. Therefore, the secondary immune response is more amplified than the primary immune response.`;
 
 const Q2_MODEL = `The secondary immune response is faster and more amplified because specific memory lymphocytes were formed after the first exposure to the antigen. During the second exposure, these memory lymphocytes rapidly multiply and differentiate into effector cells, leading to faster and greater antibody production.`;
 
@@ -802,7 +802,7 @@ export default function ExamPracticePage() {
                     <div>
                       <p className="text-xs font-bold text-primary uppercase tracking-wide mb-2">Question 1 — Model Answer (4 / 4)</p>
                       <div className="rounded-xl border border-primary/20 bg-primary/3 p-4">
-                        <p className="text-sm text-foreground/85 leading-relaxed">{Q1_MODEL}</p>
+                        <p className="text-sm text-foreground/85 leading-relaxed whitespace-pre-line">{Q1_MODEL}</p>
                       </div>
                     </div>
                     <div>
