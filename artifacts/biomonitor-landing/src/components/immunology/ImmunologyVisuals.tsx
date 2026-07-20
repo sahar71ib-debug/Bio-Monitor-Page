@@ -874,3 +874,464 @@ export const CellMediatedDiagram = () => (
     <text x="110" y="8" fontSize="8" fill="#EF4444" textAnchor="middle" fontFamily={FONT} fontWeight="700">Apoptosis</text>
   </svg>
 );
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STAGE MINI-ICONS  —  viewBox 0 0 36 36  ·  rendered at h-5 w-5 (20 px)
+   One bespoke scientific illustration per immune-response stage.
+   Uses bold strokes and high-contrast fills to remain legible at 20 px.
+═══════════════════════════════════════════════════════════════════════════ */
+
+/** Stage 0 — Antigen / Pathogen Entry: icosahedral virus with glycoprotein spikes */
+const SI0 = () => (
+  <svg viewBox="0 0 36 36" fill="none" className="w-full h-full">
+    {/* Capsid body */}
+    <circle cx="18" cy="18" r="9" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.5" />
+    {/* Icosahedral surface patches */}
+    <path d="M18 9 L24 14 L18 15 Z" fill="#FCA5A5" stroke="#DC2626" strokeWidth="0.7" />
+    <path d="M18 9 L12 14 L18 15 Z" fill="#FECACA" stroke="#DC2626" strokeWidth="0.7" />
+    <path d="M24 14 L27 20 L22 21 Z" fill="#FCA5A5" stroke="#DC2626" strokeWidth="0.7" />
+    <path d="M12 14 L9 20 L14 21 Z" fill="#FECACA" stroke="#DC2626" strokeWidth="0.7" />
+    <path d="M18 27 L24 22 L18 21 Z" fill="#FCA5A5" stroke="#DC2626" strokeWidth="0.7" />
+    <path d="M18 27 L12 22 L18 21 Z" fill="#FECACA" stroke="#DC2626" strokeWidth="0.7" />
+    {/* Glycoprotein spikes */}
+    {[0, 51, 103, 154, 206, 257, 309].map((deg, i) => {
+      const a = (deg * Math.PI) / 180;
+      return (
+        <g key={i}>
+          <line
+            x1={18 + Math.cos(a) * 9} y1={18 + Math.sin(a) * 9}
+            x2={18 + Math.cos(a) * 13.5} y2={18 + Math.sin(a) * 13.5}
+            stroke="#991B1B" strokeWidth="1.3" strokeLinecap="round"
+          />
+          <circle cx={18 + Math.cos(a) * 14.2} cy={18 + Math.sin(a) * 14.2} r="1.3" fill="#DC2626" />
+        </g>
+      );
+    })}
+    {/* Nucleic acid strand inside */}
+    <path d="M13 18 Q15.5 15 18 18 Q20.5 21 23 18" stroke="#EF4444" strokeWidth="1.1" strokeLinecap="round" fill="none" />
+  </svg>
+);
+
+/** Stage 1 — Inflammatory Reaction: blood vessel cross-section with diapedesis */
+const SI1 = () => (
+  <svg viewBox="0 0 36 36" fill="none" className="w-full h-full">
+    <defs>
+      <marker id="si1-arr" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+        <path d="M0,0 L4,2 L0,4 Z" fill="#EA580C" />
+      </marker>
+    </defs>
+    {/* Vessel wall — top */}
+    <path d="M3 11 Q18 8 33 11" stroke="#FB923C" strokeWidth="3" strokeLinecap="round" fill="none" />
+    {/* Vessel wall — bottom */}
+    <path d="M3 25 Q18 28 33 25" stroke="#FB923C" strokeWidth="3" strokeLinecap="round" fill="none" />
+    {/* Vessel lumen fill */}
+    <path d="M3 11 Q18 8 33 11 L33 25 Q18 28 3 25 Z" fill="#FFF7ED" />
+    {/* Red blood cells — biconcave disc ellipses */}
+    <ellipse cx="10" cy="18" rx="4.5" ry="2.8" fill="#FCA5A5" stroke="#EF4444" strokeWidth="0.9" />
+    <ellipse cx="10" cy="18" rx="2.2" ry="1.4" fill="#FEE2E2" />
+    <ellipse cx="21" cy="16" rx="4" ry="2.5" fill="#FCA5A5" stroke="#EF4444" strokeWidth="0.9" />
+    <ellipse cx="21" cy="16" rx="2" ry="1.2" fill="#FEE2E2" />
+    {/* Neutrophil squeezing through top wall (diapedesis) */}
+    <circle cx="30" cy="11" r="4.5" fill="#FEF9C3" stroke="#CA8A04" strokeWidth="1.1" />
+    {/* Multi-lobed nucleus inside neutrophil */}
+    <ellipse cx="28.5" cy="10" rx="1.4" ry="1.1" fill="#CA8A04" opacity="0.75" />
+    <ellipse cx="31" cy="11" rx="1.2" ry="1" fill="#CA8A04" opacity="0.75" />
+    {/* Chemotaxis arrow — cell migrating toward tissue below */}
+    <line x1="30" y1="15.5" x2="30" y2="22"
+      stroke="#EA580C" strokeWidth="1.2" strokeLinecap="round" markerEnd="url(#si1-arr)" />
+    {/* Inflammation signal dots in tissue */}
+    <circle cx="10" cy="31" r="1.5" fill="#FB923C" opacity="0.65" />
+    <circle cx="18" cy="32.5" r="1.2" fill="#FB923C" opacity="0.5" />
+    <circle cx="26" cy="31" r="1.4" fill="#FB923C" opacity="0.6" />
+  </svg>
+);
+
+/** Stage 2 — Phagocytosis / Macrophage: amoeboid cell engulfing pathogen */
+const SI2 = () => (
+  <svg viewBox="0 0 36 36" fill="none" className="w-full h-full">
+    {/* Macrophage body — irregular amoeboid outline */}
+    <path d="M7 22 C5 17 6 11 11 8 C16 5 22 7 26 11 C30 14 31 21 28 25 C25 29 19 31 14 29 C10 27 8 26 7 22 Z"
+      fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="1.4" />
+    {/* Pseudopod extending toward pathogen */}
+    <path d="M26 11 C29 8 33 7 34 9 C35 11 33 15 30 14 L26 11 Z"
+      fill="#BFDBFE" stroke="#1D4ED8" strokeWidth="1.2" />
+    {/* Kidney-shaped nucleus */}
+    <path d="M11 19 C10 16 12 13 15 14 C18 15 20 18 18 21 C16 23 11 22 11 19 Z"
+      fill="#93C5FD" stroke="#1D4ED8" strokeWidth="0.9" />
+    <circle cx="14" cy="17" r="1.8" fill="#1D4ED8" opacity="0.35" />
+    {/* Pathogen being engulfed */}
+    <circle cx="31" cy="9" r="3.2" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.1" />
+    {[0, 90, 180, 270].map((deg, i) => {
+      const a = (deg * Math.PI) / 180;
+      return (
+        <line key={i}
+          x1={31 + Math.cos(a) * 3.2} y1={9 + Math.sin(a) * 3.2}
+          x2={31 + Math.cos(a) * 5.5} y2={9 + Math.sin(a) * 5.5}
+          stroke="#DC2626" strokeWidth="0.9" strokeLinecap="round"
+        />
+      );
+    })}
+    {/* PRR receptor on pseudopod tip */}
+    <circle cx="32" cy="10.5" r="1.6" fill="#60A5FA" stroke="#1D4ED8" strokeWidth="0.7" />
+  </svg>
+);
+
+/** Stage 3 — Antigen Presentation: APC presenting MHC-II peptide to T4 lymphocyte */
+const SI3 = () => (
+  <svg viewBox="0 0 36 36" fill="none" className="w-full h-full">
+    {/* APC body */}
+    <ellipse cx="10" cy="20" rx="8" ry="9.5" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="1.4" />
+    {/* APC nucleus */}
+    <ellipse cx="9" cy="21" rx="3.5" ry="3" fill="#93C5FD" stroke="#1D4ED8" strokeWidth="0.8" />
+    {/* MHC-II groove on APC surface */}
+    <rect x="16.5" y="17" width="5" height="4" rx="1.2" fill="#1D4ED8" />
+    {/* Antigenic peptide in MHC-II groove */}
+    <rect x="17" y="18" width="4" height="2" rx="0.6" fill="#EF4444" />
+    {/* T4 lymphocyte */}
+    <circle cx="29" cy="20" r="6.5" fill="#F0FDFA" stroke="#0D9488" strokeWidth="1.4" />
+    {/* T4 nucleus */}
+    <circle cx="29" cy="20" r="2.5" fill="#A7F3D0" stroke="#0D9488" strokeWidth="0.8" />
+    {/* TCR prongs on T4 reaching toward MHC-II */}
+    <line x1="22.5" y1="17.5" x2="24" y2="16.5" stroke="#0D9488" strokeWidth="1.2" strokeLinecap="round" />
+    <line x1="22.5" y1="22.5" x2="24" y2="23.5" stroke="#0D9488" strokeWidth="1.2" strokeLinecap="round" />
+    {/* Recognition line */}
+    <path d="M21.5 20 L22.5 17.5 M21.5 20 L22.5 22.5" stroke="#7C3AED" strokeWidth="0.9" fill="none" />
+    {/* IL signal dots */}
+    <circle cx="21" cy="12" r="1.8" fill="#7C3AED" opacity="0.7" />
+    <circle cx="24" cy="29" r="1.4" fill="#7C3AED" opacity="0.5" />
+  </svg>
+);
+
+/** Stage 4 — T4 Lymphocyte Activation: immunological synapse, IL-2 release, B + T8 activation */
+const SI4 = () => (
+  <svg viewBox="0 0 36 36" fill="none" className="w-full h-full">
+    <defs>
+      <marker id="si4-arr" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto">
+        <path d="M0,0 L4,2 L0,4 Z" fill="#059669" />
+      </marker>
+    </defs>
+    {/* APC */}
+    <ellipse cx="8" cy="18" rx="6" ry="7" fill="#EFF6FF" stroke="#1D4ED8" strokeWidth="1.2" />
+    <ellipse cx="8" cy="19" rx="2.5" ry="2" fill="#BFDBFE" stroke="#1D4ED8" strokeWidth="0.7" />
+    {/* MHC-II + peptide */}
+    <rect x="13" y="16.5" width="4" height="3" rx="0.8" fill="#1D4ED8" />
+    <rect x="13.5" y="17.5" width="3" height="1.5" rx="0.4" fill="#EF4444" />
+    {/* T4 cell */}
+    <circle cx="27" cy="18" r="7" fill="#F0FDFA" stroke="#0D9488" strokeWidth="1.3" />
+    <circle cx="27" cy="18" r="2.5" fill="#6EE7B7" stroke="#0D9488" strokeWidth="0.8" />
+    {/* TCR contacts */}
+    <line x1="17" y1="16.5" x2="19.5" y2="15" stroke="#0D9488" strokeWidth="1.1" strokeLinecap="round" />
+    <line x1="17" y1="19.5" x2="19.5" y2="21" stroke="#0D9488" strokeWidth="1.1" strokeLinecap="round" />
+    {/* IL-2 signal molecules radiating */}
+    <circle cx="32" cy="11" r="1.8" fill="#7C3AED" opacity="0.7" />
+    <circle cx="35" cy="18" r="1.5" fill="#7C3AED" opacity="0.6" />
+    <circle cx="32" cy="25" r="1.6" fill="#7C3AED" opacity="0.65" />
+    {/* Small B cell and T8 cell being activated */}
+    <circle cx="4" cy="7" r="3" fill="#EFF6FF" stroke="#1D4ED8" strokeWidth="0.9" />
+    <circle cx="4" cy="31" r="3" fill="#F0FDFA" stroke="#7C3AED" strokeWidth="0.9" />
+    {/* Activation arrows */}
+    <path d="M20 12 L7 9" stroke="#059669" strokeWidth="1" strokeLinecap="round" markerEnd="url(#si4-arr)" />
+    <path d="M20 24 L7 29" stroke="#059669" strokeWidth="1" strokeLinecap="round" markerEnd="url(#si4-arr)" />
+  </svg>
+);
+
+/** Stage 5 — Humoral Immune Response: plasma cell secreting Y-shaped antibodies */
+const SI5 = () => (
+  <svg viewBox="0 0 36 36" fill="none" className="w-full h-full">
+    {/* Plasma cell with rough ER */}
+    <ellipse cx="11" cy="22" rx="9" ry="10" fill="#EFF6FF" stroke="#0369A1" strokeWidth="1.4" />
+    {/* Rough ER wavy lines */}
+    <path d="M5 20 Q7.5 18 10 20 Q12.5 22 15 20" stroke="#BAE6FD" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+    <path d="M5 24 Q7.5 22 10 24 Q12.5 26 15 24" stroke="#BAE6FD" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+    {/* Eccentric nucleus with clock-face chromatin */}
+    <circle cx="10" cy="22" r="4.5" fill="#BFDBFE" stroke="#0369A1" strokeWidth="0.9" />
+    <path d="M10 18.5 Q12.5 20.5 10 22.5 Q7.5 24.5 10 26" stroke="#1D4ED8" strokeWidth="0.8" fill="none" opacity="0.6" />
+    {/* Antibody — prominent Y-shape */}
+    <line x1="24" y1="30" x2="24" y2="22" stroke="#0369A1" strokeWidth="2" strokeLinecap="round" />
+    <line x1="24" y1="22" x2="20" y2="16" stroke="#0369A1" strokeWidth="1.8" strokeLinecap="round" />
+    <line x1="24" y1="22" x2="28" y2="16" stroke="#0369A1" strokeWidth="1.8" strokeLinecap="round" />
+    <circle cx="24" cy="31" r="1.8" fill="#BAE6FD" stroke="#0369A1" strokeWidth="0.7" />
+    {/* Antigen at Fab tips — lock-and-key */}
+    <circle cx="19.5" cy="14.5" r="2.5" fill="#FEE2E2" stroke="#EF4444" strokeWidth="0.9" />
+    <circle cx="28.5" cy="14.5" r="2.5" fill="#FEE2E2" stroke="#EF4444" strokeWidth="0.9" />
+    <circle cx="19.5" cy="14.5" r="1" fill="#EF4444" opacity="0.55" />
+    <circle cx="28.5" cy="14.5" r="1" fill="#EF4444" opacity="0.55" />
+    {/* Second antibody — faint background */}
+    <line x1="32" y1="28" x2="32" y2="22" stroke="#0369A1" strokeWidth="1.3" strokeLinecap="round" opacity="0.4" />
+    <line x1="32" y1="22" x2="29.5" y2="18" stroke="#0369A1" strokeWidth="1.2" strokeLinecap="round" opacity="0.4" />
+    <line x1="32" y1="22" x2="34.5" y2="18" stroke="#0369A1" strokeWidth="1.2" strokeLinecap="round" opacity="0.4" />
+  </svg>
+);
+
+/** Stage 6 — Cell-Mediated Response: CTL delivering perforin/granzymes to infected cell */
+const SI6 = () => (
+  <svg viewBox="0 0 36 36" fill="none" className="w-full h-full">
+    {/* Infected cell (left) */}
+    <ellipse cx="11" cy="19" rx="8.5" ry="10" fill="#F5F3FF" stroke="#7C3AED" strokeWidth="1.4" />
+    {/* Viral particles inside */}
+    <circle cx="8" cy="15" r="2.2" fill="#EDE9FE" stroke="#7C3AED" strokeWidth="0.8" />
+    <circle cx="13" cy="23" r="1.8" fill="#EDE9FE" stroke="#7C3AED" strokeWidth="0.8" />
+    {/* MHC-I on surface presenting viral peptide */}
+    <rect x="18.5" y="14" width="4" height="3" rx="0.8" fill="#7C3AED" />
+    <rect x="19" y="14.5" width="3" height="1.5" rx="0.4" fill="#EF4444" />
+    {/* Perforin pores in infected cell membrane */}
+    <ellipse cx="19.5" cy="20" rx="1.8" ry="3.5" fill="#6D28D9" opacity="0.65" />
+    <ellipse cx="19.5" cy="26.5" rx="1.5" ry="3" fill="#6D28D9" opacity="0.4" />
+    {/* CTL (right) */}
+    <circle cx="29" cy="19" r="6.5" fill="#F0FDFA" stroke="#0D9488" strokeWidth="1.4" />
+    <circle cx="29" cy="19" r="2.5" fill="#6EE7B7" stroke="#0D9488" strokeWidth="0.8" />
+    {/* TCR on CTL reaching for MHC-I */}
+    <line x1="22.5" y1="15.5" x2="23.8" y2="14" stroke="#0D9488" strokeWidth="1.2" strokeLinecap="round" />
+    <line x1="22.5" y1="22.5" x2="23.8" y2="24" stroke="#0D9488" strokeWidth="1.2" strokeLinecap="round" />
+    {/* Granzyme delivery */}
+    <path d="M22.5 19 L21 19" stroke="#7C3AED" strokeWidth="1.1" strokeDasharray="2 1" strokeLinecap="round" />
+    {/* Apoptotic fragment */}
+    <ellipse cx="5" cy="10" rx="3.5" ry="2.2" fill="#DDD6FE" stroke="#7C3AED" strokeWidth="0.9"
+      transform="rotate(-20, 5, 10)" />
+  </svg>
+);
+
+/** Stage 7 — Pathogen Elimination: fragments cleared, immune complex + phagocyte */
+const SI7 = () => (
+  <svg viewBox="0 0 36 36" fill="none" className="w-full h-full">
+    {/* Pathogen fragments */}
+    <ellipse cx="11" cy="12" rx="5.5" ry="3.5" fill="#FEE2E2" stroke="#EF4444" strokeWidth="1.1"
+      transform="rotate(-30, 11, 12)" />
+    {/* Antibody coating fragment */}
+    <line x1="11" y1="7" x2="11" y2="3.5" stroke="#0369A1" strokeWidth="1.2" strokeLinecap="round" />
+    <line x1="11" y1="3.5" x2="9" y2="1.5" stroke="#0369A1" strokeWidth="1.1" strokeLinecap="round" />
+    <line x1="11" y1="3.5" x2="13" y2="1.5" stroke="#0369A1" strokeWidth="1.1" strokeLinecap="round" />
+    <ellipse cx="25" cy="9" rx="4.5" ry="3" fill="#FEE2E2" stroke="#EF4444" strokeWidth="1"
+      transform="rotate(20, 25, 9)" />
+    <ellipse cx="28" cy="18" rx="4" ry="2.8" fill="#FEE2E2" stroke="#EF4444" strokeWidth="1"
+      transform="rotate(-10, 28, 18)" />
+    {/* Phagocyte cleaning up */}
+    <path d="M5 30 C4 27 5 23 9 22 C13 21 15 24 14 27 C13 30 8 32 5 30 Z"
+      fill="#BFDBFE" stroke="#1D4ED8" strokeWidth="1.1" />
+    {/* Green clearance checkmark */}
+    <circle cx="22" cy="27" r="7.5" fill="#DCFCE7" stroke="#059669" strokeWidth="1.5" />
+    <path d="M17 27 L21 31 L28 22" stroke="#059669" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+/** Stage 8 — Immunological Memory: memory B + T cells, rapid secondary response curve */
+const SI8 = () => (
+  <svg viewBox="0 0 36 36" fill="none" className="w-full h-full">
+    <defs>
+      <marker id="si8-arr" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto">
+        <path d="M0,0 L4,2 L0,4 Z" fill="#CBD5E1" />
+      </marker>
+    </defs>
+    {/* Memory B cell (blue, left) */}
+    <circle cx="10" cy="14" r="7.5" fill="#DBEAFE" stroke="#0369A1" strokeWidth="1.5" />
+    <circle cx="10" cy="14" r="3" fill="#93C5FD" stroke="#0369A1" strokeWidth="0.8" />
+    {/* BCR fork */}
+    <line x1="3.5" y1="12" x2="1.5" y2="10" stroke="#0369A1" strokeWidth="1" strokeLinecap="round" />
+    <line x1="3.5" y1="16" x2="1.5" y2="18" stroke="#0369A1" strokeWidth="1" strokeLinecap="round" />
+    <text x="10" y="25" fontSize="5.5" fill="#0369A1" textAnchor="middle" fontFamily={FONT} fontWeight="700">Mem B</text>
+    {/* Memory T cell (teal, right) */}
+    <circle cx="26" cy="14" r="7.5" fill="#F0FDFA" stroke="#0D9488" strokeWidth="1.5" />
+    <circle cx="26" cy="14" r="3" fill="#6EE7B7" stroke="#0D9488" strokeWidth="0.8" />
+    {/* TCR fork */}
+    <line x1="32.5" y1="12" x2="34.5" y2="10" stroke="#0D9488" strokeWidth="1" strokeLinecap="round" />
+    <line x1="32.5" y1="16" x2="34.5" y2="18" stroke="#0D9488" strokeWidth="1" strokeLinecap="round" />
+    <text x="26" y="25" fontSize="5.5" fill="#0D9488" textAnchor="middle" fontFamily={FONT} fontWeight="700">Mem T</text>
+    {/* Time axis */}
+    <line x1="4" y1="32" x2="31" y2="32" stroke="#CBD5E1" strokeWidth="1.5" strokeLinecap="round"
+      markerEnd="url(#si8-arr)" />
+    {/* Secondary response curve — rapid rise */}
+    <path d="M6 32 Q10 28 14 31 Q18 22 28 17" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+  </svg>
+);
+
+/** StageIcon: dispatches the correct mini scientific SVG for each pathway stage */
+export const StageIcon = ({ stageId }: { stageId: number }) => {
+  const icons = [
+    <SI0 key={0} />, <SI1 key={1} />, <SI2 key={2} />, <SI3 key={3} />,
+    <SI4 key={4} />, <SI5 key={5} />, <SI6 key={6} />, <SI7 key={7} />, <SI8 key={8} />,
+  ];
+  return icons[stageId] ?? icons[0];
+};
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION HEADER ICONS  —  viewBox 0 0 24 24  ·  rendered at h-5 w-5
+   Scientific concept icons for section headings — no icon-library symbols.
+═══════════════════════════════════════════════════════════════════════════ */
+
+/** Innate vs Specific section: split lightning-bolt (innate) / lymphocyte (adaptive) */
+export const InnateAdaptiveIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+    {/* Left half — lightning bolt = innate (fast, non-specific) */}
+    <path d="M2 13 L7 3 L7 10.5 L10 10.5 L5 21 L5 13 Z" fill="#FB923C" />
+    {/* Divider */}
+    <line x1="12" y1="2" x2="12" y2="22" stroke="#E2E8F0" strokeWidth="0.9" />
+    {/* Right half — lymphocyte with antigen receptor = adaptive */}
+    <circle cx="18" cy="12" r="5.5" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="1.1" />
+    <circle cx="18" cy="12" r="2.2" fill="#93C5FD" stroke="#1D4ED8" strokeWidth="0.7" />
+    <line x1="12.5" y1="10" x2="14" y2="8.5" stroke="#1D4ED8" strokeWidth="0.9" strokeLinecap="round" />
+    <line x1="12.5" y1="14" x2="14" y2="15.5" stroke="#1D4ED8" strokeWidth="0.9" strokeLinecap="round" />
+  </svg>
+);
+
+/** Inflammatory Reaction card: blood vessel cross-section with neutrophil diapedesis */
+export const InflammationIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+    {/* Vessel walls */}
+    <path d="M1.5 7.5 Q12 5.5 22.5 7.5" stroke="#FB923C" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+    <path d="M1.5 16.5 Q12 18.5 22.5 16.5" stroke="#FB923C" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+    {/* Lumen fill */}
+    <path d="M1.5 7.5 Q12 5.5 22.5 7.5 L22.5 16.5 Q12 18.5 1.5 16.5 Z" fill="#FFF7ED" />
+    {/* Red blood cell */}
+    <ellipse cx="8" cy="12" rx="3.5" ry="2.2" fill="#FCA5A5" stroke="#EF4444" strokeWidth="0.7" />
+    <ellipse cx="8" cy="12" rx="1.8" ry="1.1" fill="#FEE2E2" />
+    {/* Neutrophil squeezing through upper wall */}
+    <circle cx="19" cy="7.5" r="3.5" fill="#FEF9C3" stroke="#CA8A04" strokeWidth="1" />
+    <ellipse cx="18" cy="6.5" rx="1.2" ry="0.9" fill="#CA8A04" opacity="0.75" />
+    <ellipse cx="20" cy="8" rx="1" ry="0.85" fill="#CA8A04" opacity="0.75" />
+    {/* Diapedesis arrow */}
+    <line x1="19" y1="11" x2="19" y2="16" stroke="#EA580C" strokeWidth="1.1" strokeLinecap="round" />
+    <path d="M16.5 14 L19 17 L21.5 14" stroke="#EA580C" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+  </svg>
+);
+
+/** Specific Immunity card: lymphocyte with both BCR and MHC receptor */
+export const AdaptiveIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+    {/* Lymphocyte body */}
+    <circle cx="12" cy="12" r="8" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="1.3" />
+    {/* Nucleus */}
+    <circle cx="12" cy="12" r="3.5" fill="#93C5FD" stroke="#1D4ED8" strokeWidth="0.8" />
+    <circle cx="12" cy="12" r="1.2" fill="#1D4ED8" opacity="0.4" />
+    {/* BCR — forked antigen receptor (left) */}
+    <line x1="4" y1="10" x2="2" y2="8" stroke="#1D4ED8" strokeWidth="1.1" strokeLinecap="round" />
+    <line x1="4" y1="14" x2="2" y2="16" stroke="#1D4ED8" strokeWidth="1.1" strokeLinecap="round" />
+    {/* Antigen dots at BCR tips */}
+    <circle cx="1.5" cy="7.5" r="1.5" fill="#EF4444" opacity="0.7" />
+    <circle cx="1.5" cy="16.5" r="1.5" fill="#EF4444" opacity="0.7" />
+    {/* MHC receptor (right) */}
+    <rect x="17.5" y="9.5" width="3.5" height="5" rx="0.9" fill="#1D4ED8" opacity="0.7" />
+    <rect x="18" y="10.5" width="2.5" height="3" rx="0.4" fill="#EF4444" opacity="0.6" />
+  </svg>
+);
+
+/** T4 Activation section: APC–T4 immunological synapse with IL signal */
+export const SynapseIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+    {/* APC */}
+    <ellipse cx="6.5" cy="12" rx="5" ry="6" fill="#EFF6FF" stroke="#1D4ED8" strokeWidth="1.2" />
+    <ellipse cx="6" cy="13" rx="2" ry="1.7" fill="#BFDBFE" stroke="#1D4ED8" strokeWidth="0.6" />
+    {/* MHC-II + peptide */}
+    <rect x="10.5" y="10.5" width="3" height="3" rx="0.7" fill="#1D4ED8" />
+    <rect x="11" y="11" width="2" height="1.5" rx="0.4" fill="#EF4444" />
+    {/* T4 cell */}
+    <circle cx="19" cy="12" r="5" fill="#F0FDFA" stroke="#0D9488" strokeWidth="1.2" />
+    <circle cx="19" cy="12" r="2" fill="#A7F3D0" stroke="#0D9488" strokeWidth="0.7" />
+    {/* TCR prongs */}
+    <line x1="14" y1="10.5" x2="15.5" y2="9.5" stroke="#0D9488" strokeWidth="1" strokeLinecap="round" />
+    <line x1="14" y1="13.5" x2="15.5" y2="14.5" stroke="#0D9488" strokeWidth="1" strokeLinecap="round" />
+    {/* IL signal molecules */}
+    <circle cx="22" cy="7" r="1.5" fill="#7C3AED" opacity="0.7" />
+    <circle cx="23.5" cy="12" r="1.2" fill="#7C3AED" opacity="0.55" />
+    <circle cx="22" cy="17" r="1.3" fill="#7C3AED" opacity="0.6" />
+  </svg>
+);
+
+/** Humoral section: Y-shaped antibody with antigen epitopes */
+export const AntibodyIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+    {/* Fc stem */}
+    <line x1="12" y1="22" x2="12" y2="14" stroke="#0369A1" strokeWidth="2.5" strokeLinecap="round" />
+    {/* Fab arms */}
+    <line x1="12" y1="14" x2="6" y2="7" stroke="#0369A1" strokeWidth="2.2" strokeLinecap="round" />
+    <line x1="12" y1="14" x2="18" y2="7" stroke="#0369A1" strokeWidth="2.2" strokeLinecap="round" />
+    {/* Fc constant region domains */}
+    <circle cx="12" cy="22.5" r="1.8" fill="#BAE6FD" stroke="#0369A1" strokeWidth="0.7" />
+    <circle cx="12" cy="18.5" r="1.5" fill="#BAE6FD" stroke="#0369A1" strokeWidth="0.6" />
+    {/* Antigen at Fab tips */}
+    <circle cx="5.5" cy="5.5" r="3" fill="#FEE2E2" stroke="#EF4444" strokeWidth="1" />
+    <circle cx="18.5" cy="5.5" r="3" fill="#FEE2E2" stroke="#EF4444" strokeWidth="1" />
+    {/* Epitope groove */}
+    <path d="M4 5 Q5.5 3.5 7 5" stroke="#EF4444" strokeWidth="0.8" fill="none" strokeLinecap="round" />
+    <path d="M17 5 Q18.5 3.5 20 5" stroke="#EF4444" strokeWidth="0.8" fill="none" strokeLinecap="round" />
+  </svg>
+);
+
+/** Interactive Pathway section: three sequential immune stages connected by arrows */
+export const PathwayIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+    {/* Stage 0 — pathogen (red virus particle) */}
+    <circle cx="3.5" cy="12" r="3" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.1" />
+    <circle cx="3.5" cy="12" r="1" fill="#DC2626" opacity="0.5" />
+    {[0, 90, 180, 270].map((deg, i) => {
+      const a = (deg * Math.PI) / 180;
+      return <line key={i}
+        x1={3.5 + Math.cos(a) * 3} y1={12 + Math.sin(a) * 3}
+        x2={3.5 + Math.cos(a) * 4.5} y2={12 + Math.sin(a) * 4.5}
+        stroke="#DC2626" strokeWidth="0.8" strokeLinecap="round" />;
+    })}
+    {/* Arrow 1 */}
+    <path d="M6.5 12 L8 12" stroke="#CBD5E1" strokeWidth="1.1" strokeLinecap="round" />
+    <path d="M7.2 10.8 L8.7 12 L7.2 13.2" stroke="#CBD5E1" strokeWidth="1"
+      strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    {/* Stage 1 — macrophage (blue lymphocyte with nucleus) */}
+    <circle cx="11.5" cy="12" r="3" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="1.1" />
+    <circle cx="11.5" cy="12" r="1.2" fill="#93C5FD" stroke="#1D4ED8" strokeWidth="0.6" />
+    {/* Arrow 2 */}
+    <path d="M14.5 12 L16 12" stroke="#CBD5E1" strokeWidth="1.1" strokeLinecap="round" />
+    <path d="M15.2 10.8 L16.7 12 L15.2 13.2" stroke="#CBD5E1" strokeWidth="1"
+      strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    {/* Stage 2 — elimination (green check) */}
+    <circle cx="19.5" cy="12" r="3" fill="#DCFCE7" stroke="#059669" strokeWidth="1.1" />
+    <path d="M17.8 12 L19.3 13.8 L21.8 10.5" stroke="#059669" strokeWidth="1.4"
+      strokeLinecap="round" strokeLinejoin="round" fill="none" />
+  </svg>
+);
+
+/** Neuron icon for Knowledge Check quiz section */
+export const NeuronIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+    {/* Neuron cell body */}
+    <circle cx="11" cy="12" r="4.5" fill="#EDE9FE" stroke="#7C3AED" strokeWidth="1.3" />
+    {/* Nucleus */}
+    <circle cx="11" cy="12" r="1.8" fill="#DDD6FE" stroke="#7C3AED" strokeWidth="0.7" />
+    {/* Dendrites */}
+    <line x1="7.5" y1="8" x2="9" y2="10" stroke="#7C3AED" strokeWidth="1.1" strokeLinecap="round" />
+    <line x1="5" y1="12" x2="6.5" y2="12" stroke="#7C3AED" strokeWidth="1.1" strokeLinecap="round" />
+    <line x1="7.5" y1="16" x2="9" y2="14" stroke="#7C3AED" strokeWidth="1.1" strokeLinecap="round" />
+    {/* Dendrite sub-branches */}
+    <line x1="7.5" y1="8" x2="5.5" y2="5.5" stroke="#7C3AED" strokeWidth="0.8" strokeLinecap="round" />
+    <line x1="7.5" y1="8" x2="5.5" y2="9" stroke="#7C3AED" strokeWidth="0.8" strokeLinecap="round" />
+    <line x1="5" y1="12" x2="3" y2="10.5" stroke="#7C3AED" strokeWidth="0.8" strokeLinecap="round" />
+    <line x1="5" y1="12" x2="3" y2="13.5" stroke="#7C3AED" strokeWidth="0.8" strokeLinecap="round" />
+    <line x1="7.5" y1="16" x2="5.5" y2="18.5" stroke="#7C3AED" strokeWidth="0.8" strokeLinecap="round" />
+    {/* Axon */}
+    <line x1="15.5" y1="12" x2="21" y2="12" stroke="#7C3AED" strokeWidth="1.2" strokeLinecap="round" />
+    {/* Myelin sheath segments */}
+    <line x1="17" y1="10.5" x2="17" y2="13.5" stroke="#A78BFA" strokeWidth="1.8" strokeLinecap="round" opacity="0.5" />
+    <line x1="19" y1="10.5" x2="19" y2="13.5" stroke="#A78BFA" strokeWidth="1.8" strokeLinecap="round" opacity="0.5" />
+    {/* Synaptic terminal */}
+    <circle cx="21.5" cy="12" r="2" fill="#DDD6FE" stroke="#7C3AED" strokeWidth="1" />
+    <circle cx="21.5" cy="12" r="0.7" fill="#7C3AED" opacity="0.6" />
+  </svg>
+);
+
+/** Cell-Mediated section: CTL delivering perforin to infected cell */
+export const CTLAttackIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+    {/* Infected cell */}
+    <ellipse cx="7" cy="12" rx="5.5" ry="7" fill="#F5F3FF" stroke="#7C3AED" strokeWidth="1.2" />
+    {/* Viral particle inside */}
+    <circle cx="5.5" cy="10" r="1.8" fill="#EDE9FE" stroke="#7C3AED" strokeWidth="0.7" />
+    {/* Perforin pores in membrane */}
+    <ellipse cx="12.5" cy="11" rx="1.2" ry="2.5" fill="#6D28D9" opacity="0.65" />
+    <ellipse cx="12.5" cy="16" rx="1" ry="2" fill="#6D28D9" opacity="0.45" />
+    {/* CTL */}
+    <circle cx="19.5" cy="12" r="4.5" fill="#F0FDFA" stroke="#0D9488" strokeWidth="1.2" />
+    <circle cx="19.5" cy="12" r="1.8" fill="#6EE7B7" stroke="#0D9488" strokeWidth="0.7" />
+    {/* Granzyme delivery arrow */}
+    <path d="M15 12 L14 12" stroke="#7C3AED" strokeWidth="1" strokeDasharray="1.5 0.8" strokeLinecap="round" />
+    {/* Apoptosis fragment top-left */}
+    <ellipse cx="3" cy="5" rx="2.5" ry="1.5" fill="#DDD6FE" stroke="#7C3AED" strokeWidth="0.8"
+      transform="rotate(-20, 3, 5)" />
+  </svg>
+);
