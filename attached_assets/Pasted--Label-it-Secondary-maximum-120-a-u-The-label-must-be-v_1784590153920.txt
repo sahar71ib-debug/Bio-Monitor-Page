@@ -1,0 +1,82 @@
+ Label it:
+  “Secondary maximum: 120 a.u.”
+
+The label must be visually connected to the peak and must not appear before or after the highest point.
+
+3. Curve behavior
+
+Each curve should:
+
+- Begin at 0 a.u. after the corresponding antigen exposure
+- Increase after its latency period
+- Reach one clearly visible maximum
+- Decrease gradually after the maximum
+
+The maximum value must correspond to the highest Y-coordinate reached by that curve.
+
+Do not draw the maximum point on:
+- the rising part of the curve
+- the descending part of the curve
+- the X-axis
+- a separate location not touching the curve
+
+4. Latency periods
+
+Keep these demonstration values:
+
+Primary immune response:
+- Latency period: 6 days
+- Maximum amount: 40 a.u.
+
+Secondary immune response:
+- Latency period: 2 days
+- Maximum amount: 120 a.u.
+
+Make sure the curves begin increasing only after the appropriate latency period following each antigen exposure.
+
+5. Axes and labels
+
+Keep:
+
+- X-axis: Time in days
+- Y-axis: Amount of antibodies in a.u.
+- First exposure to the antigen
+- Second exposure to the same antigen
+- Primary immune response
+- Secondary immune response
+
+Make sure the Y-axis range includes 120 a.u. clearly and leaves enough space for the secondary peak label.
+
+6. Technical correction
+
+Inspect the graph data points used by the chart.
+
+Make sure:
+
+- The primary data point with value 40 is the highest primary-response point.
+- The secondary data point with value 120 is the highest secondary-response point.
+- The peak markers use the same X and Y coordinates as those maximum data points.
+- The labels are anchored to those exact points.
+- Tooltip values match the graph labels.
+
+Do not position the markers using arbitrary CSS coordinates disconnected from the data.
+
+7. Responsive design
+
+Make sure the peak points and their labels remain correctly attached to the curves on:
+
+- Desktop
+- Tablet
+- Mobile
+
+Prevent labels from being cut off or overlapping the axes.
+
+8. Testing
+
+Verify visually that:
+
+- The 40 a.u. point is at the top of the primary curve.
+- The 120 a.u. point is at the top of the secondary curve.
+- Both curves descend after their maximum points.
+- The labels remain correct after resizing the screen.
+- No questions or correction logic are changed.

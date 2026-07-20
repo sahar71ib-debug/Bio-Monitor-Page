@@ -64,11 +64,29 @@ const Q1_MODEL = `The latency period of the primary immune response is 6 days, w
 const Q2_MODEL = `The secondary immune response is faster and more amplified because specific memory lymphocytes were formed after the first exposure to the antigen. During the second exposure, these memory lymphocytes rapidly multiply and differentiate into effector cells, leading to faster and greater antibody production.`;
 
 /* ─── Graph — exact values: primary 40 a.u., secondary 120 a.u. ─────────────
-   X: day 0 (x=65) → day 56 (x=545), 480 px / 56 days = 8.571 px/day
-   Y: 0 a.u. (y=240) → 120 a.u. (y=30), 210 px / 120 a.u. = 1.75 px/a.u.
-   Primary peak: day 14 (x=185), 40 a.u. → y=240−70=170
-   1st injection: day 0 (x=65); 2nd injection: day 28 (x=305)
-   Secondary latency: 2 days → starts day 30 (x=322); peak day 34 (x=356), y=30
+   Coordinate system
+   ─────────────────
+   X: day 0  → x=65   day 56 → x=545   scale: 480px / 56 days = 8.5714 px/day
+   Y: 0 a.u. → y=242  120 a.u. → y=30  scale: 212px / 120 a.u. = 1.7667 px/a.u.
+
+   Key X positions (px)
+     day 0  → x=65   (1st injection)
+     day 6  → x=116  (end of primary latency)
+     day 14 → x=185  (primary peak)
+     day 28 → x=305  (2nd injection)
+     day 30 → x=322  (end of secondary latency)
+     day 34 → x=359  (secondary peak)
+
+   Key Y positions (px)
+     40 a.u.  → y = 242 − 40×(212/120) = 242 − 70.67 ≈ 171
+     120 a.u. → y = 30  (top of usable area)
+
+   Peak tangent rule
+   ─────────────────
+   For a cubic Bézier P0-CP1-CP2-P3 the tangent at P3 = 3*(P3−CP2).
+   Setting CP2_y = P3_y makes this tangent horizontal → no overshoot after the peak.
+   Likewise, setting CP1_y = P0_y for the following segment makes the exit horizontal.
+   Both peaks use this rule so the peak dot sits exactly on the curve's highest point.
 ──────────────────────────────────────────────────────────────────────────── */
 const ImmunoGraph = () => (
   <svg
@@ -93,10 +111,10 @@ const ImmunoGraph = () => (
 
     {/* Grid lines: 30 / 60 / 90 / 120 a.u. */}
     {[
-      { y: 187.5, label: '30' },
-      { y: 135,   label: '60' },
-      { y: 82.5,  label: '90' },
-      { y: 30,    label: '120' },
+      { y: 189, label: '30' },
+      { y: 136, label: '60' },
+      { y: 83,  label: '90' },
+      { y: 30,  label: '120' },
     ].map(({ y, label }) => (
       <g key={label}>
         <line x1="65" y1={y} x2="548" y2={y} stroke="#E2E8F0" strokeWidth="1" strokeDasharray="4 3" />
@@ -142,7 +160,7 @@ const ImmunoGraph = () => (
       2nd injection (day 28)
     </text>
 
-    {/* ── Latency period annotations ── */}
+    {/* ── Latency annotations ── */}
     {/* Primary latency: day 0 → day 6 (x=65 → x=116) */}
     <line x1="65" y1="280" x2="116" y2="280" stroke="#3B82F6" strokeWidth="1.5" />
     <line x1="65" y1="276" x2="65" y2="284" stroke="#3B82F6" strokeWidth="1.5" />
@@ -155,55 +173,98 @@ const ImmunoGraph = () => (
     <line x1="322" y1="276" x2="322" y2="284" stroke="#0EA5E9" strokeWidth="1.5" />
     <text x="313" y="294" fontSize="8" fill="#0369A1" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontWeight="600">2 days</text>
 
-    {/* ── Primary response: flat 0–6 days, peak day 14 at 40 a.u. (y=170), back to 0 by day 28 ── */}
+    {/*
+      ── PRIMARY IMMUNE RESPONSE ──────────────────────────────────────────────
+      Flat baseline from day 0 (x=65) to end of latency day 6 (x=116) at y=242.
+
+      Rise segment  (116,242) → peak (185,171)
+        CP1 = (145,242)  — departs horizontally from baseline
+        CP2 = (180,171)  — CP2_y equals peak_y → HORIZONTAL tangent at peak  ✓
+        No control point pulls the curve above y=171 during the rise.
+
+      Fall segment  (185,171) → (305,242)
+        CP1 = (190,171)  — CP1_y equals peak_y → HORIZONTAL tangent leaving peak ✓
+        CP2 = (268,240)  — approaches baseline smoothly
+        No control point pulls the curve above y=171 during the fall.
+
+      Result: the curve's highest pixel is exactly (185,171) — where the dot sits.
+    */}
     <path
-      d="M 65,242 L 116,242 C 140,242 162,210 185,170 C 208,130 222,158 248,196 C 268,224 290,240 305,241 Z"
+      d="M 65,242 L 116,242 C 145,242 180,171 185,171 C 190,171 268,240 305,242 Z"
       fill="url(#epG1)"
     />
     <path
-      d="M 65,242 L 116,242 C 140,242 162,210 185,170 C 208,130 222,158 248,196 C 268,224 290,240 305,241"
+      d="M 65,242 L 116,242 C 145,242 180,171 185,171 C 190,171 268,240 305,242"
       fill="none" stroke="#3B82F6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
     />
 
-    {/* ── Secondary response: flat 28–30 days, peak day 34 at 120 a.u. (y=30), decline ── */}
+    {/*
+      ── SECONDARY IMMUNE RESPONSE ────────────────────────────────────────────
+      Continues from end of primary at (305,242).
+      Flat from day 28 (x=305) to end of latency day 30 (x=322) at y=242.
+
+      Rise segment  (322,242) → peak (359,30)
+        CP1 = (333,242)  — departs horizontally from baseline
+        CP2 = (355,30)   — CP2_y equals peak_y (30) → HORIZONTAL tangent at peak ✓
+        The curve rises monotonically; no point goes above y=30.
+
+      Fall segment  (359,30) → (545,230)
+        CP1 = (363,30)   — CP1_y equals peak_y → HORIZONTAL tangent leaving peak ✓
+        CP2 = (460,195)  — controlled long decline
+        The curve descends monotonically; no bounce back up.
+
+      Result: the curve's highest pixel is exactly (359,30) — where the dot sits.
+    */}
     <path
-      d="M 305,241 L 322,241 C 335,230 345,120 356,30 C 367,30 384,75 408,120 C 432,165 470,208 545,230 L 545,242 Z"
+      d="M 305,242 L 322,242 C 333,242 355,30 359,30 C 363,30 460,195 545,230 L 545,242 Z"
       fill="url(#epG2)"
     />
     <path
-      d="M 305,241 L 322,241 C 335,230 345,120 356,30 C 367,30 384,75 408,120 C 432,165 470,208 545,230"
+      d="M 305,242 L 322,242 C 333,242 355,30 359,30 C 363,30 460,195 545,230"
       fill="none" stroke="#0EA5E9" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
     />
 
-    {/* Dotted horizontal reference: 40 a.u. (y=170) from y-axis to primary peak */}
-    <line x1="65" y1="170" x2="185" y2="170" stroke="#3B82F6" strokeWidth="1" strokeDasharray="3 2" opacity="0.5" />
-    {/* Dotted horizontal reference: 120 a.u. (y=30) from y-axis to secondary peak */}
-    <line x1="65" y1="30" x2="356" y2="30" stroke="#0EA5E9" strokeWidth="1" strokeDasharray="3 2" opacity="0.5" />
+    {/* Dotted horizontal reference lines from Y-axis to each peak */}
+    <line x1="65" y1="171" x2="185" y2="171" stroke="#3B82F6" strokeWidth="1" strokeDasharray="3 2" opacity="0.5" />
+    <line x1="65" y1="30"  x2="359" y2="30"  stroke="#0EA5E9" strokeWidth="1" strokeDasharray="3 2" opacity="0.5" />
 
-    {/* Primary peak annotation — day 14, 40 a.u. */}
-    <circle cx="185" cy="170" r="4" fill="#3B82F6" />
-    <line x1="185" y1="170" x2="208" y2="148" stroke="#3B82F6" strokeWidth="1" />
-    <rect x="186" y="134" width="78" height="16" rx="3" fill="#EFF6FF" stroke="#BFDBFE" strokeWidth="1" />
-    <text x="225" y="144.5" fontSize="8.5" fill="#1D4ED8" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontWeight="700">
-      40 a.u. — day 14
+    {/*
+      ── PRIMARY PEAK MARKER ─────────────────────────────────────────────────
+      Dot at (185,171) — the exact endpoint of the rise segment and start of the
+      fall segment, where both tangents are horizontal. This is provably the
+      curve's highest point (no control point in either adjacent segment has
+      y < 171).
+      Label: "Primary maximum: 40 a.u."
+    */}
+    <circle cx="185" cy="171" r="4.5" fill="#3B82F6" stroke="white" strokeWidth="1.5" />
+    <line x1="185" y1="171" x2="200" y2="143" stroke="#3B82F6" strokeWidth="1.2" />
+    <rect x="201" y="128" width="137" height="17" rx="3" fill="#EFF6FF" stroke="#BFDBFE" strokeWidth="1" />
+    <text x="269.5" y="140" fontSize="8" fill="#1D4ED8" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontWeight="700">
+      Primary maximum: 40 a.u.
     </text>
 
-    {/* Secondary peak annotation — day 34, 120 a.u. */}
-    <circle cx="356" cy="30" r="4" fill="#0EA5E9" />
-    <line x1="356" y1="30" x2="390" y2="18" stroke="#0EA5E9" strokeWidth="1" />
-    <rect x="391" y="8" width="86" height="16" rx="3" fill="#F0F9FF" stroke="#BAE6FD" strokeWidth="1" />
-    <text x="434" y="18.5" fontSize="8.5" fill="#0369A1" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontWeight="700">
-      120 a.u. — day 34
+    {/*
+      ── SECONDARY PEAK MARKER ───────────────────────────────────────────────
+      Dot at (359,30) — the exact endpoint of the rise segment and start of the
+      fall segment, where both tangents are horizontal. This is the curve's
+      highest point (y=30 = 120 a.u.).
+      Label: "Secondary maximum: 120 a.u."
+    */}
+    <circle cx="359" cy="30" r="4.5" fill="#0EA5E9" stroke="white" strokeWidth="1.5" />
+    <line x1="359" y1="30" x2="383" y2="16" stroke="#0EA5E9" strokeWidth="1.2" />
+    <rect x="385" y="5" width="158" height="17" rx="3" fill="#F0F9FF" stroke="#BAE6FD" strokeWidth="1" />
+    <text x="464" y="17" fontSize="8" fill="#0369A1" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontWeight="700">
+      Secondary maximum: 120 a.u.
     </text>
 
     {/* Legend */}
-    <rect x="67" y="44" width="130" height="34" rx="5" fill="white" stroke="#E2E8F0" strokeWidth="1" />
-    <line x1="76" y1="56" x2="94" y2="56" stroke="#3B82F6" strokeWidth="2.5" />
-    <circle cx="85" cy="56" r="2.5" fill="#3B82F6" />
-    <text x="98" y="59" fontSize="8" fill="#334155" fontFamily="DM Sans, sans-serif">Primary immune response</text>
-    <line x1="76" y1="70" x2="94" y2="70" stroke="#0EA5E9" strokeWidth="2.5" />
-    <circle cx="85" cy="70" r="2.5" fill="#0EA5E9" />
-    <text x="98" y="73" fontSize="8" fill="#334155" fontFamily="DM Sans, sans-serif">Secondary immune response</text>
+    <rect x="67" y="46" width="133" height="34" rx="5" fill="white" stroke="#E2E8F0" strokeWidth="1" />
+    <line x1="76" y1="58" x2="94" y2="58" stroke="#3B82F6" strokeWidth="2.5" />
+    <circle cx="85" cy="58" r="2.5" fill="#3B82F6" />
+    <text x="98" y="61" fontSize="8" fill="#334155" fontFamily="DM Sans, sans-serif">Primary immune response</text>
+    <line x1="76" y1="72" x2="94" y2="72" stroke="#0EA5E9" strokeWidth="2.5" />
+    <circle cx="85" cy="72" r="2.5" fill="#0EA5E9" />
+    <text x="98" y="75" fontSize="8" fill="#334155" fontFamily="DM Sans, sans-serif">Secondary immune response</text>
   </svg>
 );
 
