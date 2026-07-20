@@ -1,0 +1,248 @@
+Modify the existing “Try Exam Practice” feature in BioMonitor AI.
+
+Current problem:
+The “Try Exam Practice” button opens a DNA exercise. Replace that DNA exercise with an Immunology exercise.
+
+Keep the landing page, Immunology lesson, quiz, AI Tutor, design, colors, routes, and other pages unchanged.
+
+1. Update the button and route
+
+Make every “Try Exam Practice” button open:
+
+/practice/immunology
+
+Do not open the DNA practice page.
+
+Change any visible title from:
+“DNA Practice”
+or
+“Genetics Practice”
+
+to:
+
+“Immunology Official Exam Practice”
+
+2. Practice page introduction
+
+Add:
+
+Title:
+“Immunology Official Exam Practice”
+
+Subtitle:
+“Analyze a biological document, apply the correct action verbs, and improve your official exam answer.”
+
+Display:
+
+- Chapter: Immunology
+- Skills: Document analysis and scientific explanation
+- Total score: 6 marks
+- Recommended time: 8 minutes
+
+3. Biological document
+
+Display the existing graph comparing the primary and secondary immune responses.
+
+The graph must show:
+
+- X-axis: Time in days
+- Y-axis: Amount of antibodies in a.u.
+- First injection of the antigen
+- Second injection of the same antigen
+- Primary immune response
+- Secondary immune response
+
+Use these clear demonstration values:
+
+Primary immune response:
+- Latency period: 6 days
+- Maximum antibody amount: 40 a.u.
+
+Secondary immune response:
+- Latency period: 2 days
+- Maximum antibody amount: 120 a.u.
+
+Clearly label the graph:
+
+“Demonstration biological document”
+
+4. Question 1
+
+Add:
+
+“Using values from the graph, show that the secondary immune response is faster and more amplified than the primary immune response.”
+
+Display:
+
+- Action verb: Show that
+- Maximum score: 4 marks
+- Recommended time: 5 minutes
+
+Add a collapsible guidance box titled:
+
+“Understand the Action Verb”
+
+Display:
+
+“To show that a statement is correct, extract precise evidence from the biological document and use it to support every part of the statement.”
+
+Expected answer method:
+
+1. Indicate the latency period of the primary immune response.
+2. Indicate the latency period of the secondary immune response.
+3. Use both values to show that the secondary response is faster.
+4. Indicate the maximum amount of antibodies during the primary response.
+5. Indicate the maximum amount of antibodies during the secondary response.
+6. Use both values to show that the secondary response is more amplified.
+
+Do not ask the student to explain the biological cause in Question 1.
+
+5. Question 2
+
+Add:
+
+“Explain why the secondary immune response is faster and more amplified than the primary immune response.”
+
+Display:
+
+- Action verb: Explain
+- Maximum score: 2 marks
+- Recommended time: 3 minutes
+
+Add this guidance:
+
+“To explain, identify the biological mechanism responsible for the observed result.”
+
+Expected scientific ideas:
+
+- Specific memory lymphocytes were formed after the first exposure.
+- During the second exposure, these cells rapidly multiply.
+- They differentiate into effector cells.
+- This causes faster and greater antibody production.
+
+6. Student answer areas
+
+Create two separate text areas:
+
+- Answer to Question 1
+- Answer to Question 2
+
+For each answer area, add:
+
+- Placeholder: “Write or paste your answer here…”
+- Live word count
+- Save Draft
+- Clear Answer
+
+Add one main button:
+
+“Submit My Answers”
+
+Save the answers locally in the browser.
+
+7. Rubric-based demonstration correction
+
+Do not connect a real external AI model in this step.
+
+When the student submits both answers, display a structured correction.
+
+Question 1 rubric — 4 marks:
+
+- Indicates primary latency period: 6 days — 0.5 mark
+- Indicates secondary latency period: 2 days — 0.5 mark
+- Uses both values to conclude that the secondary response is faster — 1 mark
+- Indicates primary maximum antibody amount: 40 a.u. — 0.5 mark
+- Indicates secondary maximum antibody amount: 120 a.u. — 0.5 mark
+- Uses both values to conclude that the secondary response is more amplified — 1 mark
+
+Model answer for Question 1:
+
+“The latency period of the primary immune response is 6 days, whereas that of the secondary immune response is 2 days. Therefore, the secondary immune response is faster than the primary immune response. The maximum amount of antibodies reaches 40 a.u. during the primary response and 120 a.u. during the secondary response. Therefore, the secondary immune response is more amplified than the primary immune response.”
+
+Do not award full marks for a general answer such as:
+
+“The secondary immune response is faster and more amplified.”
+
+Numerical values from the graph are required.
+
+Question 2 rubric — 2 marks:
+
+- Mentions specific memory lymphocytes formed after the first exposure — 1 mark
+- Explains their rapid multiplication and differentiation into effector cells during the second exposure — 1 mark
+
+Model answer for Question 2:
+
+“The secondary immune response is faster and more amplified because specific memory lymphocytes were formed after the first exposure. During the second exposure, these cells rapidly multiply and differentiate into effector cells, leading to faster and greater antibody production.”
+
+8. Correction results
+
+Display:
+
+- Question 1 score out of 4
+- Question 2 score out of 2
+- Total score out of 6
+- Values correctly extracted
+- Missing numerical evidence
+- Correct scientific ideas
+- Missing scientific ideas
+- Action-verb feedback
+- Improved answer for each question
+
+Organize the feedback into cards:
+
+- Your Score
+- What You Did Well
+- What Is Missing
+- Document Evidence
+- Action Verb Check
+- Improved Answers
+
+Display this label:
+
+“Prototype AI-assisted correction based on a teacher-defined rubric.”
+
+9. Navigation
+
+Add working buttons:
+
+- Back to Home
+- Return to Immunology Lesson
+- Ask the AI Tutor
+- Improve My Answer
+- Retry Practice
+
+Make sure no button opens the previous DNA practice.
+
+10. Remove DNA content
+
+Remove or hide from the current prototype:
+
+- DNA diagrams
+- DNA mutation questions
+- Genetics labels
+- DNA model answers
+- DNA practice cards
+
+Do not delete reusable components if they are needed later, but do not show DNA content in the current student journey.
+
+11. Testing
+
+Test this exact flow:
+
+Landing Page
+→ Try Exam Practice
+→ Immunology Official Exam Practice
+→ Read the graph
+→ Answer both questions
+→ Submit
+→ View rubric-based correction
+→ Improve the answers
+
+Confirm that:
+
+- No DNA page appears
+- The graph is readable
+- Both answer boxes work
+- Scores are displayed
+- Routes work after refreshing
+- The page works on desktop and mobile

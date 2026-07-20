@@ -776,7 +776,7 @@ const Hero = () => {
               size="lg"
               variant="outline"
               className="h-12 px-7 text-base font-medium rounded-full border-primary/25 text-primary hover:bg-primary/5 hover:border-primary/40 transition-all duration-200"
-              onClick={() => document.querySelector('#exam-practice')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => navigate('/exam-practice')}
             >
               <ClipboardList className="mr-2 h-4 w-4 text-accent" />
               Try Exam Practice
@@ -1168,30 +1168,29 @@ const AICorrection = () => (
           >
             <div className="flex items-center gap-2 mb-4 pb-4 border-b border-border/50">
               <FileText className="h-5 w-5 text-primary" />
-              <span className="font-semibold text-sm">Practice: Genetics — Session 2023</span>
+              <span className="font-semibold text-sm">Practice: Immunology — Official Exam Style</span>
             </div>
             <div className="space-y-4">
               <div className="bg-muted/50 p-4 rounded-lg">
                 <p className="text-sm font-medium mb-2">Question:</p>
-                <p className="text-sm text-foreground/90">Explain the mechanism of semi-conservative DNA replication, naming the enzymes involved at each stage.</p>
+                <p className="text-sm text-foreground/90">Explain why the secondary immune response is faster and more amplified than the primary immune response.</p>
               </div>
 
               <div className="bg-background border border-border p-4 rounded-lg">
                 <p className="text-sm font-medium mb-2 text-muted-foreground">Your Answer:</p>
-                <p className="text-sm text-foreground">DNA unwinds and each strand serves as a template. New bases are added to form two new identical molecules.</p>
+                <p className="text-sm text-foreground">The secondary immune response is faster and produces more antibodies because of memory cells.</p>
               </div>
 
               <div className="bg-accent/10 border border-accent/20 p-4 rounded-lg relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-2 h-full bg-accent" />
                 <div className="flex items-center gap-2 mb-2">
                   <Brain className="h-4 w-4 text-accent" />
-                  <p className="text-sm font-bold text-accent">AI Feedback (3/6 points)</p>
+                  <p className="text-sm font-bold text-accent">AI Feedback (1 / 2 points)</p>
                 </div>
                 <p className="text-sm text-foreground/90 leading-relaxed">
-                  Your answer captures the basic idea but is missing required mechanisms and enzymes.<br /><br />
-                  <span className="font-semibold text-destructive">Missing points:</span><br />
-                  1. Name <span className="font-mono text-xs bg-muted px-1">helicase</span> (unwinds the double helix) and <span className="font-mono text-xs bg-muted px-1">DNA polymerase III</span> (adds nucleotides 5'→3').<br />
-                  2. Mention <span className="font-mono text-xs bg-muted px-1">primase</span> (lays RNA primer) and <span className="font-mono text-xs bg-muted px-1">ligase</span> (joins Okazaki fragments on the lagging strand).
+                  You identified memory cells — that earns 1 mark. To reach full marks, explain the mechanism precisely.<br /><br />
+                  <span className="font-semibold text-destructive">Missing point:</span><br />
+                  Explain that during the second exposure, memory lymphocytes <span className="font-mono text-xs bg-muted px-1">rapidly multiply</span> and <span className="font-mono text-xs bg-muted px-1">differentiate into effector cells</span>, leading to faster and greater antibody production.
                 </p>
               </div>
             </div>
@@ -1209,11 +1208,11 @@ const QuestionBank = () => {
   const questions = [
     {
       type: 'Document Analysis',
-      marks: '7 marks',
+      marks: '6 marks',
       difficulty: 'Medium',
       color: 'bg-primary/10 text-primary border-primary/20',
-      q: 'Analyze the electrophoresis gel provided and deduce the genotype of each individual. Justify your answers using the banding patterns.',
-      tags: ['Genetics', 'Gel Electrophoresis', 'Deduction'],
+      q: 'Using the graph of primary and secondary immune responses, show that the secondary immune response is faster and more amplified than the primary immune response.',
+      tags: ['Immunology', 'Antibody Response', 'Show that'],
     },
     {
       type: 'Explanatory Question',

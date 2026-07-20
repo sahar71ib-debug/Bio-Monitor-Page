@@ -6,6 +6,7 @@ import LandingPage from '@/pages/LandingPage';
 import StudentDashboard from '@/pages/StudentDashboard';
 import ImmunologyLesson from '@/pages/ImmunologyLesson';
 import AITutorPage from '@/pages/AITutorPage';
+import ExamPracticePage from '@/pages/ExamPracticePage';
 import NotFound from '@/pages/not-found';
 
 const queryClient = new QueryClient();
@@ -19,6 +20,7 @@ function Router() {
       {/* Alias without the plural so both spellings always work */}
       <Route path="/lesson/immunology" component={ImmunologyLesson} />
       <Route path="/ai-tutor" component={AITutorPage} />
+      <Route path="/exam-practice" component={ExamPracticePage} />
       <Route component={NotFound} />
     </Switch>
   );
