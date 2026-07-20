@@ -1,0 +1,81 @@
+Modify the existing Immunology lesson in BioMonitor AI.
+
+Keep all current lesson content, routes, quiz, graph, colors, layout, and other illustrations unchanged.
+
+Replace or improve the current section about the humoral immune response.
+
+Use the uploaded image located at:
+
+/images/humoral-response-simple.png
+
+Add it as the main illustration for the section.
+
+1. Section title
+
+Use this title:
+
+“Humoral Immune Response”
+
+2. Display the uploaded illustration
+
+Use the uploaded image as the main visual of this section.
+
+Display requirements:
+- show the full image without cropping important labels
+- preserve image proportions
+- center the image
+- make it responsive on desktop, tablet, and mobile
+- use a clean card-style container
+- add rounded corners
+- add a subtle shadow
+- add alt text:
+  “Humoral immune response showing B-cell activation, IL-4 secretion, clonal expansion, plasma cells, memory B cells, antibody neutralization, and specificity”
+
+3. Add a short explanation above or below the image
+
+Use this text:
+
+“In the humoral immune response, a specific B lymphocyte binds its matching antigen. After helper T4 activation, the T4 lymphocyte secretes IL-4, which helps activate the specific B lymphocyte. The B lymphocyte undergoes clonal expansion and differentiates into plasma cells and memory B cells. Plasma cells produce specific antibodies that bind to the antigen and neutralize it.”
+
+4. Add a short summary below the illustration
+
+Show these steps as a numbered list or small cards:
+
+1. A specific B lymphocyte binds its matching antigen.
+2. A helper T lymphocyte (T4) is activated after antigen presentation.
+3. The activated T4 lymphocyte secretes IL-4.
+4. IL-4 helps activate the specific B lymphocyte.
+5. The B lymphocyte undergoes clonal expansion.
+6. The B lymphocyte differentiates into plasma cells and memory B cells.
+7. Plasma cells secrete specific antibodies.
+8. Antibodies bind specifically to the antigen and neutralize it.
+
+5. Scientific accuracy
+
+Make sure the section clearly shows:
+- specific binding between the B cell and its antigen
+- helper T4 lymphocyte
+- IL-4 secretion
+- clonal expansion of B lymphocytes
+- plasma cells
+- memory B cells
+- antibodies
+- neutralization
+- specificity between antigen and antibody
+
+Do not confuse:
+- B lymphocyte with plasma cell
+- helper T4 lymphocyte with T8 lymphocyte
+- antibody specificity with non-specific binding
+
+6. Do not modify anything else
+
+Do not change:
+- phagocytosis section
+- activation of the specific response section
+- quiz
+- exam practice
+- landing page
+- AI tutor
+
+Only improve or replace the visual content of the humoral immune response section.
