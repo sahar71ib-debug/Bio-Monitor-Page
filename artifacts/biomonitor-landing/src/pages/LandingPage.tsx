@@ -1455,7 +1455,9 @@ const FAQ = () => {
 /* ══════════════════════════════════════════════════════════════════════════
    FINAL CTA
 ══════════════════════════════════════════════════════════════════════════ */
-const FinalCTA = () => (
+const FinalCTA = () => {
+  const [, navigate] = useLocation();
+  return (
   <section id="cta" className="py-24 relative overflow-hidden bg-primary text-primary-foreground">
     <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff10_1px,transparent_1px),linear-gradient(to_bottom,#ffffff10_1px,transparent_1px)] bg-[size:4rem_4rem]" />
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -1474,23 +1476,33 @@ const FinalCTA = () => (
           Join Lebanese Grade 12 students who are learning Biology, improving every answer,
           and walking into their official exam with real confidence.
         </p>
-        <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
-          <Input
-            type="email"
-            placeholder="Enter your email address"
-            className="h-14 bg-background/10 border-primary-foreground/20 text-white placeholder:text-primary-foreground/50 focus-visible:ring-primary-foreground/30"
-          />
-          <Button type="submit" size="lg" className="h-14 px-8 bg-white text-primary hover:bg-white/90 whitespace-nowrap font-semibold">
-            Get Early Access
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button
+            size="lg"
+            className="h-14 px-8 bg-white text-primary hover:bg-white/90 font-semibold text-base rounded-full shadow-lg"
+            onClick={() => navigate('/lessons/immunology')}
+          >
+            <BookOpen className="mr-2 h-5 w-5" />
+            Start the Immunology Lesson
           </Button>
-        </form>
-        <p className="mt-5 text-sm text-primary-foreground/60">
-          Free to start. Designed for Lebanese Grade 12 SV students.
+          <Button
+            size="lg"
+            variant="outline"
+            className="h-14 px-8 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:border-primary-foreground/50 font-semibold text-base rounded-full"
+            onClick={() => navigate('/practice/immunology')}
+          >
+            <ClipboardList className="mr-2 h-5 w-5" />
+            Try Official Exam Practice
+          </Button>
+        </div>
+        <p className="mt-6 text-sm text-primary-foreground/60">
+          Explore a functional prototype with visual learning, an interactive quiz, and rubric-based official exam answer correction.
         </p>
       </motion.div>
     </div>
   </section>
-);
+  );
+};
 
 /* ══════════════════════════════════════════════════════════════════════════
    FOOTER
