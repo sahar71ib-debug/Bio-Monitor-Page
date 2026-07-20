@@ -1564,6 +1564,17 @@ const ImmunologyLesson = () => {
   const [studentAnswer, setStudentAnswer] = useState('');
   const [showExample, setShowExample] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [docSubmitted, setDocSubmitted] = useState(false);
+  const [docImproving, setDocImproving] = useState(false);
+  const [docScores, setDocScores] = useState<DocScores | null>(null);
+
+  const handleDocSubmit = () => {
+    const result = scoreDocAnswer(studentAnswer);
+    setDocScores(result);
+    setDocSubmitted(true);
+    setDocImproving(false);
+  };
+
   const [lessonComplete, setLessonComplete] = useState<boolean>(() => {
     try { return localStorage.getItem('biomonitor-immunology-complete') === 'true'; }
     catch { return false; }
@@ -2368,42 +2379,305 @@ const ImmunologyLesson = () => {
               </div>
               <h2 className="font-display text-xl font-bold text-foreground">Analyze a Biological Document</h2>
             </div>
-            <div className="bg-white rounded-2xl border border-border/50 shadow-sm p-5 sm:p-6">
-              <p className="text-sm text-muted-foreground mb-4 leading-relaxed">The graph below shows antibody concentration following two exposures to the same antigen.</p>
-              <div className="bg-gray-50 rounded-xl border border-border/30 p-4 mb-5">
-                <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide mb-3">Figure 1 — Antibody Concentration Following Two Antigen Exposures</p>
+            <div className="bg-white rounded-2xl border border-border/50 shadow-sm p-5 sm:p-6 space-y-4">
+
+              {/* Graph */}
+              <p className="text-sm text-muted-foreground leading-relaxed">The graph below shows the change in antibody concentration following a first exposure to an antigen.</p>
+              <div className="bg-gray-50 rounded-xl border border-border/30 p-4">
+                <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide mb-3">Figure 1 — Antibody Concentration Following Antigen Exposure</p>
                 <AntibodyGraph />
               </div>
-              <div className="bg-emerald-50 rounded-xl border border-emerald-200 p-4 mb-4">
+
+              {/* Question */}
+              <div className="bg-emerald-50 rounded-xl border border-emerald-200 p-4">
                 <div className="flex items-start gap-2.5">
                   <div className="h-5 w-5 rounded-full bg-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><span className="text-white text-xs font-bold">Q</span></div>
-                  <p className="text-sm font-semibold text-emerald-900 leading-snug">Compare the primary and secondary immune responses using information from the graph.</p>
+                  <div>
+                    <p className="text-sm font-semibold text-emerald-900 leading-snug">Specify the type of specific immune response revealed by the graph. Justify your answer using information from the graph.</p>
+                    <div className="flex flex-wrap items-center gap-2 mt-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-700/15 text-emerald-800 border border-emerald-300">Action verbs: Specify · Justify</span>
+                      <span className="text-[10px] font-semibold text-emerald-700">2 marks</span>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <Textarea
-                value={studentAnswer}
-                onChange={e => setStudentAnswer(e.target.value)}
-                placeholder="Write your answer here. Use scientific vocabulary and refer to specific values or observations from the graph…"
-                className="min-h-[120px] mb-3 text-sm resize-none border-border/60 focus:border-primary/50 rounded-xl"
-              />
-              <div className="flex flex-wrap gap-3 mb-4">
-                <Button size="sm" className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white">
-                  <Save className="mr-1.5 h-3.5 w-3.5" /> Save Answer
-                </Button>
-                <Button size="sm" variant="outline" className="rounded-full border-emerald-200 text-emerald-700 hover:bg-emerald-50" onClick={() => setShowExample(e => !e)}>
-                  <Eye className="mr-1.5 h-3.5 w-3.5" />{showExample ? 'Hide' : 'Show'} Example Answer
-                </Button>
-              </div>
+
+              {/* Answer area — shown before submission or when improving */}
+              {(!docSubmitted || docImproving) && (
+                <div className="space-y-3">
+                  <Textarea
+                    value={studentAnswer}
+                    onChange={e => setStudentAnswer(e.target.value)}
+                    placeholder="Name the type of immune response, then justify using values from the graph…"
+                    className="min-h-[120px] text-sm resize-none border-border/60 focus:border-primary/50 rounded-xl"
+                  />
+                  <div className="flex flex-wrap gap-2.5">
+                    <Button size="sm" className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white" onClick={() => { setSaved(true); setTimeout(() => setSaved(false), 2000); }}>
+                      <Save className="mr-1.5 h-3.5 w-3.5" />{saved ? 'Saved ✓' : 'Save Answer'}
+                    </Button>
+                    <Button size="sm" variant="outline" className="rounded-full border-emerald-200 text-emerald-700 hover:bg-emerald-50" onClick={() => setShowExample(e => !e)}>
+                      <Eye className="mr-1.5 h-3.5 w-3.5" />{showExample ? 'Hide' : 'Show'} Model Answer
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="rounded-full bg-gradient-to-r from-primary to-[hsl(191_95%_38%)] text-white ml-auto"
+                      disabled={!studentAnswer.trim()}
+                      onClick={handleDocSubmit}
+                    >
+                      <CheckCircle2 className="mr-1.5 h-3.5 w-3.5" />Submit for Correction
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Model answer toggle */}
               <AnimatePresence>
                 {showExample && (
-                  <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
+                  <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.28 }} className="overflow-hidden">
                     <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-4">
-                      <div className="flex items-center gap-2 mb-2"><CheckCircle2 className="h-4 w-4 text-emerald-600" /><span className="text-xs font-bold text-emerald-800 uppercase tracking-wide">Example Answer</span></div>
-                      <p className="text-sm text-emerald-900 leading-relaxed">The secondary immune response is faster and produces a higher antibody concentration than the primary response. This is due to the presence of specific memory lymphocytes formed during the first exposure. During the primary response, antibody concentration rises slowly reaching a moderate peak (~35 units), then declines. During the secondary response, the same antigen triggers a rapid and much more intense antibody production (~90 units), because memory cells respond without needing to activate naïve lymphocytes from scratch.</p>
+                      <div className="flex items-center gap-2 mb-2">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                        <span className="text-xs font-bold text-emerald-800 uppercase tracking-wide">Model Answer — 2 / 2</span>
+                      </div>
+                      <p className="text-sm text-emerald-900 leading-relaxed">{DOC_MODEL_ANSWER}</p>
                     </div>
                   </motion.div>
                 )}
               </AnimatePresence>
+
+              {/* ── Correction results ── */}
+              <AnimatePresence>
+                {docSubmitted && !docImproving && docScores && (
+                  <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.38 }} className="space-y-4">
+
+                    {/* Wrong-type coherence alert */}
+                    {docScores.wrongType && (
+                      <div className="flex items-start gap-2.5 px-4 py-3 rounded-xl border border-red-300 bg-red-50">
+                        <XCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
+                        <p className="text-xs font-semibold text-red-800">
+                          The type of immune response you identified is incorrect. Because the three criteria form one coherent justification, all marks are forfeited when the type is wrong. The graph shows antibodies — this identifies a <strong>humoral</strong> immune response.
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Score bar */}
+                    <div className="rounded-2xl border border-border/50 bg-white shadow-sm overflow-hidden">
+                      <div className="px-5 py-4 border-b border-border/30 bg-gradient-to-r from-primary/5 to-accent/5 flex items-center justify-between gap-3 flex-wrap">
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10"><Trophy className="h-5 w-5 text-primary" /></div>
+                          <div>
+                            <h4 className="font-display text-sm font-bold text-foreground">Your Score</h4>
+                            <p className="text-xs text-muted-foreground">Demonstration correction based on keyword detection</p>
+                          </div>
+                        </div>
+                        <p className="font-display text-2xl font-bold" style={{ color: docScores.total >= 1.5 ? '#059669' : docScores.total >= 1 ? '#0369A1' : '#B45309' }}>
+                          {docScores.total} / 2
+                        </p>
+                      </div>
+                      <div className="px-5 py-3">
+                        <div className="flex justify-between text-xs font-semibold mb-1.5 text-muted-foreground">
+                          <span>Score</span><span>{Math.round((docScores.total / 2) * 100)}%</span>
+                        </div>
+                        <div className="h-2.5 rounded-full bg-muted overflow-hidden">
+                          <motion.div
+                            className="h-full rounded-full bg-gradient-to-r from-primary to-[hsl(191_95%_38%)]"
+                            initial={{ width: 0 }}
+                            animate={{ width: `${Math.round((docScores.total / 2) * 100)}%` }}
+                            transition={{ duration: 0.8, ease: 'easeOut' }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Rubric */}
+                    <div className="rounded-2xl border border-border/50 bg-white shadow-sm overflow-hidden">
+                      <div className="px-5 py-3 border-b border-border/30 bg-emerald-50 flex items-center justify-between">
+                        <span className="text-sm font-bold text-emerald-800">Marking Rubric — {docScores.total} / 2</span>
+                        <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">Specify + Justify</span>
+                      </div>
+                      <div className="divide-y divide-border/20">
+                        {([
+                          {
+                            label: 'Correctly identifies a humoral immune response',
+                            marks: 0.5,
+                            earned: docScores.c1,
+                            note: docScores.wrongType
+                              ? 'Incorrect type identified — all criteria score 0 due to coherence rule.'
+                              : !docScores.correctType
+                                ? 'Type not mentioned. State explicitly: "humoral immune response".'
+                                : '',
+                          },
+                          {
+                            label: 'States that antibody amount increases after the first exposure, with values from 0 to 35 a.u.',
+                            marks: 1,
+                            earned: docScores.c2,
+                            note: docScores.wrongType
+                              ? 'Numerical evidence cannot support an incorrect conclusion.'
+                              : !docScores.c2Pass
+                                ? `Include both values (0 a.u. and 35 a.u.) and state that the amount increases.${!docScores.hasZero ? ' Missing: initial value 0 a.u.' : ''}${!docScores.has35 ? ' Missing: peak value 35 a.u.' : ''}${!docScores.hasIncrease ? ' Missing: state that it increases.' : ''}`
+                                : '',
+                          },
+                          {
+                            label: 'States that antibodies are the effector molecules of the humoral immune response',
+                            marks: 0.5,
+                            earned: docScores.c3,
+                            note: docScores.wrongType
+                              ? 'Scientifically contradictory when linked to an incorrect immune response type.'
+                              : !docScores.c3Pass
+                                ? 'Add: "Antibodies are the effector molecules of the humoral immune response."'
+                                : '',
+                          },
+                        ] as { label: string; marks: number; earned: number; note: string }[]).map((c, i) => (
+                          <div key={i} className={`px-5 py-3.5 flex items-start gap-3 ${c.earned > 0 ? 'bg-emerald-50/40' : ''}`}>
+                            <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full mt-0.5 ${c.earned > 0 ? 'bg-emerald-500' : 'bg-muted border border-border/60'}`}>
+                              {c.earned > 0 ? <CheckCircle2 className="h-3 w-3 text-white" /> : <XCircle className="h-3 w-3 text-muted-foreground" />}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="text-xs text-foreground/80 leading-snug">{c.label}</p>
+                              {c.note && <p className="text-[10px] text-amber-700 mt-1 leading-snug italic">{c.note}</p>}
+                            </div>
+                            <span className={`text-xs font-bold shrink-0 tabular-nums ${c.earned > 0 ? 'text-emerald-600' : 'text-muted-foreground'}`}>
+                              {c.earned > 0 ? `+${c.earned}` : `0 / ${c.marks}`}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* 2×2 analysis grid */}
+                    <div className="grid sm:grid-cols-2 gap-4">
+
+                      {/* Immune response type status */}
+                      <div className="rounded-2xl border border-sky-200 bg-white shadow-sm overflow-hidden">
+                        <div className="px-4 py-3 border-b border-sky-100 bg-sky-50 flex items-center gap-2">
+                          <BarChart2 className="h-4 w-4 text-sky-600" />
+                          <span className="text-sm font-bold text-sky-800">Immune Response Type</span>
+                        </div>
+                        <div className="p-4">
+                          {docScores.correctType
+                            ? <div className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" /><span className="text-xs text-emerald-700 font-semibold">Humoral immune response — correctly identified ✓</span></div>
+                            : docScores.wrongType
+                              ? <div className="flex items-start gap-2"><XCircle className="h-3.5 w-3.5 text-red-500 shrink-0 mt-0.5" /><span className="text-xs text-red-700 font-semibold leading-snug">Incorrect type identified. The presence of antibodies in the graph indicates a humoral immune response.</span></div>
+                              : <div className="flex items-start gap-2"><XCircle className="h-3.5 w-3.5 text-amber-500 shrink-0 mt-0.5" /><span className="text-xs text-amber-700 font-semibold leading-snug">Type not stated. Add: "The graph reveals a humoral immune response."</span></div>
+                          }
+                        </div>
+                      </div>
+
+                      {/* Numerical evidence */}
+                      <div className="rounded-2xl border border-sky-200 bg-white shadow-sm overflow-hidden">
+                        <div className="px-4 py-3 border-b border-sky-100 bg-sky-50 flex items-center gap-2">
+                          <BarChart2 className="h-4 w-4 text-sky-600" />
+                          <span className="text-sm font-bold text-sky-800">Numerical Evidence</span>
+                        </div>
+                        <div className="p-4 space-y-2">
+                          {([
+                            { label: 'Initial value: 0 a.u.', achieved: docScores.hasZero },
+                            { label: 'Peak value: 35 a.u.', achieved: docScores.has35 },
+                            { label: 'Increase stated', achieved: docScores.hasIncrease },
+                          ] as { label: string; achieved: boolean }[]).map(v => (
+                            <div key={v.label} className="flex items-center gap-2.5">
+                              {v.achieved
+                                ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                                : <XCircle className="h-3.5 w-3.5 text-red-400 shrink-0" />}
+                              <span className={`text-xs ${v.achieved ? 'text-emerald-700 font-semibold' : 'text-muted-foreground line-through'}`}>{v.label}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* What You Did Well */}
+                      <div className="rounded-2xl border border-emerald-200 bg-white shadow-sm overflow-hidden">
+                        <div className="px-4 py-3 border-b border-emerald-100 bg-emerald-50 flex items-center gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                          <span className="text-sm font-bold text-emerald-800">What You Did Well</span>
+                        </div>
+                        <div className="p-4">
+                          {docScores.total === 0
+                            ? <p className="text-xs text-muted-foreground italic">No criteria achieved — review the humoral immune response section and retry.</p>
+                            : (
+                              <ul className="space-y-2">
+                                {docScores.c1 > 0 && <li className="flex items-start gap-2"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" /><span className="text-xs text-foreground/80 leading-snug">Correctly identified the humoral immune response.</span></li>}
+                                {docScores.c2 > 0 && <li className="flex items-start gap-2"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" /><span className="text-xs text-foreground/80 leading-snug">Provided complete numerical evidence (0 → 35 a.u.) and stated the increase.</span></li>}
+                                {docScores.c3 > 0 && <li className="flex items-start gap-2"><div className="h-1.5 w-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" /><span className="text-xs text-foreground/80 leading-snug">Correctly stated that antibodies are the effector molecules of the humoral immune response.</span></li>}
+                              </ul>
+                            )
+                          }
+                        </div>
+                      </div>
+
+                      {/* What Is Missing */}
+                      <div className="rounded-2xl border border-red-200 bg-white shadow-sm overflow-hidden">
+                        <div className="px-4 py-3 border-b border-red-100 bg-red-50 flex items-center gap-2">
+                          <XCircle className="h-4 w-4 text-red-500" />
+                          <span className="text-sm font-bold text-red-700">What Is Missing</span>
+                        </div>
+                        <div className="p-4">
+                          {docScores.total >= 2
+                            ? <p className="text-xs text-emerald-700 font-semibold">All criteria achieved — excellent work!</p>
+                            : (
+                              <ul className="space-y-2">
+                                {docScores.c1 === 0 && !docScores.wrongType && <li className="flex items-start gap-2"><div className="h-1.5 w-1.5 rounded-full bg-red-400 mt-1.5 shrink-0" /><span className="text-xs text-foreground/80 leading-snug">Name the type: "humoral immune response".</span></li>}
+                                {docScores.c2 === 0 && !docScores.wrongType && <li className="flex items-start gap-2"><div className="h-1.5 w-1.5 rounded-full bg-red-400 mt-1.5 shrink-0" /><span className="text-xs text-foreground/80 leading-snug">State that antibody concentration increases from 0 to 35 a.u. after the first exposure.</span></li>}
+                                {docScores.c3 === 0 && !docScores.wrongType && <li className="flex items-start gap-2"><div className="h-1.5 w-1.5 rounded-full bg-red-400 mt-1.5 shrink-0" /><span className="text-xs text-foreground/80 leading-snug">Add: "Antibodies are the effector molecules of the humoral immune response."</span></li>}
+                                {docScores.wrongType && <li className="flex items-start gap-2"><div className="h-1.5 w-1.5 rounded-full bg-red-400 mt-1.5 shrink-0" /><span className="text-xs text-foreground/80 leading-snug">Correct the type — the graph shows antibodies, which identifies a <strong>humoral</strong> immune response, not a cell-mediated or innate response.</span></li>}
+                              </ul>
+                            )
+                          }
+                        </div>
+                      </div>
+
+                    </div>
+
+                    {/* Scientific coherence check */}
+                    <div className="rounded-2xl border border-amber-200 bg-white shadow-sm overflow-hidden">
+                      <div className="px-4 py-3 border-b border-amber-100 bg-amber-50 flex items-center gap-2">
+                        <Lightbulb className="h-4 w-4 text-amber-600" />
+                        <span className="text-sm font-bold text-amber-800">Scientific Coherence Check</span>
+                      </div>
+                      <div className="p-4">
+                        {docScores.wrongType ? (
+                          <div>
+                            <p className="text-xs text-red-700 font-semibold mb-1">⚠ Scientifically contradictory answer detected</p>
+                            <p className="text-xs text-foreground/75 leading-snug">Your answer uses antibody evidence to justify a cell-mediated or innate response. Antibodies are the effector molecules of the <strong>humoral</strong> immune response, not the cell-mediated response. A coherent answer must link the evidence (presence of antibodies) to the correct type (humoral).</p>
+                          </div>
+                        ) : docScores.correctType ? (
+                          <p className="text-xs text-emerald-700 font-semibold">✓ Answer is scientifically coherent — the identified type matches the evidence from the graph.</p>
+                        ) : (
+                          <p className="text-xs text-muted-foreground leading-snug">
+                            Structure your answer: <em>"The graph reveals a <strong>humoral</strong> immune response. Indeed, after the first exposure, the amount of antibodies increases from 0 to 35 a.u. Antibodies are the effector molecules of the humoral immune response."</em>
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Model answer */}
+                    <div className="rounded-2xl border border-border/50 bg-white shadow-sm overflow-hidden">
+                      <div className="px-5 py-3 border-b border-border/30 bg-gradient-to-r from-primary/5 to-secondary/5 flex items-center gap-2">
+                        <Sparkles className="h-4 w-4 text-primary" />
+                        <span className="text-sm font-bold text-foreground">Model Answer</span>
+                        <span className="ml-auto text-xs text-muted-foreground">2 / 2</span>
+                      </div>
+                      <div className="p-5">
+                        <div className="rounded-xl border border-primary/20 bg-primary/3 p-4">
+                          <p className="text-sm text-foreground/85 leading-relaxed">{DOC_MODEL_ANSWER}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Action buttons */}
+                    <div className="flex flex-wrap gap-3 justify-end">
+                      <Button size="sm" variant="outline" className="rounded-full" onClick={() => setDocImproving(true)}>
+                        <Eye className="mr-1.5 h-3.5 w-3.5" />Improve My Answer
+                      </Button>
+                      <Button size="sm" variant="outline" className="rounded-full text-muted-foreground" onClick={() => { setDocSubmitted(false); setDocScores(null); setDocImproving(false); setStudentAnswer(''); }}>
+                        <RotateCcw className="mr-1.5 h-3.5 w-3.5" />New Attempt
+                      </Button>
+                    </div>
+
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
             </div>
           </motion.section>
 
