@@ -11,7 +11,7 @@ import {
   BookmarkPlus, CheckCircle2, AlertCircle, Search, Flame, Microscope,
   FlaskConical, Zap, Droplets, Target, ShieldCheck, Shield,
   RefreshCw, ChevronLeft, FileText, Lightbulb, Save, Eye, Info,
-  Activity, Brain, BookMarked, Bug, XCircle, RotateCcw, Trophy,
+  Activity, Brain, BookMarked, Bug, XCircle, RotateCcw, Trophy, X,
 } from 'lucide-react';
 
 /* ─────────────────── PATHWAY DATA ─────────────────── */
@@ -344,6 +344,7 @@ const PhagoCellSVG = ({ step }: { step: number }) => {
 const QuizSection = () => {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [showBanner, setShowBanner] = useState(false);
   const [reviewMode, setReviewMode] = useState(false);
 
   const score = submitted
@@ -370,12 +371,14 @@ const QuizSection = () => {
   const handleSubmit = () => {
     if (Object.keys(answers).length < QUIZ_QUESTIONS.length) return;
     setSubmitted(true);
+    setShowBanner(true);
     setReviewMode(false);
   };
 
   const handleReset = () => {
     setAnswers({});
     setSubmitted(false);
+    setShowBanner(false);
     setReviewMode(false);
   };
 
@@ -403,7 +406,7 @@ const QuizSection = () => {
 
       {/* Score banner */}
       <AnimatePresence>
-        {submitted && (
+        {submitted && showBanner && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
@@ -411,7 +414,14 @@ const QuizSection = () => {
             transition={{ duration: 0.4 }}
             className="overflow-hidden"
           >
-            <div className="px-5 py-5 border-b border-border/30" style={{ background: meta.bg }}>
+            <div className="px-5 py-5 border-b border-border/30 relative" style={{ background: meta.bg }}>
+              <button
+                onClick={() => setShowBanner(false)}
+                className="absolute top-3 right-3 p-1.5 rounded-lg text-muted-foreground hover:bg-black/8 hover:text-foreground transition-colors"
+                aria-label="Dismiss results"
+              >
+                <X className="h-4 w-4" />
+              </button>
               <div className="flex flex-col sm:flex-row items-center gap-4">
                 {/* Trophy / score */}
                 <div className="flex items-center gap-4">
