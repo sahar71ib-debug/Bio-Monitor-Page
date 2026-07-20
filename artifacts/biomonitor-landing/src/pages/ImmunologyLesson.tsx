@@ -12,6 +12,7 @@ import {
   FlaskConical, Zap, Droplets, Target, ShieldCheck, Shield,
   RefreshCw, ChevronLeft, FileText, Lightbulb, Save, Eye, Info,
   Activity, Brain, BookMarked, Bug, XCircle, RotateCcw, Trophy, X,
+  GraduationCap, Award, ListChecks, ArrowRight,
 } from 'lucide-react';
 
 /* ─────────────────── PATHWAY DATA ─────────────────── */
@@ -240,6 +241,108 @@ const AntibodyGraph = () => (
   </svg>
 );
 
+/* ─────────────────── EXAM PRACTICE GRAPH ─────────────────── */
+
+const ExamPracticeGraph = () => (
+  <svg viewBox="0 0 580 290" className="w-full h-auto" aria-label="Primary and secondary immune response — antibody concentration over time in days">
+    <defs>
+      <linearGradient id="epGrad1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.35" />
+        <stop offset="100%" stopColor="#93C5FD" stopOpacity="0.02" />
+      </linearGradient>
+      <linearGradient id="epGrad2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.3" />
+        <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.02" />
+      </linearGradient>
+      <marker id="epArr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L6,3 Z" fill="#64748B" />
+      </marker>
+    </defs>
+
+    {/* Grid lines at 30 / 60 / 90 / 120 a.u. */}
+    {[{ y: 187, label: '30' }, { y: 135, label: '60' }, { y: 82, label: '90' }, { y: 30, label: '120' }].map(({ y, label }) => (
+      <g key={label}>
+        <line x1="65" y1={y} x2="545" y2={y} stroke="#E2E8F0" strokeWidth="1" strokeDasharray="4 3" />
+        <text x="57" y={y + 4} fontSize="9" fill="#94A3B8" textAnchor="end" fontFamily="DM Sans, sans-serif">{label}</text>
+      </g>
+    ))}
+
+    {/* Axes */}
+    <line x1="65" y1="10" x2="65" y2="245" stroke="#CBD5E1" strokeWidth="1.5" />
+    <line x1="65" y1="240" x2="548" y2="240" stroke="#CBD5E1" strokeWidth="1.5" markerEnd="url(#epArr)" />
+
+    {/* Y axis label */}
+    <text x="13" y="140" fontSize="9" fill="#64748B" fontFamily="DM Sans, sans-serif" transform="rotate(-90,13,140)" textAnchor="middle">Antibody concentration (a.u.)</text>
+
+    {/* X axis ticks & labels */}
+    {[0, 7, 14, 21, 28, 35, 42, 49, 56].map(day => {
+      const x = 65 + day * (480 / 56);
+      return (
+        <g key={day}>
+          <line x1={x} y1="238" x2={x} y2="244" stroke="#CBD5E1" strokeWidth="1" />
+          <text x={x} y="255" fontSize="8.5" fill="#94A3B8" textAnchor="middle" fontFamily="DM Sans, sans-serif">{day}</text>
+        </g>
+      );
+    })}
+    <text x="305" y="270" fontSize="9" fill="#64748B" textAnchor="middle" fontFamily="DM Sans, sans-serif">Time (days)</text>
+
+    {/* 1st antigen injection — day 0 */}
+    <line x1="65" y1="30" x2="65" y2="240" stroke="#EF4444" strokeWidth="1.5" strokeDasharray="5 3" />
+    <circle cx="65" cy="240" r="4" fill="#EF4444" />
+    <rect x="24" y="20" width="82" height="16" rx="4" fill="#FEF2F2" stroke="#FECACA" strokeWidth="1" />
+    <text x="65" y="31" fontSize="8" fill="#DC2626" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontWeight="600">1st injection (day 0)</text>
+
+    {/* 2nd antigen injection — day 28 (x = 65 + 28*(480/56) = 65+240 = 305) */}
+    <line x1="305" y1="30" x2="305" y2="240" stroke="#EF4444" strokeWidth="1.5" strokeDasharray="5 3" />
+    <circle cx="305" cy="240" r="4" fill="#EF4444" />
+    <rect x="261" y="20" width="88" height="16" rx="4" fill="#FEF2F2" stroke="#FECACA" strokeWidth="1" />
+    <text x="305" y="31" fontSize="8" fill="#DC2626" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontWeight="600">2nd injection (day 28)</text>
+
+    {/* Primary response fill */}
+    <path
+      d="M 65,240 C 80,240 100,236 112,228 C 135,210 162,192 185,188 C 210,188 230,210 248,228 C 268,237 288,239 305,239 Z"
+      fill="url(#epGrad1)"
+    />
+    {/* Primary response curve */}
+    <path
+      d="M 65,240 C 80,240 100,236 112,228 C 135,210 162,192 185,188 C 210,188 230,210 248,228 C 268,237 288,239 305,239"
+      fill="none" stroke="#3B82F6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+    />
+
+    {/* Secondary response fill */}
+    <path
+      d="M 305,239 C 315,230 325,185 340,120 C 352,70 360,48 365,47 C 375,46 398,90 425,135 C 452,178 470,205 545,228 L 545,240 Z"
+      fill="url(#epGrad2)"
+    />
+    {/* Secondary response curve */}
+    <path
+      d="M 305,239 C 315,230 325,185 340,120 C 352,70 360,48 365,47 C 375,46 398,90 425,135 C 452,178 470,205 545,228"
+      fill="none" stroke="#0EA5E9" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+    />
+
+    {/* Primary peak annotation (~30 a.u. at day 14, x=185, y=188) */}
+    <circle cx="185" cy="188" r="4" fill="#3B82F6" />
+    <line x1="185" y1="188" x2="208" y2="165" stroke="#3B82F6" strokeWidth="1" />
+    <rect x="188" y="152" width="78" height="14" rx="3" fill="#EFF6FF" stroke="#BFDBFE" strokeWidth="1" />
+    <text x="227" y="162" fontSize="8" fill="#1D4ED8" textAnchor="middle" fontFamily="DM Sans, sans-serif">Primary peak ~30 a.u.</text>
+
+    {/* Secondary peak annotation (~110 a.u. at day 35, x=65+35*(480/56)=65+300=365, y≈47) */}
+    <circle cx="365" cy="47" r="4" fill="#0EA5E9" />
+    <line x1="365" y1="47" x2="392" y2="35" stroke="#0EA5E9" strokeWidth="1" />
+    <rect x="393" y="25" width="88" height="14" rx="3" fill="#F0F9FF" stroke="#BAE6FD" strokeWidth="1" />
+    <text x="437" y="35" fontSize="8" fill="#0369A1" textAnchor="middle" fontFamily="DM Sans, sans-serif">Secondary peak ~110 a.u.</text>
+
+    {/* Legend */}
+    <rect x="67" y="13" width="130" height="32" rx="5" fill="white" stroke="#E2E8F0" strokeWidth="1" />
+    <line x1="76" y1="24" x2="94" y2="24" stroke="#3B82F6" strokeWidth="2.5" />
+    <circle cx="85" cy="24" r="2.5" fill="#3B82F6" />
+    <text x="98" y="27" fontSize="8" fill="#334155" fontFamily="DM Sans, sans-serif">Primary response</text>
+    <line x1="76" y1="37" x2="94" y2="37" stroke="#0EA5E9" strokeWidth="2.5" />
+    <circle cx="85" cy="37" r="2.5" fill="#0EA5E9" />
+    <text x="98" y="40" fontSize="8" fill="#334155" fontFamily="DM Sans, sans-serif">Secondary response</text>
+  </svg>
+);
+
 /* ─────────────────── PHAGO SVG ─────────────────── */
 
 const PhagoCellSVG = ({ step }: { step: number }) => {
@@ -341,7 +444,7 @@ const PhagoCellSVG = ({ step }: { step: number }) => {
 
 /* ─────────────────── QUIZ COMPONENT ─────────────────── */
 
-const QuizSection = () => {
+const QuizSection = ({ onContinue }: { onContinue?: () => void }) => {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [showBanner, setShowBanner] = useState(false);
@@ -359,6 +462,18 @@ const QuizSection = () => {
     if (pct === 100) return { label: 'Perfect score!', color: '#059669', bg: '#F0FDF4', border: '#A7F3D0' };
     if (pct >= 67) return { label: 'Good work', color: '#0369A1', bg: '#F0F9FF', border: '#BAE6FD' };
     return { label: 'Keep studying', color: '#D97706', bg: '#FFFBEB', border: '#FDE68A' };
+  };
+
+  const getPerformanceMessage = () => {
+    if (score >= 5) return 'Excellent work. You understand the main immune-response mechanisms.';
+    if (score >= 3) return 'Good progress. Review the mechanisms you answered incorrectly.';
+    return 'Review the visual lesson before continuing to official exam practice.';
+  };
+
+  const getPerformanceMeta = () => {
+    if (score >= 5) return { color: '#059669', bg: '#F0FDF4', border: '#A7F3D0', icon: '🎯' };
+    if (score >= 3) return { color: '#0369A1', bg: '#F0F9FF', border: '#BAE6FD', icon: '📖' };
+    return { color: '#B45309', bg: '#FFFBEB', border: '#FDE68A', icon: '🔍' };
   };
 
   const meta = getScoreMeta();
@@ -387,7 +502,7 @@ const QuizSection = () => {
     : QUIZ_QUESTIONS;
 
   return (
-    <div className="bg-white rounded-2xl border border-border/50 shadow-sm overflow-hidden">
+    <div id="quiz-section-card" className="bg-white rounded-2xl border border-border/50 shadow-sm overflow-hidden">
       {/* Header */}
       <div className="flex items-center gap-3 px-5 py-4 border-b border-border/30 bg-gradient-to-r from-primary/5 to-accent/5">
         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
@@ -616,6 +731,129 @@ const QuizSection = () => {
           </div>
         </div>
       )}
+
+      {/* ── DETAILED RESULTS PANEL ── */}
+      <AnimatePresence>
+        {submitted && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="border-t-2 border-border/40"
+          >
+            {/* Performance message */}
+            {(() => {
+              const pm = getPerformanceMeta();
+              return (
+                <div className="px-5 py-4 flex items-start gap-3" style={{ background: pm.bg, borderBottom: `1px solid ${pm.border}` }}>
+                  <span className="text-2xl leading-none shrink-0 mt-0.5">{pm.icon}</span>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wide mb-0.5" style={{ color: pm.color }}>Performance Feedback</p>
+                    <p className="text-sm font-semibold leading-snug" style={{ color: pm.color }}>{getPerformanceMessage()}</p>
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* Score stats row */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-border/30 border-b border-border/30">
+              {[
+                { label: 'Score', value: `${score} / ${QUIZ_QUESTIONS.length}`, accent: getScoreMeta().color },
+                { label: 'Percentage', value: `${pct}%`, accent: getScoreMeta().color },
+                { label: 'Correct', value: String(score), accent: '#059669' },
+                { label: 'Incorrect', value: String(QUIZ_QUESTIONS.length - score), accent: '#DC2626' },
+              ].map(stat => (
+                <div key={stat.label} className="px-4 py-3 text-center bg-white">
+                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-0.5">{stat.label}</p>
+                  <p className="font-display text-2xl font-bold" style={{ color: stat.accent }}>{stat.value}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Per-question correct answers & explanations */}
+            <div className="px-5 pt-5 pb-3">
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wide mb-4 flex items-center gap-2">
+                <ListChecks className="h-3.5 w-3.5" /> Correct Answers &amp; Explanations
+              </p>
+              <div className="space-y-3">
+                {QUIZ_QUESTIONS.map((q, i) => {
+                  const isCorrect = answers[q.id] === q.correct;
+                  return (
+                    <div
+                      key={q.id}
+                      className={`rounded-xl border overflow-hidden ${isCorrect ? 'border-emerald-200' : 'border-red-200'}`}
+                    >
+                      <div className={`px-4 py-2.5 flex items-start gap-2.5 ${isCorrect ? 'bg-emerald-50' : 'bg-red-50'}`}>
+                        <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white mt-0.5 ${isCorrect ? 'bg-emerald-500' : 'bg-red-500'}`}>
+                          {isCorrect
+                            ? <CheckCircle2 className="h-3 w-3" />
+                            : <XCircle className="h-3 w-3" />}
+                        </div>
+                        <p className="text-xs font-semibold text-foreground/90 leading-snug flex-1">
+                          <span className={`font-bold mr-1 ${isCorrect ? 'text-emerald-700' : 'text-red-700'}`}>Q{i + 1}.</span>
+                          {q.question}
+                        </p>
+                      </div>
+                      <div className="bg-white px-4 py-3 space-y-1.5">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-bold uppercase tracking-wide text-emerald-700">Correct answer:</span>
+                          <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">{q.correct}</span>
+                        </div>
+                        {!isCorrect && (
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] font-bold uppercase tracking-wide text-red-600">Your answer:</span>
+                            <span className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-lg">{answers[q.id]}</span>
+                          </div>
+                        )}
+                        <p className="text-xs text-foreground/75 leading-relaxed pt-0.5">{q.explanation}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Action buttons */}
+            <div className="px-5 py-4 bg-muted/20 border-t border-border/30 flex flex-wrap gap-2.5 items-center justify-between">
+              <div className="flex flex-wrap gap-2">
+                {mistakes.length > 0 && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="rounded-full text-xs"
+                    onClick={() => {
+                      setReviewMode(r => !r);
+                      setShowBanner(true);
+                      // scroll to top of quiz card
+                      const el = document.getElementById('quiz-section-card');
+                      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
+                  >
+                    <Eye className="mr-1.5 h-3.5 w-3.5" />
+                    {reviewMode ? 'Show All Questions' : `Review Mistakes (${mistakes.length})`}
+                  </Button>
+                )}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="rounded-full text-xs border-border text-muted-foreground"
+                  onClick={handleReset}
+                >
+                  <RotateCcw className="mr-1.5 h-3.5 w-3.5" /> Retry Quiz
+                </Button>
+              </div>
+              <Button
+                size="sm"
+                className="rounded-full text-xs bg-gradient-to-r from-primary to-[hsl(191_95%_38%)] text-white shadow-sm hover:opacity-90"
+                onClick={onContinue}
+              >
+                Continue to Exam Practice <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
@@ -630,9 +868,24 @@ const ImmunologyLesson = () => {
   const [studentAnswer, setStudentAnswer] = useState('');
   const [showExample, setShowExample] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [lessonComplete, setLessonComplete] = useState<boolean>(() => {
+    try { return localStorage.getItem('biomonitor-immunology-complete') === 'true'; }
+    catch { return false; }
+  });
   const pathwayRef = useRef<HTMLDivElement>(null);
+  const examPracticeRef = useRef<HTMLDivElement>(null);
 
   const progress = Math.round((visitedStages.size / PATHWAY_STAGES.length) * 100);
+  const displayProgress = lessonComplete ? 100 : progress;
+
+  const scrollToExamPractice = () => {
+    examPracticeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleMarkComplete = () => {
+    setLessonComplete(true);
+    try { localStorage.setItem('biomonitor-immunology-complete', 'true'); } catch {}
+  };
 
   const handleSelectStage = (idx: number) => {
     setSelectedStage(idx);
@@ -702,9 +955,15 @@ const ImmunologyLesson = () => {
             <div className="mb-5">
               <div className="flex justify-between items-center mb-1.5">
                 <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Lesson Progress</span>
-                <span className="text-xs font-bold text-primary">{progress}%</span>
+                <span className="text-xs font-bold text-primary">{displayProgress}%</span>
               </div>
-              <Progress value={progress} className="h-2" />
+              <Progress value={displayProgress} className="h-2" />
+              {lessonComplete && (
+                <div className="flex items-center gap-2 mt-2">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                  <p className="text-xs font-semibold text-emerald-700">Lesson completed. You are ready to practise an official exam question.</p>
+                </div>
+              )}
             </div>
             <div className="flex flex-wrap gap-3">
               <Button
@@ -1286,7 +1545,151 @@ const ImmunologyLesson = () => {
               </div>
               <h2 className="font-display text-xl font-bold text-foreground">Quick Knowledge Check</h2>
             </div>
-            <QuizSection />
+            <QuizSection onContinue={scrollToExamPractice} />
+          </motion.section>
+
+          {/* ══════════════ LESSON SUMMARY ══════════════ */}
+          <motion.section {...fadeIn}>
+            <div className="flex items-center gap-2.5 mb-5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50">
+                <ListChecks className="h-4 w-4 text-emerald-700" />
+              </div>
+              <h2 className="font-display text-xl font-bold text-foreground">Lesson Summary</h2>
+            </div>
+            <div className="bg-white rounded-2xl border border-border/50 shadow-sm overflow-hidden">
+              <div className="p-5 sm:p-6">
+                <p className="text-sm text-muted-foreground mb-5 leading-relaxed">Six essential concepts you must master for the official Lebanese Biology exam.</p>
+                <div className="grid sm:grid-cols-2 gap-3 mb-6">
+                  {[
+                    { n: 1, text: 'Innate immunity acts rapidly and non-specifically', color: '#EA580C', bg: '#FFF7ED', border: '#FED7AA' },
+                    { n: 2, text: 'Macrophages perform phagocytosis and antigen presentation', color: '#1D4ED8', bg: '#EFF6FF', border: '#BFDBFE' },
+                    { n: 3, text: 'Helper T lymphocytes coordinate the specific immune response', color: '#0D9488', bg: '#F0FDFA', border: '#99F6E4' },
+                    { n: 4, text: 'Plasma cells produce specific antibodies', color: '#0369A1', bg: '#F0F9FF', border: '#BAE6FD' },
+                    { n: 5, text: 'Cytotoxic T lymphocytes destroy infected cells', color: '#7C3AED', bg: '#F5F3FF', border: '#DDD6FE' },
+                    { n: 6, text: 'Memory lymphocytes produce a faster secondary response', color: '#6D28D9', bg: '#F5F3FF', border: '#C4B5FD' },
+                  ].map(({ n, text, color, bg, border }) => (
+                    <div key={n} className="flex items-start gap-3 rounded-xl p-4 border" style={{ background: bg, borderColor: border }}>
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white text-xs font-bold shadow-sm" style={{ background: color }}>{n}</div>
+                      <p className="text-sm font-semibold leading-snug" style={{ color }}>{text}</p>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Mark complete */}
+                <div className={`rounded-xl border-2 p-5 transition-all ${lessonComplete ? 'border-emerald-400 bg-emerald-50' : 'border-dashed border-border bg-muted/30'}`}>
+                  {lessonComplete ? (
+                    <div className="flex flex-col sm:flex-row items-center gap-4">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 shadow-md shrink-0">
+                        <Award className="h-7 w-7 text-white" />
+                      </div>
+                      <div className="text-center sm:text-left">
+                        <p className="font-display text-base font-bold text-emerald-800 mb-0.5">✓ Lesson Completed</p>
+                        <p className="text-sm text-emerald-700 leading-snug">Lesson completed. You are ready to practise an official exam question.</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col sm:flex-row items-center gap-4">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-muted shrink-0">
+                        <GraduationCap className="h-7 w-7 text-muted-foreground" />
+                      </div>
+                      <div className="flex-1 text-center sm:text-left">
+                        <p className="font-semibold text-foreground mb-0.5">Ready to mark this lesson as complete?</p>
+                        <p className="text-sm text-muted-foreground">Your progress will be saved in this browser and your lesson score updated to 100%.</p>
+                      </div>
+                      <Button
+                        className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shrink-0"
+                        onClick={handleMarkComplete}
+                      >
+                        <CheckCircle2 className="mr-2 h-4 w-4" /> Mark Lesson as Complete
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </motion.section>
+
+          {/* ══════════════ OFFICIAL EXAM PRACTICE ══════════════ */}
+          <motion.section ref={examPracticeRef} {...fadeIn}>
+            <div className="flex items-center gap-2.5 mb-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10">
+                <GraduationCap className="h-4 w-4 text-primary" />
+              </div>
+              <h2 className="font-display text-xl font-bold text-foreground">Official Exam Practice</h2>
+            </div>
+            <p className="text-sm text-muted-foreground mb-5 leading-relaxed">Apply your knowledge to an exam-style question based on the official Lebanese Grade 12 Biology curriculum.</p>
+
+            <div className="bg-white rounded-2xl border border-border/50 shadow-sm overflow-hidden">
+              {/* Question label */}
+              <div className="flex items-center justify-between px-5 py-4 border-b border-border/30 bg-gradient-to-r from-primary/5 to-accent/5 flex-wrap gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
+                    <FileText className="h-5 w-5 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-base font-bold text-foreground">Immunology Practice — Question 1</h3>
+                    <p className="text-xs text-muted-foreground">Primary and Secondary Immune Responses · Document Interpretation</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-100 border border-amber-300">
+                  <span className="h-2 w-2 rounded-full bg-amber-500 shrink-0" />
+                  <span className="text-xs font-semibold text-amber-800">Demonstration — Full question coming soon</span>
+                </div>
+              </div>
+
+              {/* Scientific document area */}
+              <div className="p-5 sm:p-6">
+                <div className="rounded-xl border border-border/40 bg-gray-50 overflow-hidden mb-6">
+                  {/* Document header */}
+                  <div className="bg-white border-b border-border/30 px-4 py-3 flex items-start justify-between gap-4 flex-wrap">
+                    <div>
+                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-0.5">Scientific Document — Demonstration</p>
+                      <p className="font-display text-sm font-bold text-foreground">Figure 1 — Primary and Secondary Immune Responses</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">Antibody concentration (a.u.) as a function of time (days) following two antigen exposures</p>
+                    </div>
+                    <span className="text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 shrink-0">Demo content</span>
+                  </div>
+
+                  {/* Graph */}
+                  <div className="p-4">
+                    <ExamPracticeGraph />
+                  </div>
+
+                  {/* Graph key data table */}
+                  <div className="border-t border-border/30 px-4 py-3 bg-white">
+                    <div className="grid grid-cols-3 gap-3 text-center">
+                      {[
+                        { label: '1st Injection', value: 'Day 0', sub: 'Start of primary response', color: '#EF4444' },
+                        { label: 'Primary peak', value: '~30 a.u.', sub: 'Day 14 — slow, moderate rise', color: '#3B82F6' },
+                        { label: '2nd Injection', value: 'Day 28', sub: 'Triggers secondary response', color: '#EF4444' },
+                        { label: 'Secondary peak', value: '~110 a.u.', sub: 'Day 35 — faster, much stronger', color: '#0EA5E9' },
+                        { label: 'Response ratio', value: '~3.7×', sub: 'Secondary vs primary peak', color: '#7C3AED' },
+                        { label: 'Mechanism', value: 'Memory cells', sub: 'Rapid re-activation on 2nd exposure', color: '#059669' },
+                      ].map(item => (
+                        <div key={item.label} className="rounded-lg border border-border/40 p-2.5 bg-muted/30">
+                          <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide mb-0.5">{item.label}</p>
+                          <p className="text-sm font-bold" style={{ color: item.color }}>{item.value}</p>
+                          <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">{item.sub}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Placeholder for the exam question input (coming soon) */}
+                <div className="rounded-xl border-2 border-dashed border-primary/25 bg-primary/3 p-6 flex flex-col items-center gap-3 text-center">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10">
+                    <GraduationCap className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-foreground text-sm mb-1">Official Exam Question</p>
+                    <p className="text-xs text-muted-foreground leading-relaxed max-w-md">
+                      The interactive exam question with AI-powered correction and official scoring criteria will be available in the full platform. The graph above is a demonstration of the scientific document you will analyse.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </motion.section>
 
           {/* Bottom nav */}
@@ -1295,7 +1698,7 @@ const ImmunologyLesson = () => {
               <ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard
             </Button>
             <div className="text-sm text-muted-foreground">
-              Progress: <span className="font-bold text-primary">{progress}%</span> complete
+              Progress: <span className="font-bold text-primary">{displayProgress}%</span> complete
             </div>
           </motion.div>
 
