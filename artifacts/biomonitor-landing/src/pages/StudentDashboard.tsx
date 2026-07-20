@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { BookOpen, ArrowLeft, PlayCircle, RefreshCcw, CheckCircle2 } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { BookOpen, ArrowLeft, PlayCircle, RefreshCcw, CheckCircle2, ChevronRight } from 'lucide-react';
 
 function readLessonState() {
   try {
@@ -11,7 +11,7 @@ function readLessonState() {
     const visitedRaw = localStorage.getItem('biomonitor-immunology-visited-stages');
     const lastStage = lastStageRaw !== null ? parseInt(lastStageRaw, 10) : null;
     const visitedSize = visitedRaw ? (JSON.parse(visitedRaw) as number[]).length : 0;
-    // "started" = student has visited at least 2 stages, or completed the lesson
+    // "started" = explored at least 2 stages or completed the lesson
     const hasStarted = complete || (lastStage !== null && visitedSize > 1);
     return { complete, hasStarted, lastStage: lastStage ?? 0, visitedSize };
   } catch {
@@ -55,7 +55,7 @@ export default function StudentDashboard() {
         {/* Title */}
         <div className="mb-10">
           <h1 className="font-display text-3xl font-bold text-foreground mb-1">
-            Student Dashboard
+            My Learning Path
           </h1>
           <p className="text-muted-foreground text-base">Welcome to BioMonitor AI</p>
         </div>
@@ -66,41 +66,48 @@ export default function StudentDashboard() {
         </h2>
 
         {/* Immunology lesson card */}
-        <Card className="max-w-sm border border-border/60 shadow-sm">
-          <CardHeader className="pb-3">
-            <div className="flex items-center gap-3 mb-1">
-              <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                <BookOpen className="h-5 w-5 text-primary" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <CardTitle className="text-base font-semibold text-foreground leading-tight">
-                  Immunology Lesson
-                </CardTitle>
-                {lesson.hasStarted && (
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    {lesson.complete ? 'Completed' : `${progressPct}% explored`}
-                  </p>
-                )}
-              </div>
-              {lesson.complete && (
-                <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+        <Card className="max-w-sm border border-border/60 shadow-sm overflow-hidden">
+          {/* Clickable title area */}
+          <button
+            className="w-full text-left px-5 pt-5 pb-3 flex items-center gap-3 group hover:bg-muted/30 transition-colors"
+            onClick={() => navigate(
+              lesson.hasStarted ? '/lessons/immunology?mode=continue' : '/lessons/immunology'
+            )}
+          >
+            <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+              <BookOpen className="h-5 w-5 text-primary" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="font-semibold text-foreground leading-tight group-hover:text-primary transition-colors">
+                Immunology Lesson
+              </p>
+              {lesson.hasStarted && (
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {lesson.complete ? 'Completed' : `${progressPct}% explored`}
+                </p>
               )}
             </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {lesson.complete && (
+                <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+              )}
+              <ChevronRight className="h-4 w-4 text-muted-foreground/50 group-hover:text-primary transition-colors" />
+            </div>
+          </button>
 
-            {/* Progress bar — only when lesson has been started */}
-            {lesson.hasStarted && (
-              <div className="mt-2">
-                <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-500"
-                    style={{ width: `${progressPct}%` }}
-                  />
-                </div>
+          {/* Progress bar */}
+          {lesson.hasStarted && (
+            <div className="px-5 pb-1">
+              <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-500"
+                  style={{ width: `${progressPct}%` }}
+                />
               </div>
-            )}
-          </CardHeader>
+            </div>
+          )}
 
-          <CardContent className="pt-0 space-y-2">
+          <CardContent className="px-5 pt-3 pb-5 space-y-2">
             {lesson.hasStarted ? (
               <>
                 {/* Continue — resumes at the last visited stage */}
@@ -112,14 +119,14 @@ export default function StudentDashboard() {
                   Continue Lesson
                 </Button>
 
-                {/* View again — starts from stage 0, keeps saved score */}
+                {/* Review — starts from the beginning, keeps score */}
                 <Button
                   variant="outline"
                   className="w-full rounded-lg border-border/60 text-foreground font-medium hover:bg-muted/50 gap-2"
                   onClick={() => navigate('/lessons/immunology?mode=review')}
                 >
                   <RefreshCcw className="h-4 w-4" />
-                  View Lesson Again
+                  Review Lesson
                 </Button>
               </>
             ) : (
@@ -128,7 +135,7 @@ export default function StudentDashboard() {
                 onClick={() => navigate('/lessons/immunology')}
               >
                 <PlayCircle className="h-4 w-4" />
-                Start Lesson
+                Open Lesson
               </Button>
             )}
           </CardContent>

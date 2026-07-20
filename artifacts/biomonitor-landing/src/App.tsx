@@ -15,6 +15,8 @@ function Router() {
       <Route path="/" component={LandingPage} />
       <Route path="/dashboard" component={StudentDashboard} />
       <Route path="/lessons/immunology" component={ImmunologyLesson} />
+      {/* Alias without the plural so both spellings always work */}
+      <Route path="/lesson/immunology" component={ImmunologyLesson} />
       <Route component={NotFound} />
     </Switch>
   );

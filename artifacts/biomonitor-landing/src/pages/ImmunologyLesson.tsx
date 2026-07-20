@@ -1517,6 +1517,7 @@ const ImmunologyLesson = () => {
     try { return localStorage.getItem('biomonitor-immunology-complete') === 'true'; }
     catch { return false; }
   });
+  const [showRestartConfirm, setShowRestartConfirm] = useState(false);
   const pathwayRef = useRef<HTMLDivElement>(null);
   const examPracticeRef = useRef<HTMLDivElement>(null);
 
@@ -1535,6 +1536,20 @@ const ImmunologyLesson = () => {
   const handleSelectStage = (idx: number) => {
     setSelectedStage(idx);
     setVisitedStages(prev => new Set([...prev, idx]));
+  };
+
+  const handleRestart = () => {
+    setSelectedStage(0);
+    setVisitedStages(new Set([0]));
+    setPhagoCStep(0);
+    setStudentAnswer('');
+    setShowExample(false);
+    setShowRestartConfirm(false);
+    try {
+      localStorage.setItem('biomonitor-immunology-last-stage', '0');
+      localStorage.setItem('biomonitor-immunology-visited-stages', JSON.stringify([0]));
+    } catch {}
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // Persist stage progress so the dashboard can offer "Continue" / "View Again"
@@ -1598,6 +1613,39 @@ const ImmunologyLesson = () => {
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* ── LESSON CONTROLS BAR ── */}
+        <div className="border-b border-border/30 bg-muted/20">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 flex-wrap">
+            <Button
+              size="sm"
+              variant="outline"
+              className="rounded-full text-xs h-7 px-3 gap-1.5"
+              onClick={() => pathwayRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            >
+              <PlayCircle className="h-3.5 w-3.5" />Continue from Last Section
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              className="rounded-full text-xs h-7 px-3 gap-1.5"
+              onClick={() => {
+                handleSelectStage(0);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            >
+              <RotateCcw className="h-3.5 w-3.5" />Start from Beginning
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              className="rounded-full text-xs h-7 px-3 gap-1.5 text-muted-foreground"
+              onClick={() => navigate('/dashboard')}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />Back to My Learning Path
+            </Button>
           </div>
         </div>
 
@@ -2339,10 +2387,71 @@ const ImmunologyLesson = () => {
             </div>
           </motion.section>
 
+          {/* ── RESTART LESSON ── */}
+          <motion.div {...fadeIn} className="rounded-2xl border border-border/50 bg-white shadow-sm overflow-hidden">
+            <div className="px-5 py-4 flex items-center justify-between gap-4 flex-wrap">
+              <div>
+                <p className="text-sm font-semibold text-foreground">Reset your progress</p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Restart from the beginning. Your quiz score and completion status are always kept.
+                </p>
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                className="rounded-full shrink-0 gap-1.5 text-muted-foreground border-border/60"
+                onClick={() => setShowRestartConfirm(true)}
+              >
+                <RotateCcw className="h-3.5 w-3.5" />Restart Lesson
+              </Button>
+            </div>
+
+            <AnimatePresence>
+              {showRestartConfirm && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="overflow-hidden border-t border-amber-200 bg-amber-50"
+                >
+                  <div className="px-5 py-4 flex items-start gap-3">
+                    <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold text-amber-900 mb-0.5">
+                        Do you want to restart the lesson from the beginning?
+                      </p>
+                      <p className="text-xs text-amber-700 mb-3">
+                        Your previous quiz score and completion status will remain saved.
+                      </p>
+                      <div className="flex gap-2 flex-wrap">
+                        <Button
+                          size="sm"
+                          className="rounded-full bg-amber-600 hover:bg-amber-700 text-white gap-1.5"
+                          onClick={handleRestart}
+                        >
+                          <RotateCcw className="h-3.5 w-3.5" />Restart Lesson
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="rounded-full border-amber-300 text-amber-800 hover:bg-amber-100"
+                          onClick={() => setShowRestartConfirm(false)}
+                        >
+                          Cancel
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+
           {/* Bottom nav */}
           <motion.div {...fadeIn} className="flex items-center justify-between py-4">
             <Button variant="outline" className="rounded-full" onClick={() => navigate('/dashboard')}>
-              <ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard
+              <ArrowLeft className="mr-2 h-4 w-4" /> Back to My Learning Path
             </Button>
             <div className="text-sm text-muted-foreground">
               Progress: <span className="font-bold text-primary">{displayProgress}%</span> complete
