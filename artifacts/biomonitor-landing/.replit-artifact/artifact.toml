@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "BioMonitor AI Lebanon"
+version = "1.0.0"
+id = "artifacts/biomonitor-landing"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26012
+
+[services.development]
+run = "pnpm --filter @workspace/biomonitor-landing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/biomonitor-landing", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/biomonitor-landing/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26012"
+BASE_PATH = "/"
