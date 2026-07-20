@@ -21,6 +21,8 @@ function Router() {
       <Route path="/lesson/immunology" component={ImmunologyLesson} />
       <Route path="/ai-tutor" component={AITutorPage} />
       <Route path="/exam-practice" component={ExamPracticePage} />
+      {/* /practice/immunology is an alias used by landing-page CTAs */}
+      <Route path="/practice/immunology" component={ExamPracticePage} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -1202,85 +1202,58 @@ const AICorrection = () => (
 );
 
 /* ══════════════════════════════════════════════════════════════════════════
-   EXAM PRACTICE QUESTION BANK — multi-topic
+   EXAM PRACTICE — Immunology only (competition prototype)
 ══════════════════════════════════════════════════════════════════════════ */
 const QuestionBank = () => {
-  const questions = [
-    {
-      type: 'Document Analysis',
-      marks: '6 marks',
-      difficulty: 'Medium',
-      color: 'bg-primary/10 text-primary border-primary/20',
-      q: 'Using the graph of primary and secondary immune responses, show that the secondary immune response is faster and more amplified than the primary immune response.',
-      tags: ['Immunology', 'Antibody Response', 'Show that'],
-    },
-    {
-      type: 'Explanatory Question',
-      marks: '6 marks',
-      difficulty: 'Medium',
-      color: 'bg-accent/10 text-accent border-accent/20',
-      q: 'Explain the role of the synapse in transmitting a nerve impulse from a pre-synaptic neuron to a post-synaptic neuron.',
-      tags: ['Nervous System', 'Neurotransmitter', 'Synapse'],
-    },
-    {
-      type: 'Case Study Analysis',
-      marks: '8 marks',
-      difficulty: 'Hard',
-      color: 'bg-secondary/10 text-secondary border-secondary/20',
-      q: 'A patient is diagnosed with Type 1 diabetes. Using your knowledge of hormonal regulation, explain the physiological consequences and the role of insulin.',
-      tags: ['Hormones', 'Pancreas', 'Homeostasis'],
-    },
-  ];
+  const [, navigate] = useLocation();
 
   return (
     <section id="exam-practice" className="py-24 bg-muted/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div className="max-w-2xl">
-            <Badge className="mb-4 bg-primary/10 text-primary border-primary/20">Question Bank</Badge>
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">Exam Practice Across All Chapters</h2>
-            <p className="text-muted-foreground text-lg">
-              Questions structured exactly like the Lebanese Baccalaureate Biology exam — genetics, nervous system,
-              immunity, reproduction, ecology, and molecular biology.
-            </p>
-          </div>
-          <Button variant="outline" className="shrink-0 bg-background">View Full Question Bank</Button>
+        <div className="mb-12 text-center max-w-2xl mx-auto">
+          <Badge className="mb-4 bg-primary/10 text-primary border-primary/20">Official Exam Practice</Badge>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">Immunology Official Exam Practice</h2>
+          <p className="text-muted-foreground text-lg">
+            Analyze an Immunology document, apply the correct action verbs, and improve your official exam answer.
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {questions.map((q, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.15 }}
-            >
-              <Card className="h-full flex flex-col hover:shadow-lg hover:border-primary/30 transition-all duration-300">
-                <CardHeader className="pb-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <Badge className="bg-background shadow-sm border-border text-foreground font-normal">
-                      {q.difficulty} — {q.marks}
-                    </Badge>
-                    <Badge className={q.color} variant="outline">{q.type}</Badge>
-                  </div>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-foreground font-medium leading-relaxed mb-6">"{q.q}"</p>
-                  <div className="flex flex-wrap gap-2 mt-auto">
-                    {q.tags.map(tag => (
-                      <span key={tag} className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded-md">{tag}</span>
-                    ))}
-                  </div>
-                </CardContent>
-                <CardFooter className="border-t pt-4 bg-muted/10">
-                  <Button variant="ghost" className="w-full text-primary justify-between hover:bg-primary/5">
-                    Try Answering <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </CardFooter>
-              </Card>
-            </motion.div>
-          ))}
+        <div className="max-w-2xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+          >
+            <Card className="flex flex-col hover:shadow-lg hover:border-primary/30 transition-all duration-300">
+              <CardHeader className="pb-4">
+                <div className="flex items-center justify-between mb-3">
+                  <Badge className="bg-background shadow-sm border-border text-foreground font-normal">
+                    Medium — 6 marks
+                  </Badge>
+                  <Badge className="bg-primary/10 text-primary border-primary/20" variant="outline">Document Analysis</Badge>
+                </div>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                <p className="text-foreground font-medium leading-relaxed mb-6">
+                  "Using the graph of primary and secondary immune responses, show that the secondary immune response is faster and more amplified than the primary immune response."
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {['Immunology', 'Antibody Response', 'Show that'].map(tag => (
+                    <span key={tag} className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded-md">{tag}</span>
+                  ))}
+                </div>
+              </CardContent>
+              <CardFooter className="border-t pt-4 bg-muted/10">
+                <Button
+                  className="w-full bg-primary text-white hover:opacity-90 justify-between"
+                  onClick={() => navigate('/exam-practice')}
+                >
+                  Try Exam Practice <ArrowRight className="h-4 w-4" />
+                </Button>
+              </CardFooter>
+            </Card>
+          </motion.div>
         </div>
       </div>
     </section>

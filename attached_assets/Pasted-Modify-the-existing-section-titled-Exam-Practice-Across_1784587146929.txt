@@ -1,0 +1,71 @@
+Modify the existing section titled:
+
+“Exam Practice Across All Chapters”
+
+Current problem:
+This section contains several practice questions from different Biology chapters. For the current competition prototype, I want to keep only the Immunology practice document and remove or hide all questions from other chapters.
+
+Keep the landing page, Immunology lesson, AI Tutor, quiz, design, routes, and all other application content unchanged.
+
+1. Keep only Immunology content
+
+Retain the existing Immunology biological document about the primary and secondary immune responses.
+
+Keep:
+- The antibody-response graph
+- The X-axis: Time in days
+- The Y-axis: Amount of antibodies in a.u.
+- First antigen exposure
+- Second exposure to the same antigen
+- Primary immune response
+- Secondary immune response
+- The Immunology question
+- Student answer area
+- Model answer
+- Marking rubric
+- Correction feedback
+
+2. Remove or hide all other chapter questions
+
+Remove from the visible prototype any questions or cards related to:
+- DNA
+- Genetics
+- Nervous system
+- Reproduction
+- Ecology
+- Molecular biology
+- Any chapter other than Immunology
+
+Do not show disabled or unfinished cards for these chapters.
+
+Do not delete reusable code permanently if it may be useful later. Hide or remove it only from the current student interface.
+
+3. Rename the section
+
+Replace:
+
+“Exam Practice Across All Chapters”
+
+with:
+
+“Immunology Official Exam Practice”
+
+Use this subtitle:
+
+“Analyze an Immunology document, apply the correct action verbs, and improve your official exam answer.”
+
+4. Keep the Immunology document unchanged
+
+Do not replace or modify the current Immunology graph unless necessary to preserve its readability.
+
+Keep the current numerical values and labels already used in the document.
+
+5. Navigation
+
+Make sure every “Try Exam Practice” button opens the Immunology practice section or route.
+
+Use the existing working route, preferably:
+
+/practice/immunology
+
+No button should open DNA or another chapter.
