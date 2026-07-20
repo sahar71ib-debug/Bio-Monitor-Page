@@ -125,6 +125,41 @@ const PHAGO_STEPS = [
   },
 ];
 
+/* ─────────────────── PHAGO IMAGE STEPS ─────────────────── */
+
+const PHAGO_IMAGE_STEPS = [
+  {
+    title: 'Recognition and Adhesion',
+    explanation: 'The phagocyte recognizes the pathogen through membrane receptors and adheres to its surface.',
+    alt: 'Phagocyte recognizing and adhering to a pathogen',
+  },
+  {
+    title: 'Engulfment',
+    explanation: 'The phagocyte extends pseudopods around the pathogen and encloses it.',
+    alt: 'Phagocyte engulfing a pathogen',
+  },
+  {
+    title: 'Phagosome Formation',
+    explanation: 'The pathogen becomes enclosed inside a membrane-bound vesicle called a phagosome.',
+    alt: 'Pathogen enclosed inside a phagosome',
+  },
+  {
+    title: 'Fusion with Lysosome',
+    explanation: 'The phagosome fuses with a lysosome containing digestive enzymes, forming a phagolysosome.',
+    alt: 'Phagosome fusing with a lysosome',
+  },
+  {
+    title: 'Digestion',
+    explanation: 'Digestive enzymes break down the pathogen into small, harmless fragments.',
+    alt: 'Pathogen undergoing enzymatic digestion',
+  },
+  {
+    title: 'Elimination',
+    explanation: 'Undigested residues are expelled from the phagocyte by exocytosis.',
+    alt: 'Phagocyte eliminating undigested residues',
+  },
+] as const;
+
 /* ─────────────────── QUIZ DATA ─────────────────── */
 
 const QUIZ_QUESTIONS = [
@@ -1510,6 +1545,22 @@ const ImmunologyLesson = () => {
     return new Set([0]);
   });
   const [phagoCStep, setPhagoCStep] = useState(0);
+  const [phagoCPlaying, setPhagoCPlaying] = useState(false);
+  const phagoCTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    if (phagoCTimerRef.current) clearInterval(phagoCTimerRef.current);
+    if (phagoCPlaying) {
+      phagoCTimerRef.current = setInterval(() => {
+        setPhagoCStep(s => {
+          if (s >= 5) { setPhagoCPlaying(false); return s; }
+          return s + 1;
+        });
+      }, 2000);
+    }
+    return () => { if (phagoCTimerRef.current) clearInterval(phagoCTimerRef.current); };
+  }, [phagoCPlaying]);
+
   const [studentAnswer, setStudentAnswer] = useState('');
   const [showExample, setShowExample] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -1963,56 +2014,138 @@ const ImmunologyLesson = () => {
               <h2 className="font-display text-xl font-bold text-foreground">Phagocytosis: Step by Step</h2>
             </div>
             <div className="bg-white rounded-2xl border border-border/50 shadow-sm overflow-hidden">
-              <div className="border-b border-border/30 px-5 py-3 flex items-center gap-2 overflow-x-auto">
-                {PHAGO_STEPS.map((step, i) => (
+
+              {/* Step selector tabs */}
+              <div className="border-b border-border/30 px-4 py-3 flex items-center gap-1.5 overflow-x-auto">
+                {PHAGO_IMAGE_STEPS.map((step, i) => (
                   <React.Fragment key={i}>
-                    <button onClick={() => setPhagoCStep(i)} className="flex items-center gap-1.5 shrink-0 transition-all">
-                      <div className={`h-6 w-6 rounded-full text-xs font-bold flex items-center justify-center transition-all ${i === phagoCStep ? 'bg-blue-700 text-white shadow-md scale-110' : i < phagoCStep ? 'bg-emerald-100 text-emerald-700 border border-emerald-300' : 'bg-muted text-muted-foreground'}`}>
+                    <button
+                      onClick={() => { setPhagoCStep(i); setPhagoCPlaying(false); }}
+                      className="flex items-center gap-1.5 shrink-0 transition-all"
+                      aria-label={`Step ${i + 1}: ${step.title}`}
+                      aria-pressed={i === phagoCStep}
+                    >
+                      <div className={`h-7 w-7 rounded-full text-xs font-bold flex items-center justify-center transition-all duration-200 ${
+                        i === phagoCStep
+                          ? 'bg-blue-700 text-white shadow-md scale-110'
+                          : i < phagoCStep
+                          ? 'bg-emerald-100 text-emerald-700 border border-emerald-300'
+                          : 'bg-muted text-muted-foreground border border-border'
+                      }`}>
                         {i < phagoCStep ? '✓' : i + 1}
                       </div>
-                      <span className={`text-xs font-medium hidden sm:inline ${i === phagoCStep ? 'text-blue-700' : 'text-muted-foreground'}`}>{step.title}</span>
+                      <span className={`text-xs font-medium hidden md:inline ${i === phagoCStep ? 'text-blue-700' : 'text-muted-foreground'}`}>
+                        {step.title}
+                      </span>
                     </button>
-                    {i < PHAGO_STEPS.length - 1 && <div className={`h-0.5 w-6 shrink-0 rounded-full transition-colors ${i < phagoCStep ? 'bg-emerald-400' : 'bg-border'}`} />}
+                    {i < PHAGO_IMAGE_STEPS.length - 1 && (
+                      <div className={`h-0.5 w-4 shrink-0 rounded-full transition-colors duration-300 ${i < phagoCStep ? 'bg-emerald-400' : 'bg-border'}`} />
+                    )}
                   </React.Fragment>
                 ))}
               </div>
-              <div className="p-5 grid sm:grid-cols-2 gap-6 items-center">
-                <div className="rounded-xl bg-blue-50 border border-blue-100 p-4">
-                  <AnimatePresence mode="wait">
-                    <motion.div key={phagoCStep} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                      <PhagoCellIllustration step={phagoCStep} />
-                    </motion.div>
-                  </AnimatePresence>
+
+              {/* Progress bar */}
+              <div className="px-5 pt-4 pb-3">
+                <div className="flex items-center justify-between text-xs mb-1.5">
+                  <span className="font-bold text-blue-700">Step {phagoCStep + 1} of 6</span>
+                  <span className="text-muted-foreground">{Math.round(((phagoCStep + 1) / 6) * 100)}% complete</span>
                 </div>
-                <div>
-                  <AnimatePresence mode="wait">
-                    <motion.div key={phagoCStep} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                      <div className="flex items-center gap-2 mb-2">
-                        <div className="h-6 w-6 rounded-full bg-blue-700 text-white text-xs font-bold flex items-center justify-center">{phagoCStep + 1}</div>
-                        <h3 className="font-display text-lg font-bold text-foreground">{PHAGO_STEPS[phagoCStep].title}</h3>
-                      </div>
-                      <p className="text-sm text-foreground/80 leading-relaxed mb-3">{PHAGO_STEPS[phagoCStep].desc}</p>
-                      <div className="bg-blue-50 rounded-lg border border-blue-100 p-3">
-                        <div className="flex items-start gap-2">
-                          <Info className="h-3.5 w-3.5 text-blue-600 mt-0.5 shrink-0" />
-                          <p className="text-xs text-blue-800 leading-relaxed">{PHAGO_STEPS[phagoCStep].detail}</p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
+                <div className="h-1.5 rounded-full bg-muted overflow-hidden">
+                  <motion.div
+                    className="h-full rounded-full bg-blue-600"
+                    animate={{ width: `${((phagoCStep + 1) / 6) * 100}%` }}
+                    transition={{ duration: 0.4, ease: 'easeOut' }}
+                  />
                 </div>
               </div>
-              <div className="border-t border-border/30 px-5 py-3 flex items-center justify-between">
-                <Button size="sm" variant="outline" className="rounded-full" disabled={phagoCStep === 0} onClick={() => setPhagoCStep(s => s - 1)}>
-                  <ChevronLeft className="mr-1.5 h-3.5 w-3.5" /> Previous
+
+              {/* Cropped stage image */}
+              <div className="px-5 pb-4 space-y-4">
+                <div className="overflow-hidden rounded-xl border border-blue-100 bg-blue-50/40 w-full">
+                  <img
+                    src="/images/phagocytosis-steps.png"
+                    alt={PHAGO_IMAGE_STEPS[phagoCStep].alt}
+                    className="w-[600%] max-w-none block select-none"
+                    style={{
+                      transform: `translateX(-${phagoCStep * (100 / 6)}%)`,
+                      transition: 'transform 0.5s ease-in-out',
+                    }}
+                    draggable={false}
+                  />
+                </div>
+
+                {/* Explanation card */}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={phagoCStep}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="rounded-xl border border-blue-100 bg-blue-50 p-4"
+                  >
+                    <div className="flex items-center gap-2.5 mb-2">
+                      <div className="h-6 w-6 rounded-full bg-blue-700 text-white text-xs font-bold flex items-center justify-center shrink-0">
+                        {phagoCStep + 1}
+                      </div>
+                      <h3 className="font-display text-base font-bold text-blue-900">
+                        {PHAGO_IMAGE_STEPS[phagoCStep].title}
+                      </h3>
+                    </div>
+                    <p className="text-sm text-foreground/80 leading-relaxed">
+                      {PHAGO_IMAGE_STEPS[phagoCStep].explanation}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Controls */}
+              <div className="border-t border-border/30 px-4 py-3 flex flex-wrap items-center gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="rounded-full"
+                  disabled={phagoCStep === 0}
+                  onClick={() => { setPhagoCStep(s => s - 1); setPhagoCPlaying(false); }}
+                >
+                  <ChevronLeft className="mr-1 h-3.5 w-3.5" />Previous Step
                 </Button>
-                <Button size="sm" variant="outline" className="rounded-full border-blue-200 text-blue-700 hover:bg-blue-50" onClick={() => setPhagoCStep(0)}>
-                  <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Replay
+                <Button
+                  size="sm"
+                  className="rounded-full bg-blue-700 hover:bg-blue-800 text-white"
+                  disabled={phagoCStep === 5}
+                  onClick={() => { setPhagoCStep(s => s + 1); setPhagoCPlaying(false); }}
+                >
+                  Next Step<ChevronRight className="ml-1 h-3.5 w-3.5" />
                 </Button>
-                <Button size="sm" className="rounded-full bg-blue-700 hover:bg-blue-800 text-white" disabled={phagoCStep === PHAGO_STEPS.length - 1} onClick={() => setPhagoCStep(s => s + 1)}>
-                  Next <ChevronRight className="ml-1.5 h-3.5 w-3.5" />
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="rounded-full border-blue-200 text-blue-700 hover:bg-blue-50"
+                  onClick={() => { setPhagoCStep(0); setPhagoCPlaying(false); }}
+                >
+                  <RefreshCw className="mr-1.5 h-3.5 w-3.5" />Replay Process
+                </Button>
+                <Button
+                  size="sm"
+                  variant={phagoCPlaying ? 'outline' : 'outline'}
+                  className={`rounded-full ml-auto ${phagoCPlaying ? 'border-red-200 text-red-600 hover:bg-red-50' : 'border-blue-200 text-blue-700 hover:bg-blue-50'}`}
+                  onClick={() => {
+                    if (phagoCPlaying) {
+                      setPhagoCPlaying(false);
+                    } else {
+                      if (phagoCStep >= 5) setPhagoCStep(0);
+                      setPhagoCPlaying(true);
+                    }
+                  }}
+                >
+                  {phagoCPlaying
+                    ? <><X className="mr-1.5 h-3.5 w-3.5" />Pause</>
+                    : <><PlayCircle className="mr-1.5 h-3.5 w-3.5" />Play Full Process</>}
                 </Button>
               </div>
+
             </div>
           </motion.section>
 
