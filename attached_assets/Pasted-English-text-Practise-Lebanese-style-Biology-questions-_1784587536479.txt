@@ -1,0 +1,68 @@
+English text:
+“Practise Lebanese-style Biology questions, analyze documents, and master the action verbs used in official exams.”
+
+French:
+“Entraînez-vous avec des questions de biologie de type examen libanais, analysez des documents et maîtrisez les verbes d’action utilisés dans les examens officiels.”
+
+Feature card 4:
+Personalized Progress
+French title:
+Suivi personnalisé
+
+English text:
+“Identify your strengths, repeated mistakes, weak lessons, and the skills you should practise next.”
+
+French:
+“Identifiez vos points forts, vos erreurs répétées, les leçons à renforcer et les compétences à travailler ensuite.”
+
+Mission title:
+“Why BioMonitor AI?”
+
+French:
+“Pourquoi BioMonitor AI ?”
+
+Mission text:
+“Many students understand Biology lessons but lose marks because they struggle to interpret documents, use scientific evidence, apply action verbs, and organize complete answers. BioMonitor AI connects learning, practice, correction, and progress monitoring in one platform.”
+
+French:
+“De nombreux élèves comprennent les leçons de biologie, mais perdent des points parce qu’ils ont des difficultés à interpréter les documents, à utiliser des preuves scientifiques, à appliquer les verbes d’action et à organiser des réponses complètes. BioMonitor AI réunit l’apprentissage, l’entraînement, la correction et le suivi des progrès sur une seule plateforme.”
+
+Final call-to-action title:
+“Ready to Prepare Smarter?”
+
+French:
+“Prêt à vous préparer plus intelligemment ?”
+
+Final call-to-action supporting text:
+Use a natural French translation consistent with the current English text.
+
+Footer text:
+“Biology learning and exam support for Lebanese students.”
+
+French:
+“Apprentissage de la biologie et préparation aux examens pour les élèves libanais.”
+
+Technical requirements:
+
+- Use React and TypeScript
+- Store the selected language locally in the browser
+- Keep the selected language after page refresh
+- Update all visible landing-page text immediately when the language changes
+- Keep routes and button destinations unchanged
+- Do not duplicate the page
+- Do not create separate English and French routes
+- Use one reusable translation object or localization structure
+- Make the language switcher work on desktop and mobile
+- Keep the existing styling unchanged
+
+Test:
+
+1. Open the landing page in English.
+2. Switch to French.
+3. Confirm that all visible landing-page text changes.
+4. Refresh the page.
+5. Confirm that French remains selected.
+6. Switch back to English.
+7. Confirm that all buttons still open the correct pages.
+
+Do not modify any other page in this step.
