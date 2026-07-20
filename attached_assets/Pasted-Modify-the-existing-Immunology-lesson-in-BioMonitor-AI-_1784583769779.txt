@@ -1,0 +1,85 @@
+Modify the existing Immunology lesson in BioMonitor AI.
+
+Keep all current lesson content, routes, quiz, graph, colors, layout, and other illustrations unchanged.
+
+Replace or improve the current section titled:
+
+“How Is the Specific Response Activated?”
+
+Use the uploaded image located at:
+
+/images/specific-response-activation.png
+
+Add it as the main scientific illustration for this section.
+
+Requirements:
+
+1. Section title
+Keep the title:
+“How Is the Specific Response Activated?”
+
+2. Display the uploaded illustration
+Use the uploaded image as the main visual of this section.
+
+Display requirements:
+- show the full image without cropping important labels
+- preserve the image proportions
+- center the image
+- make it responsive on desktop, tablet, and mobile
+- use a reasonable maximum width
+- add rounded corners
+- add a subtle shadow
+- place it inside a clean card-style container
+- add alt text:
+  “Activation of the specific immune response by antigen presentation, T4 recognition, and interleukin secretion”
+
+3. Add a short explanation above or below the image
+Use this text:
+
+“A macrophage acts as an antigen-presenting cell by displaying an antigenic peptide on MHC II. A specific helper T lymphocyte (T4) recognizes the antigen–MHC II complex through its TCR. After activation, the T4 lymphocyte secretes interleukins, which activate B lymphocytes and T8 lymphocytes.”
+
+4. Add a short step-by-step summary below the illustration
+Show these five steps as small cards or a numbered list:
+
+1. Antigen presentation  
+The macrophage presents an antigenic peptide on MHC II.
+
+2. Specific recognition  
+The TCR of a helper T lymphocyte (T4) recognizes the antigen–MHC II complex.
+
+3. T4 activation  
+The helper T lymphocyte becomes activated.
+
+4. Interleukin secretion  
+The activated T4 lymphocyte secretes interleukins.
+
+5. Activation of other lymphocytes  
+Interleukins activate B lymphocytes and T8 lymphocytes.
+
+5. Scientific accuracy
+Make sure the section clearly shows:
+- macrophage as antigen-presenting cell
+- antigenic peptide
+- MHC II
+- TCR of T4 lymphocyte
+- activation of helper T lymphocyte
+- secretion of interleukins
+- activation of B cells
+- activation of T8 cells
+
+Do not confuse:
+- MHC II with MHC I
+- T4 lymphocyte with T8 lymphocyte
+- plasma cells with B lymphocytes
+
+6. Do not modify anything else
+Do not change:
+- other lesson sections
+- phagocytosis section
+- quiz
+- exam practice
+- landing page
+- AI tutor
+
+Only improve or replace the visual content of the section:
+“How Is the Specific Response Activated?”
