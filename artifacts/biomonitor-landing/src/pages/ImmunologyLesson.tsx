@@ -2157,38 +2157,95 @@ const ImmunologyLesson = () => {
               </div>
               <h2 className="font-display text-xl font-bold text-foreground">How Is the Specific Response Activated?</h2>
             </div>
-            <div className="bg-white rounded-2xl border border-border/50 shadow-sm p-5 sm:p-6">
-              <div className="mb-5 rounded-xl bg-teal-50/40 border border-teal-100 p-3 overflow-x-auto">
-                <T4ActivationDiagram />
-              </div>
-              <div className="overflow-x-auto mb-5">
-                <div className="flex items-center gap-2 min-w-max py-2">
-                  {[
-                    { label: 'Macrophage', sub: '(APC)', color: '#1D4ED8' },
-                    { label: 'Antigen–MHC-II', sub: 'complex', color: '#4338CA' },
-                    { label: 'T4 Recognition', sub: 'via TCR', color: '#0D9488' },
-                    { label: 'T4 Activation', sub: '+ clonal expansion', color: '#0D9488' },
-                    { label: 'Interleukin Release', sub: '(IL-2, IL-4…)', color: '#7C3AED' },
-                    { label: 'B + T8 Activation', sub: 'lymphocytes', color: '#059669' },
-                  ].map((step, i) => (
-                    <React.Fragment key={i}>
-                      <div className="h-12 rounded-xl px-3 flex flex-col items-center justify-center text-white shadow-sm min-w-[90px]" style={{ background: step.color }}>
-                        <span className="text-xs font-bold leading-tight text-center">{step.label}</span>
-                        <span className="text-[9px] opacity-80 leading-tight text-center">{step.sub}</span>
-                      </div>
-                      {i < 5 && <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />}
-                    </React.Fragment>
-                  ))}
-                </div>
-              </div>
+            <div className="bg-white rounded-2xl border border-border/50 shadow-sm p-5 sm:p-6 space-y-5">
+
+              {/* Explanation paragraph */}
               <div className="bg-teal-50 rounded-xl border border-teal-200 p-4">
                 <div className="flex items-start gap-2.5">
                   <Info className="h-4 w-4 text-teal-700 mt-0.5 shrink-0" />
                   <p className="text-sm text-teal-900 leading-relaxed">
-                    <strong>Key mechanism:</strong> The helper T lymphocyte coordinates the specific immune response by recognizing the antigen presented by a macrophage and releasing interleukins that activate both B lymphocytes (humoral) and T8 cytotoxic lymphocytes (cell-mediated).
+                    A macrophage acts as an <strong>antigen-presenting cell</strong> by displaying an antigenic peptide on <strong>MHC II</strong>. A specific helper T lymphocyte (<strong>T4</strong>) recognizes the antigen–MHC II complex through its <strong>TCR</strong>. After activation, the T4 lymphocyte secretes <strong>interleukins</strong>, which activate <strong>B lymphocytes</strong> and <strong>T8 lymphocytes</strong>.
                   </p>
                 </div>
               </div>
+
+              {/* Main illustration */}
+              <div className="flex justify-center">
+                <div className="w-full max-w-2xl rounded-2xl overflow-hidden shadow-md border border-border/40">
+                  <img
+                    src="/images/specific-response-activation.png"
+                    alt="Activation of the specific immune response by antigen presentation, T4 recognition, and interleukin secretion"
+                    className="w-full h-auto object-contain block"
+                  />
+                </div>
+              </div>
+
+              {/* Step-by-step summary */}
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">Step-by-step summary</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {[
+                    {
+                      n: 1,
+                      title: 'Antigen presentation',
+                      body: 'The macrophage presents an antigenic peptide on MHC II.',
+                      color: '#1D4ED8',
+                      bg: '#EFF6FF',
+                      border: '#BFDBFE',
+                    },
+                    {
+                      n: 2,
+                      title: 'Specific recognition',
+                      body: 'The TCR of a helper T lymphocyte (T4) recognizes the antigen–MHC II complex.',
+                      color: '#4338CA',
+                      bg: '#EEF2FF',
+                      border: '#C7D2FE',
+                    },
+                    {
+                      n: 3,
+                      title: 'T4 activation',
+                      body: 'The helper T lymphocyte becomes activated.',
+                      color: '#0D9488',
+                      bg: '#F0FDFA',
+                      border: '#99F6E4',
+                    },
+                    {
+                      n: 4,
+                      title: 'Interleukin secretion',
+                      body: 'The activated T4 lymphocyte secretes interleukins.',
+                      color: '#7C3AED',
+                      bg: '#F5F3FF',
+                      border: '#DDD6FE',
+                    },
+                    {
+                      n: 5,
+                      title: 'Activation of other lymphocytes',
+                      body: 'Interleukins activate B lymphocytes and T8 lymphocytes.',
+                      color: '#059669',
+                      bg: '#ECFDF5',
+                      border: '#A7F3D0',
+                    },
+                  ].map(step => (
+                    <div
+                      key={step.n}
+                      className="rounded-xl border p-3.5 flex gap-3 items-start"
+                      style={{ background: step.bg, borderColor: step.border }}
+                    >
+                      <div
+                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white text-xs font-bold mt-0.5"
+                        style={{ background: step.color }}
+                      >
+                        {step.n}
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold leading-tight mb-1" style={{ color: step.color }}>{step.title}</p>
+                        <p className="text-xs text-slate-700 leading-snug">{step.body}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
             </div>
           </motion.section>
 
