@@ -145,147 +145,568 @@ const Navbar = () => {
 };
 
 /* ══════════════════════════════════════════════════════════════════════════
-   HERO — Biology learning illustration (SVG-based, no external image)
+   HERO — Biology learning illustration (custom vector composition)
 ══════════════════════════════════════════════════════════════════════════ */
 
-/** Inline SVG illustration: student-centric Biology + AI platform */
-const BiologyIllustration = () => (
-  <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-primary/15 border border-border/40 bg-gradient-to-br from-[hsl(210_33%_98%)] to-[hsl(191_40%_96%)] aspect-[4/3]">
+const BiologyIllustration = () => {
+  const floatY = (duration: number, delay = 0, range = 9) => ({
+    animate: { y: [0, -range, 0] as number[] },
+    transition: { duration, repeat: Infinity, ease: 'easeInOut' as const, delay },
+  });
 
-    {/* ── App chrome bar ── */}
-    <div className="flex items-center gap-1.5 px-4 py-3 border-b border-border/30 bg-white/70 backdrop-blur-sm">
-      <div className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-      <div className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-      <div className="h-2.5 w-2.5 rounded-full bg-green-400/70" />
-      <div className="ml-3 h-4 flex-1 max-w-[160px] rounded-full bg-muted/60 flex items-center px-3">
-        <span className="text-[9px] text-muted-foreground font-medium truncate">biomonitor.ai/learn</span>
+  return (
+    <div className="relative w-full select-none" style={{ aspectRatio: '11/10' }}>
+
+      {/* ── Soft background blobs ── */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl">
+        <div className="absolute -top-12 right-0 w-72 h-72 rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(14,165,233,0.16) 0%, transparent 65%)' }} />
+        <div className="absolute -bottom-12 left-0 w-60 h-60 rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.13) 0%, transparent 65%)' }} />
+        <div className="absolute top-1/2 right-1/3 w-52 h-52 -translate-y-1/2 rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(30,58,95,0.05) 0%, transparent 65%)' }} />
       </div>
-      <Badge className="ml-auto text-[9px] px-2 py-0.5 bg-secondary/10 text-secondary border-secondary/20 font-semibold">
-        Live
-      </Badge>
-    </div>
 
-    {/* ── Main content grid ── */}
-    <div className="p-4 grid grid-cols-5 grid-rows-3 gap-3 h-[calc(100%-44px)]">
+      {/* ══════════════════════════════════════════════
+          MAIN SVG SCENE  (desk + student + laptop)
+         ══════════════════════════════════════════════ */}
+      <svg
+        viewBox="0 0 560 510"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-full"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="ilBodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#3B6DB5" />
+            <stop offset="100%" stopColor="#2A5098" />
+          </linearGradient>
+          <linearGradient id="ilDeskGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#E8EFF8" />
+            <stop offset="100%" stopColor="#C8D5EC" />
+          </linearGradient>
+          <linearGradient id="ilScreenGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#EFF6FF" />
+            <stop offset="100%" stopColor="#F0FDFA" />
+          </linearGradient>
+          <linearGradient id="ilProgBar" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#1E3A5F" />
+            <stop offset="100%" stopColor="#0EA5E9" />
+          </linearGradient>
+          <linearGradient id="ilArmGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#3B6DB5" />
+            <stop offset="100%" stopColor="#2A5098" />
+          </linearGradient>
+          <filter id="ilShadow">
+            <feDropShadow dx="0" dy="5" stdDeviation="8" floodColor="rgba(20,36,60,0.18)" />
+          </filter>
+          <filter id="ilSoftShadow">
+            <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="rgba(20,36,60,0.11)" />
+          </filter>
+        </defs>
 
-      {/* Panel A — Biology topic list (col 1–2, row 1–2) */}
-      <div className="col-span-2 row-span-2 bg-white/80 rounded-2xl border border-border/30 shadow-sm p-3 flex flex-col gap-2 overflow-hidden">
-        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Chapters</p>
-        {[
-          { icon: Dna, label: 'Molecular Biology', color: 'text-primary bg-primary/10' },
-          { icon: Brain, label: 'Nervous System', color: 'text-accent bg-accent/10' },
-          { icon: Leaf, label: 'Ecology & Plants', color: 'text-secondary bg-secondary/10' },
-          { icon: Target, label: 'Genetics', color: 'text-primary bg-primary/10' },
-          { icon: Activity, label: 'Immunity', color: 'text-accent bg-accent/10' },
-          { icon: Users, label: 'Reproduction', color: 'text-secondary bg-secondary/10' },
-        ].map(({ icon: Icon, label, color }) => (
-          <div key={label} className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-muted/30 transition-colors">
-            <div className={`h-6 w-6 rounded-md flex items-center justify-center flex-shrink-0 ${color}`}>
-              <Icon className="h-3.5 w-3.5" />
-            </div>
-            <span className="text-[11px] font-medium text-foreground/80 leading-tight">{label}</span>
-          </div>
+        {/* ── Desk surface ── */}
+        <rect x="28" y="408" width="504" height="18" rx="6" fill="url(#ilDeskGrad)" />
+        <rect x="28" y="424" width="504" height="32" rx="4" fill="#BCC9DF" />
+        {/* Desk legs */}
+        <rect x="80" y="456" width="16" height="52" rx="6" fill="#B0BDD6" />
+        <rect x="464" y="456" width="16" height="52" rx="6" fill="#B0BDD6" />
+        {/* Desk edge highlight */}
+        <rect x="28" y="408" width="504" height="3" rx="3" fill="white" opacity="0.35" />
+
+        {/* ── Student: Chair ── */}
+        <rect x="34" y="342" width="84" height="68" rx="12" fill="#C8D8EE" />
+        <rect x="34" y="342" width="84" height="16" rx="8" fill="#B0C2DA" />
+        {/* Chair back */}
+        <rect x="104" y="270" width="15" height="76" rx="7" fill="#B8C6DC" />
+        {/* Chair back top curve */}
+        <rect x="100" y="266" width="24" height="12" rx="6" fill="#B0C2DA" />
+
+        {/* ── Student: Legs (barely visible under desk) ── */}
+        <rect x="50" y="406" width="20" height="8" rx="3" fill="#1A2638" opacity="0.22" />
+        <rect x="78" y="406" width="20" height="8" rx="3" fill="#1A2638" opacity="0.22" />
+
+        {/* ── Student: Torso / Uniform ── */}
+        <rect x="44" y="272" width="72" height="74" rx="16" fill="url(#ilBodyGrad)" />
+        {/* Collar V-line */}
+        <path d="M 64 272 L 80 296 L 96 272" stroke="#1E3060" strokeWidth="2.2" fill="none" opacity="0.35" />
+        {/* Chest pocket */}
+        <rect x="90" y="290" width="18" height="14" rx="3.5" fill="#2A5098" opacity="0.45" />
+        {/* Shoulder highlights */}
+        <ellipse cx="52" cy="278" rx="10" ry="5" fill="white" opacity="0.09" transform="rotate(-15,52,278)" />
+        <ellipse cx="108" cy="278" rx="10" ry="5" fill="white" opacity="0.09" transform="rotate(15,108,278)" />
+
+        {/* ── Student: Left Arm → keyboard ── */}
+        <path d="M 54 300 C 90 322 148 358 208 374" stroke="url(#ilArmGrad)" strokeWidth="22" strokeLinecap="round" fill="none" />
+        {/* Left hand */}
+        <ellipse cx="210" cy="376" rx="13" ry="10" fill="#F2BE8A" />
+        {/* Fingers */}
+        <path d="M 200 370 C 196 362 198 357 202 362" stroke="#E8A870" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+        <path d="M 206 368 C 204 360 207 355 210 361" stroke="#E8A870" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+        <path d="M 213 368 C 213 360 216 356 218 362" stroke="#E8A870" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+
+        {/* ── Student: Right Arm → keyboard ── */}
+        <path d="M 106 300 C 140 320 172 354 228 376" stroke="url(#ilArmGrad)" strokeWidth="22" strokeLinecap="round" fill="none" />
+        {/* Right hand */}
+        <ellipse cx="232" cy="378" rx="13" ry="10" fill="#F2BE8A" />
+
+        {/* ── Student: Neck ── */}
+        <rect x="72" y="246" width="22" height="30" rx="10" fill="#F2BE8A" />
+
+        {/* ── Student: Head ── */}
+        <circle cx="83" cy="232" r="35" fill="#F2BE8A" filter="url(#ilSoftShadow)" />
+        {/* Ear */}
+        <ellipse cx="48" cy="232" rx="6" ry="9" fill="#EAB07A" />
+        <ellipse cx="118" cy="232" rx="6" ry="9" fill="#EAB07A" />
+
+        {/* ── Student: Hair ── */}
+        <path d="M 50 222 Q 54 188 83 192 Q 112 188 116 222 Q 110 204 83 202 Q 56 204 50 222 Z" fill="#2E1A10" />
+        {/* Hair sides */}
+        <path d="M 50 222 C 47 234 47 246 50 254 C 52 246 52 234 55 224 Z" fill="#2E1A10" />
+        <path d="M 116 222 C 119 234 119 246 116 254 C 114 246 114 234 111 224 Z" fill="#2E1A10" />
+        {/* Hair top highlight */}
+        <path d="M 65 198 Q 83 196 100 198" stroke="#4A2C1C" strokeWidth="2.5" strokeLinecap="round" fill="none" opacity="0.4" />
+
+        {/* ── Student: Face ── */}
+        {/* Eyes */}
+        <ellipse cx="70" cy="230" rx="5" ry="5.5" fill="#1A0E08" />
+        <ellipse cx="96" cy="230" rx="5" ry="5.5" fill="#1A0E08" />
+        {/* Eye shine */}
+        <ellipse cx="72" cy="228" rx="1.8" ry="2.2" fill="white" opacity="0.88" />
+        <ellipse cx="98" cy="228" rx="1.8" ry="2.2" fill="white" opacity="0.88" />
+        {/* Eyebrows */}
+        <path d="M 64 222 Q 70 218 76 221" stroke="#2E1A10" strokeWidth="2" strokeLinecap="round" fill="none" />
+        <path d="M 90 221 Q 96 218 102 221" stroke="#2E1A10" strokeWidth="2" strokeLinecap="round" fill="none" />
+        {/* Nose */}
+        <path d="M 83 234 L 80 244 Q 83 247 86 244" stroke="#D9996A" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+        {/* Smile */}
+        <path d="M 73 250 Q 83 258 93 250" stroke="#C44030" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+        {/* Cheek blush */}
+        <ellipse cx="62" cy="242" rx="8" ry="5" fill="#E8A870" opacity="0.4" />
+        <ellipse cx="104" cy="242" rx="8" ry="5" fill="#E8A870" opacity="0.4" />
+
+        {/* ══════════════════════════
+            LAPTOP
+           ══════════════════════════ */}
+        {/* Keyboard deck */}
+        <rect x="186" y="376" width="298" height="38" rx="7" fill="#1C2A3E" filter="url(#ilShadow)" />
+        <rect x="196" y="382" width="278" height="26" rx="5" fill="#162032" />
+        {/* Key row 1 */}
+        {Array.from({ length: 11 }, (_, i) => (
+          <rect key={`k1${i}`} x={204 + i * 24} y="386" width="18" height="10" rx="3" fill="#243450" />
         ))}
-      </div>
+        {/* Key row 2 */}
+        {Array.from({ length: 10 }, (_, i) => (
+          <rect key={`k2${i}`} x={210 + i * 24} y="400" width="18" height="6" rx="2.5" fill="#1F2D46" />
+        ))}
+        {/* Trackpad */}
+        <rect x="303" y="392" width="56" height="14" rx="4" fill="#1F2D46" />
+        {/* Touchpad line */}
+        <line x1="303" y1="400" x2="359" y2="400" stroke="#2A3D58" strokeWidth="0.8" />
 
-      {/* Panel B — Concept diagram (col 3–5, row 1) */}
-      <div className="col-span-3 row-span-1 bg-gradient-to-br from-primary/8 to-accent/8 rounded-2xl border border-primary/10 shadow-sm p-3 flex items-center gap-3 overflow-hidden relative">
-        <div className="flex-shrink-0">
-          {/* SVG mini-DNA helix */}
-          <svg width="48" height="56" viewBox="0 0 48 56" className="opacity-90">
-            <defs>
-              <linearGradient id="dnaG1" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="hsl(211,79%,28%)" />
-                <stop offset="100%" stopColor="hsl(191,95%,38%)" />
-              </linearGradient>
-            </defs>
-            {/* Left strand */}
-            {[0,1,2,3,4,5].map(i => (
-              <circle key={`l${i}`} cx={14 + Math.sin(i * 1.05) * 10} cy={6 + i * 9} r="4" fill="url(#dnaG1)" opacity="0.85" />
-            ))}
-            {/* Right strand */}
-            {[0,1,2,3,4,5].map(i => (
-              <circle key={`r${i}`} cx={34 + Math.sin(i * 1.05 + Math.PI) * 10} cy={6 + i * 9} r="4" fill="hsl(165,60%,45%)" opacity="0.75" />
-            ))}
-            {/* Rungs */}
-            {[0,1,2,3,4,5].map(i => (
-              <line key={`rng${i}`}
-                x1={14 + Math.sin(i * 1.05) * 10} y1={6 + i * 9}
-                x2={34 + Math.sin(i * 1.05 + Math.PI) * 10} y2={6 + i * 9}
-                stroke="hsl(191,95%,44%)" strokeWidth="1.5" opacity="0.4"
-              />
+        {/* Hinge */}
+        <rect x="186" y="372" width="298" height="7" rx="3.5" fill="#151E2E" />
+
+        {/* Screen frame */}
+        <rect x="186" y="98" width="298" height="276" rx="12" fill="#1A2636" filter="url(#ilShadow)" />
+        {/* Camera */}
+        <circle cx="335" cy="108" r="3.2" fill="#243450" />
+        <circle cx="335" cy="108" r="1.5" fill="#0A1624" />
+
+        {/* ── Screen glass ── */}
+        <rect x="196" y="116" width="278" height="252" rx="6" fill="url(#ilScreenGrad)" />
+
+        {/* ═══════════════════════════════════════════
+            SCREEN CONTENT: Biology lesson app UI
+           ═══════════════════════════════════════════ */}
+
+        {/* App header bar */}
+        <rect x="196" y="116" width="278" height="32" rx="6" fill="#1E3A5F" />
+        <rect x="196" y="136" width="278" height="12" fill="#1E3A5F" />
+
+        {/* App logo / branding */}
+        <circle cx="210" cy="132" r="7" fill="#0EA5E9" opacity="0.85" />
+        <rect x="221" y="128" width="52" height="6" rx="2" fill="white" opacity="0.88" />
+        <rect x="221" y="137" width="36" height="4" rx="1.5" fill="white" opacity="0.5" />
+
+        {/* Nav tabs */}
+        <rect x="284" y="124" width="48" height="18" rx="4.5" fill="#0EA5E9" opacity="0.28" />
+        <rect x="284" y="124" width="48" height="18" rx="4.5" fill="none" stroke="#0EA5E9" strokeWidth="0.8" opacity="0.55" />
+        <rect x="338" y="124" width="48" height="18" rx="4.5" fill="white" opacity="0.06" />
+        <rect x="392" y="124" width="48" height="18" rx="4.5" fill="white" opacity="0.06" />
+        <rect x="292" y="130" width="32" height="5" rx="1.5" fill="white" opacity="0.7" />
+        <rect x="346" y="130" width="32" height="5" rx="1.5" fill="white" opacity="0.3" />
+        <rect x="400" y="130" width="32" height="5" rx="1.5" fill="white" opacity="0.3" />
+
+        {/* ── Left sidebar: chapter list ── */}
+        <rect x="196" y="148" width="86" height="220" fill="#F0F7FF" />
+        {/* Sidebar title */}
+        <rect x="204" y="156" width="64" height="5" rx="2" fill="#94A3B8" opacity="0.65" />
+
+        {/* Chapter items */}
+        {([
+          ['#2D6FBF', true],
+          ['#0EA5E9', false],
+          ['#10B981', false],
+          ['#2D6FBF', false],
+          ['#7C3AED', false],
+          ['#10B981', false],
+          ['#E55C35', false],
+        ] as [string, boolean][]).map(([color, active], idx) => (
+          <g key={idx}>
+            {active && <rect x="196" y={166 + idx * 28} width="86" height="26" fill={color} opacity="0.09" />}
+            {active && <rect x="196" y={166 + idx * 28} width="3.5" height="26" fill={color} rx="1" />}
+            <circle cx="212" cy={179 + idx * 28} r="6" fill={color} opacity={active ? 0.95 : 0.55} />
+            <rect x="224" y={175 + idx * 28} width={active ? 52 : 44} height="5.5" rx="2"
+              fill={active ? '#1E3A5F' : '#94A3B8'} opacity={active ? 0.8 : 0.5} />
+            {active && <rect x="224" y={184 + idx * 28} width="38" height="3.5" rx="1.5" fill="#94A3B8" opacity="0.4" />}
+          </g>
+        ))}
+
+        {/* ── Main content area ── */}
+        <rect x="282" y="148" width="192" height="220" fill="#FAFCFF" />
+
+        {/* Vertical divider */}
+        <line x1="282" y1="148" x2="282" y2="368" stroke="#E2EAF4" strokeWidth="1" />
+
+        {/* Content title + subtitle */}
+        <rect x="292" y="158" width="152" height="9" rx="3" fill="#1E3A5F" opacity="0.82" />
+        <rect x="292" y="172" width="108" height="6" rx="2" fill="#64748B" opacity="0.6" />
+
+        {/* Divider line */}
+        <line x1="292" y1="185" x2="462" y2="185" stroke="#E2EAF4" strokeWidth="1" />
+
+        {/* ── Cell diagram ── */}
+        <g transform="translate(292,190)">
+          {/* Outer cell wall */}
+          <ellipse cx="72" cy="56" rx="68" ry="56" fill="#EFF6FF" stroke="#2D6FBF" strokeWidth="2" opacity="0.88" />
+          {/* Cytoplasm fill */}
+          <ellipse cx="72" cy="56" rx="63" ry="51" fill="#F8FBFF" opacity="0.7" />
+          {/* Nucleus envelope */}
+          <ellipse cx="72" cy="56" rx="26" ry="21" fill="#DBEAFE" stroke="#1E40AF" strokeWidth="1.6" opacity="0.9" />
+          {/* Chromatin */}
+          <path d="M 58 52 Q 65 46 72 52 Q 79 58 86 52" stroke="#1E40AF" strokeWidth="1.3" fill="none" opacity="0.5" />
+          <path d="M 58 62 Q 65 68 72 62 Q 79 56 86 62" stroke="#1E40AF" strokeWidth="1.3" fill="none" opacity="0.4" />
+          {/* Nucleolus */}
+          <circle cx="72" cy="56" r="8.5" fill="#3B82F6" opacity="0.42" />
+          {/* Mitochondrion 1 */}
+          <g transform="rotate(-40 28 34)">
+            <ellipse cx="28" cy="34" rx="13" ry="6" fill="#BAE6FD" stroke="#0EA5E9" strokeWidth="1.3" opacity="0.85" />
+            <path d="M 19 34 Q 23 29 27 34 Q 31 39 35 34 Q 39 29 40 34" stroke="#0EA5E9" strokeWidth="0.9" fill="none" opacity="0.6" />
+          </g>
+          {/* Mitochondrion 2 */}
+          <g transform="rotate(25 112 76)">
+            <ellipse cx="112" cy="76" rx="11" ry="5.5" fill="#BAE6FD" stroke="#0EA5E9" strokeWidth="1.2" opacity="0.8" />
+          </g>
+          {/* Chloroplast */}
+          <g transform="rotate(18 28 78)">
+            <ellipse cx="28" cy="78" rx="12" ry="6" fill="#A7F3D0" stroke="#10B981" strokeWidth="1.3" opacity="0.88" />
+            <line x1="18" y1="78" x2="38" y2="78" stroke="#10B981" strokeWidth="0.9" opacity="0.55" />
+          </g>
+          {/* Vacuole */}
+          <ellipse cx="100" cy="36" rx="10" ry="8" fill="#E0F2FE" stroke="#BAE6FD" strokeWidth="1" opacity="0.72" />
+          {/* Ribosomes */}
+          {([[92,28],[98,38],[48,30],[40,72],[106,68],[60,94],[84,94]] as [number,number][]).map(([x,y],i)=>(
+            <circle key={i} cx={x} cy={y} r="3" fill="#6EE7B7" opacity="0.72" />
+          ))}
+          {/* Endoplasmic reticulum (simplified wavy lines) */}
+          <path d="M 52 76 Q 58 70 64 76 Q 70 82 76 76 Q 82 70 88 76" stroke="#A5B4FC" strokeWidth="1.2" fill="none" opacity="0.6" />
+        </g>
+
+        {/* Text lines below cell */}
+        <rect x="292" y="332" width="144" height="5" rx="2" fill="#94A3B8" opacity="0.5" />
+        <rect x="292" y="342" width="172" height="5" rx="2" fill="#94A3B8" opacity="0.38" />
+        <rect x="292" y="352" width="110" height="5" rx="2" fill="#94A3B8" opacity="0.3" />
+
+        {/* ── Mini bar chart (scientific graph, bottom-right of screen) ── */}
+        <g transform="translate(394,192)">
+          <rect x="0" y="0" width="72" height="62" rx="5" fill="white" stroke="#E2EAF4" strokeWidth="1" />
+          <rect x="6" y="5" width="60" height="5" rx="1.5" fill="#94A3B8" opacity="0.5" />
+          {/* Bars */}
+          {([
+            [10, 24, '#2D6FBF'],
+            [22, 38, '#0EA5E9'],
+            [34, 18, '#10B981'],
+            [46, 44, '#2D6FBF'],
+            [58, 30, '#0EA5E9'],
+          ] as [number,number,string][]).map(([x,h,c],i) => (
+            <rect key={i} x={x} y={54-h} width="9" height={h} rx="2.5" fill={c} opacity="0.78" />
+          ))}
+          <line x1="6" y1="54" x2="66" y2="54" stroke="#E2EAF4" strokeWidth="0.8" />
+          {/* Y-axis dots */}
+          {[12,24,36,48].map(y => (
+            <line key={y} x1="6" y1={y} x2="66" y2={y} stroke="#E2EAF4" strokeWidth="0.5" strokeDasharray="2 2" />
+          ))}
+        </g>
+
+        {/* ── Progress bar at bottom of screen ── */}
+        <rect x="196" y="360" width="278" height="8" rx="0" fill="#EFF6FF" />
+        {/* Left sidebar progress */}
+        <rect x="204" y="363" width="68" height="3" rx="1.5" fill="#CBD5E1" opacity="0.5" />
+        {/* Main content progress */}
+        <rect x="292" y="363" width="162" height="3" rx="1.5" fill="#E2EAF4" />
+        <rect x="292" y="363" width="97" height="3" rx="1.5" fill="url(#ilProgBar)" />
+        <text x="460" y="367" fontSize="6.5" fill="#64748B" fontFamily="sans-serif">60%</text>
+
+        {/* Screen bottom bar */}
+        <rect x="196" y="360" width="278" height="8" rx="0" fill="#EFF6FF" />
+
+        {/* ── Human body silhouette — decorative, far right ── */}
+        <g transform="translate(498,140)" opacity="0.14">
+          <circle cx="15" cy="13" r="11" fill="#1E3A5F" />
+          <rect x="7" y="24" width="16" height="32" rx="7" fill="#1E3A5F" />
+          <rect x="1" y="26" width="8" height="26" rx="4" fill="#1E3A5F" />
+          <rect x="23" y="26" width="8" height="26" rx="4" fill="#1E3A5F" />
+          <rect x="7" y="56" width="7" height="24" rx="3.5" fill="#1E3A5F" />
+          <rect x="16" y="56" width="7" height="24" rx="3.5" fill="#1E3A5F" />
+        </g>
+
+        {/* ── Chromosome (X-shape) — decorative near lower-left ── */}
+        <g transform="translate(32,330)" opacity="0.2">
+          <path d="M 13 2 Q 16 10 13 17 Q 16 24 13 32" stroke="#2D6FBF" strokeWidth="5" strokeLinecap="round" fill="none" />
+          <path d="M 2 13 Q 10 16 17 13 Q 24 16 32 13" stroke="#10B981" strokeWidth="5" strokeLinecap="round" fill="none" />
+          <circle cx="16" cy="17" r="4.5" fill="#0EA5E9" opacity="0.55" />
+        </g>
+
+        {/* ── DNA helix — decorative large background, behind screen ── */}
+        <g transform="translate(496,248)" opacity="0.13">
+          {([0,1,2,3,4,5,6] as number[]).map(i => (
+            <g key={i}>
+              <circle cx={8+Math.sin(i*1.05)*8} cy={i*14} r="5" fill="#1E3A5F" />
+              <circle cx={24+Math.sin(i*1.05+Math.PI)*8} cy={i*14} r="5" fill="#0EA5E9" />
+              <line x1={8+Math.sin(i*1.05)*8} y1={i*14} x2={24+Math.sin(i*1.05+Math.PI)*8} y2={i*14}
+                stroke="#10B981" strokeWidth="2" />
+            </g>
+          ))}
+        </g>
+
+      </svg>
+
+      {/* ══════════════════════════════════════════════════
+          FLOATING BIOLOGY ICONS (animated, outside SVG)
+         ══════════════════════════════════════════════════ */}
+
+      {/* DNA Helix — top right */}
+      <motion.div className="absolute z-10" style={{ top: '3%', right: '2%' }} {...floatY(3.6, 0)}>
+        <div className="w-12 h-12 rounded-2xl bg-white shadow-xl border border-blue-100/80 flex items-center justify-center">
+          <svg viewBox="0 0 30 38" width="20" height="26" aria-hidden="true" fill="none">
+            {([0,1,2,3,4] as number[]).map(i => (
+              <g key={i}>
+                <circle cx={8+Math.sin(i*1.26)*6} cy={3+i*8} r="3.5" fill="hsl(211,79%,28%)" opacity="0.9" />
+                <circle cx={22+Math.sin(i*1.26+Math.PI)*6} cy={3+i*8} r="3.5" fill="hsl(191,95%,44%)" opacity="0.82" />
+                <line x1={8+Math.sin(i*1.26)*6} y1={3+i*8} x2={22+Math.sin(i*1.26+Math.PI)*6} y2={3+i*8}
+                  stroke="hsl(191,95%,44%)" strokeWidth="1.4" opacity="0.38" />
+              </g>
             ))}
           </svg>
         </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide mb-1">Current Lesson</p>
-          <p className="text-sm font-bold text-foreground leading-tight">DNA Replication & Protein Synthesis</p>
-          <div className="mt-2 flex gap-1.5">
-            <div className="flex-1 h-1.5 rounded-full bg-muted overflow-hidden">
-              <div className="h-full w-[68%] rounded-full bg-gradient-to-r from-primary to-accent" />
+      </motion.div>
+
+      {/* Microscope — lower right */}
+      <motion.div className="absolute z-10" style={{ bottom: '20%', right: '2%' }} {...floatY(4.2, 0.9)}>
+        <div className="w-12 h-12 rounded-2xl bg-white shadow-xl border border-teal-100/80 flex items-center justify-center">
+          <svg viewBox="0 0 26 30" width="18" height="22" aria-hidden="true" fill="none">
+            <rect x="10" y="2" width="7" height="14" rx="2.5" fill="hsl(191,95%,38%)" />
+            <rect x="7" y="14" width="12" height="4.5" rx="2" fill="hsl(211,79%,28%)" />
+            <rect x="5" y="18" width="16" height="3.5" rx="1.5" fill="hsl(211,79%,32%)" />
+            <rect x="3" y="24" width="20" height="5" rx="2.5" fill="hsl(211,79%,28%)" />
+            <rect x="10" y="3" width="13" height="3.5" rx="1.5" fill="hsl(165,60%,42%)" />
+            <rect x="21" y="3" width="3.5" height="12" rx="1.5" fill="hsl(165,60%,42%)" />
+            <circle cx="13" cy="3" r="3.5" fill="hsl(211,79%,18%)" />
+            <ellipse cx="13" cy="21.5" rx="5" ry="2" fill="hsl(191,95%,44%)" opacity="0.5" />
+          </svg>
+        </div>
+      </motion.div>
+
+      {/* Plant Leaf — left middle */}
+      <motion.div className="absolute z-10" style={{ top: '34%', left: '1%' }}
+        animate={{ y: [0,-8,0], rotate: [0,4,0,-4,0] as number[] }}
+        transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+      >
+        <div className="w-12 h-12 rounded-2xl bg-white shadow-xl border border-green-100/80 flex items-center justify-center">
+          <svg viewBox="0 0 26 30" width="18" height="22" aria-hidden="true" fill="none">
+            <path d="M 13 28 C 13 28 2 20 4 11 C 6 2 13 2 13 2 C 13 2 20 2 22 11 C 24 20 13 28 13 28 Z"
+              fill="hsl(165,60%,45%)" opacity="0.88" />
+            <path d="M 13 28 L 13 6" stroke="white" strokeWidth="1.1" opacity="0.65" />
+            <path d="M 13 20 C 9 17 6 13 6 13" stroke="white" strokeWidth="0.9" opacity="0.55" strokeLinecap="round" />
+            <path d="M 13 20 C 17 17 20 13 20 13" stroke="white" strokeWidth="0.9" opacity="0.55" strokeLinecap="round" />
+            <path d="M 13 24 C 10 22 8 19 8 19" stroke="white" strokeWidth="0.8" opacity="0.4" strokeLinecap="round" />
+            <path d="M 13 24 C 16 22 18 19 18 19" stroke="white" strokeWidth="0.8" opacity="0.4" strokeLinecap="round" />
+          </svg>
+        </div>
+      </motion.div>
+
+      {/* Neuron — top left area */}
+      <motion.div className="absolute z-10" style={{ top: '4%', left: '20%' }} {...floatY(4, 1.4)}>
+        <div className="w-12 h-12 rounded-2xl bg-white shadow-xl border border-purple-100/80 flex items-center justify-center">
+          <svg viewBox="0 0 30 30" width="22" height="22" aria-hidden="true" fill="none">
+            <circle cx="15" cy="15" r="7" fill="hsl(191,95%,38%)" opacity="0.88" />
+            <path d="M 22 15 L 30 15" stroke="hsl(211,79%,28%)" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M 10 10 L 4 4" stroke="hsl(191,95%,44%)" strokeWidth="2" strokeLinecap="round" />
+            <path d="M 10 15 L 2 15" stroke="hsl(191,95%,44%)" strokeWidth="2" strokeLinecap="round" />
+            <path d="M 10 20 L 4 26" stroke="hsl(191,95%,44%)" strokeWidth="2" strokeLinecap="round" />
+            <path d="M 15 10 L 15 2" stroke="hsl(191,95%,44%)" strokeWidth="2" strokeLinecap="round" />
+            <path d="M 20 10 L 25 4" stroke="hsl(191,95%,44%)" strokeWidth="2" strokeLinecap="round" />
+            <circle cx="4" cy="4" r="2.5" fill="hsl(165,60%,45%)" />
+            <circle cx="2" cy="15" r="2.5" fill="hsl(165,60%,45%)" />
+            <circle cx="4" cy="26" r="2.5" fill="hsl(165,60%,45%)" />
+            <circle cx="15" cy="2" r="2.5" fill="hsl(165,60%,45%)" />
+            <circle cx="25" cy="4" r="2.5" fill="hsl(165,60%,45%)" />
+            <circle cx="30" cy="15" r="3" fill="hsl(211,79%,28%)" />
+          </svg>
+        </div>
+      </motion.div>
+
+      {/* ══════════════════════════════════════
+          OVERLAY CARDS (HTML, z-20)
+         ══════════════════════════════════════ */}
+
+      {/* AI Feedback card — bottom right */}
+      <motion.div
+        className="absolute z-20 rounded-2xl shadow-xl border border-slate-100/90 p-3"
+        style={{ bottom: '13%', right: '1%', width: 166, background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(10px)' }}
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5, duration: 0.55 }}
+      >
+        <div className="flex items-center gap-1.5 mb-2">
+          <div className="w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(14,165,233,0.14)' }}>
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <circle cx="6" cy="6" r="5" stroke="hsl(191,95%,38%)" strokeWidth="1.5" />
+              <path d="M 3 6 L 5 8 L 9 4" stroke="hsl(191,95%,38%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <span className="text-[9px] font-bold text-slate-700 uppercase tracking-wide">AI Feedback</span>
+          <span className="ml-auto text-[9px] font-extrabold" style={{ color: 'hsl(165,60%,38%)' }}>18/20</span>
+        </div>
+        {([
+          ['Scientific accuracy', 90, 'hsl(211,79%,28%)', 'hsl(191,95%,44%)'],
+          ['Key vocabulary',      75, 'hsl(191,95%,44%)', 'hsl(165,60%,45%)'],
+          ['Answer structure',    82, 'hsl(165,60%,45%)', 'hsl(191,95%,44%)'],
+        ] as [string,number,string,string][]).map(([label,val,c1,c2]) => (
+          <div key={label} className="mb-1.5 last:mb-0">
+            <div className="flex justify-between mb-0.5">
+              <span className="text-[8px] text-slate-500 leading-none">{label}</span>
+              <span className="text-[8px] font-bold text-slate-700">{val}</span>
             </div>
-            <span className="text-[9px] text-muted-foreground">68%</span>
+            <div className="h-1.5 rounded-full overflow-hidden" style={{ background: '#E2E8F0' }}>
+              <div className="h-full rounded-full" style={{ width:`${val}%`, background:`linear-gradient(to right,${c1},${c2})` }} />
+            </div>
+          </div>
+        ))}
+        <div className="mt-2 pt-1.5 border-t border-slate-100">
+          <p className="text-[8px] leading-snug" style={{ color: '#475569' }}>
+            <span style={{ color: '#0EA5E9' }}>✦</span>{' '}Add mitosis stages for full marks
+          </p>
+          <p className="text-[8px] leading-snug mt-0.5" style={{ color: '#475569' }}>
+            <span style={{ color: '#10B981' }}>✦</span>{' '}Mention role of ATP synthesis
+          </p>
+        </div>
+      </motion.div>
+
+      {/* Exam answer card — top center */}
+      <motion.div
+        className="absolute z-20 rounded-xl shadow-lg border border-slate-100/90 p-2.5"
+        style={{ top: '2%', left: '30%', width: 148, background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(10px)' }}
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.7, duration: 0.5 }}
+      >
+        <div className="flex items-center gap-1.5 mb-2">
+          <div className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(30,58,95,0.1)' }}>
+            <svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="8" height="8" rx="1.5" stroke="hsl(211,79%,28%)" strokeWidth="1.2" />
+              <path d="M 2.5 5 L 4 6.5 L 7.5 3.5" stroke="hsl(211,79%,28%)" strokeWidth="1.2" strokeLinecap="round" />
+            </svg>
+          </div>
+          <span className="text-[9px] font-bold text-slate-700">Exam Practice</span>
+          <div className="ml-auto text-[8px] px-1.5 py-0.5 rounded-full font-semibold"
+            style={{ background: 'rgba(16,185,129,0.12)', color: 'hsl(165,60%,38%)' }}>
+            Bac 2024
           </div>
         </div>
-        {/* Decorative cell */}
-        <svg className="absolute -right-2 -top-2 opacity-10" width="64" height="64" viewBox="0 0 64 64">
-          <circle cx="32" cy="32" r="28" fill="none" stroke="hsl(211,79%,28%)" strokeWidth="2" />
-          <circle cx="32" cy="32" r="10" fill="hsl(211,79%,28%)" opacity="0.4" />
-          <ellipse cx="22" cy="20" rx="4" ry="3" fill="hsl(165,60%,45%)" opacity="0.6" />
-          <ellipse cx="44" cy="42" rx="3" ry="4" fill="hsl(191,95%,44%)" opacity="0.6" />
-        </svg>
-      </div>
-
-      {/* Panel C — AI Feedback (col 3–4, row 2) */}
-      <div className="col-span-2 row-span-1 bg-accent/8 rounded-2xl border border-accent/20 shadow-sm p-3 overflow-hidden">
-        <div className="flex items-center gap-1.5 mb-2">
-          <Brain className="h-3.5 w-3.5 text-accent flex-shrink-0" />
-          <p className="text-[10px] font-bold text-accent uppercase tracking-wide">AI Feedback</p>
-        </div>
+        {/* Answer lines with correction marks */}
         <div className="space-y-1.5">
-          {[
-            { t: 'Scientific accuracy', v: 90, c: 'from-primary to-accent' },
-            { t: 'Key vocabulary', v: 75, c: 'from-accent to-secondary' },
-            { t: 'Answer structure', v: 82, c: 'from-secondary to-primary' },
-          ].map(({ t, v, c }) => (
-            <div key={t} className="flex items-center gap-2">
-              <span className="text-[9px] text-muted-foreground w-20 shrink-0 leading-tight">{t}</span>
-              <div className="flex-1 h-1 rounded-full bg-muted overflow-hidden">
-                <div className={`h-full rounded-full bg-gradient-to-r ${c}`} style={{ width: `${v}%` }} />
-              </div>
-              <span className="text-[9px] font-bold text-foreground w-5 text-right">{v}</span>
+          <div className="flex items-center gap-1.5">
+            <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(16,185,129,0.15)' }}>
+              <svg width="7" height="7" viewBox="0 0 8 8" fill="none" aria-hidden="true">
+                <path d="M 1.5 4 L 3 5.5 L 6.5 2" stroke="hsl(165,60%,45%)" strokeWidth="1.3" strokeLinecap="round" />
+              </svg>
             </div>
-          ))}
+            <div className="flex-1 h-2 rounded-full" style={{ background: '#E2E8F0' }} />
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(16,185,129,0.15)' }}>
+              <svg width="7" height="7" viewBox="0 0 8 8" fill="none" aria-hidden="true">
+                <path d="M 1.5 4 L 3 5.5 L 6.5 2" stroke="hsl(165,60%,45%)" strokeWidth="1.3" strokeLinecap="round" />
+              </svg>
+            </div>
+            <div className="flex-1 h-2 rounded-full" style={{ background: '#E2E8F0' }} />
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(245,158,11,0.15)' }}>
+              <svg width="7" height="7" viewBox="0 0 8 8" fill="none" aria-hidden="true">
+                <path d="M 2 4 L 6 4" stroke="#F59E0B" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </div>
+            <div className="flex-1 h-2 rounded-full" style={{ background: '#E2E8F0' }} />
+          </div>
         </div>
-      </div>
+        <div className="flex items-center gap-1 mt-2 pt-1.5" style={{ borderTop: '1px solid #F1F5F9' }}>
+          <span className="text-[8px] font-bold" style={{ color: 'hsl(165,60%,38%)' }}>Score: 17/20</span>
+          <span className="ml-auto text-[8px] text-slate-400">Official Exam Style</span>
+        </div>
+      </motion.div>
 
-      {/* Panel D — Score card (col 5, row 2) */}
-      <div className="col-span-1 row-span-1 bg-white/80 rounded-2xl border border-border/30 shadow-sm p-3 flex flex-col items-center justify-center">
-        <p className="text-[9px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">Score</p>
-        <p className="text-2xl font-extrabold text-foreground leading-none">18</p>
-        <p className="text-[9px] text-muted-foreground">/ 20</p>
-        <CheckCircle2 className="h-4 w-4 text-secondary mt-1" />
-      </div>
+      {/* Achievement badge — bottom left */}
+      <motion.div
+        className="absolute z-20 rounded-xl shadow-lg border border-amber-100/80 flex items-center gap-2 px-2.5 py-2"
+        style={{ bottom: '24%', left: '1%', background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(10px)' }}
+        animate={{ y:[0,-6,0] as number[], scale:[1,1.04,1] as number[] }}
+        transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 1.6 }}
+      >
+        <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(251,191,36,0.14)' }}>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M 10 2 L 12.4 7.5 L 18.5 8.2 L 14 12.5 L 15.3 18.5 L 10 15.5 L 4.7 18.5 L 6 12.5 L 1.5 8.2 L 7.6 7.5 Z"
+              fill="#FBBF24" stroke="#F59E0B" strokeWidth="0.7" />
+          </svg>
+        </div>
+        <div>
+          <p className="text-[9px] font-bold leading-none" style={{ color: '#334155' }}>Achievement</p>
+          <p className="text-[8px] leading-none mt-0.5" style={{ color: '#D97706' }}>Biology Expert 🎓</p>
+        </div>
+      </motion.div>
 
-      {/* Panel E — Biology topics row (col 1–5, row 3) */}
-      <div className="col-span-5 row-span-1 bg-white/60 rounded-2xl border border-border/20 shadow-sm px-4 py-2.5 flex items-center gap-2 overflow-hidden">
-        <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider shrink-0">Topics covered:</p>
-        <div className="flex gap-1.5 flex-wrap">
-          {['Genetics', 'Nervous Regulation', 'Immunity', 'Reproduction', 'Ecology', 'Molecular Bio'].map((t) => (
-            <span key={t} className="text-[9px] font-medium px-2 py-0.5 rounded-full bg-primary/8 text-primary border border-primary/15">
-              {t}
-            </span>
-          ))}
-        </div>
-        <div className="ml-auto flex items-center gap-1 shrink-0">
-          <BarChart2 className="h-3.5 w-3.5 text-muted-foreground" />
-          <span className="text-[9px] text-muted-foreground font-medium">Progress tracked</span>
-        </div>
-      </div>
+      {/* Progress indicator — left, below neuron */}
+      <motion.div
+        className="absolute z-20 rounded-xl shadow-md border border-slate-100/80 p-2.5"
+        style={{ top: '20%', left: '1%', width: 118, background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(10px)' }}
+        initial={{ opacity: 0, x: -10 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.9, duration: 0.5 }}
+      >
+        <p className="text-[8px] font-bold uppercase tracking-wide mb-1.5" style={{ color: '#64748B' }}>Your Progress</p>
+        {([
+          ['Genetics',   88, 'hsl(211,79%,28%)'],
+          ['Cell Bio',   72, 'hsl(191,95%,44%)'],
+          ['Ecology',    60, 'hsl(165,60%,45%)'],
+        ] as [string,number,string][]).map(([label,val,c]) => (
+          <div key={label} className="mb-1 last:mb-0">
+            <div className="flex justify-between mb-0.5">
+              <span className="text-[7.5px]" style={{ color: '#94A3B8' }}>{label}</span>
+              <span className="text-[7.5px] font-bold" style={{ color: '#475569' }}>{val}%</span>
+            </div>
+            <div className="h-1 rounded-full overflow-hidden" style={{ background: '#E2E8F0' }}>
+              <div className="h-full rounded-full" style={{ width:`${val}%`, background: c }} />
+            </div>
+          </div>
+        ))}
+      </motion.div>
 
     </div>
-  </div>
-);
+  );
+};
 
 const Hero = () => (
   <section className="relative bg-white pt-28 pb-20 lg:pt-36 lg:pb-28" style={{ clipPath: 'inset(0)' }}>
@@ -387,68 +808,15 @@ const Hero = () => (
           </motion.div>
         </motion.div>
 
-        {/* ── Right: Biology platform illustration ── */}
+        {/* ── Right: Biology illustration (desktop right column / mobile below buttons) ── */}
         <motion.div
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
-          className="hidden lg:block relative"
-          style={{ padding: '40px 48px 40px 0' }}
+          className="relative w-full"
+          style={{ padding: '8px 8px 8px 8px' }}
         >
           <BiologyIllustration />
-
-          {/* Floating badge: DNA */}
-          <motion.div
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1, duration: 0.4 }}
-            className="absolute top-6 -left-4 z-40 glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 shadow-xl border border-white/50"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/15 text-primary flex-shrink-0">
-              <Dna className="h-3.5 w-3.5" />
-            </div>
-            <div>
-              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide leading-none mb-0.5">Molecular Bio</p>
-              <p className="text-xs font-bold text-foreground">DNA & Genetics</p>
-            </div>
-          </motion.div>
-
-          {/* Floating badge: Document analysis */}
-          <motion.div
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.4 }}
-            className="absolute bottom-6 -left-4 z-40 glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 shadow-xl border border-white/50"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-secondary/15 text-secondary flex-shrink-0">
-              <FileText className="h-3.5 w-3.5" />
-            </div>
-            <div>
-              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide leading-none mb-0.5">Document Analysis</p>
-              <p className="text-xs font-bold text-foreground">Official Exam Style</p>
-            </div>
-          </motion.div>
-
-          {/* Floating AI score badge */}
-          <motion.div
-            initial={{ opacity: 0, x: 10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.15, duration: 0.4 }}
-            className="absolute top-1/2 -translate-y-1/2 -right-4 z-40 glass-card rounded-2xl px-4 py-3 shadow-xl border border-white/50 min-w-[108px]"
-          >
-            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-2">AI Score</p>
-            <div className="flex items-end gap-1 mb-2">
-              <span className="text-3xl font-extrabold text-foreground leading-none">18</span>
-              <span className="text-sm text-muted-foreground mb-0.5">/ 20</span>
-            </div>
-            <div className="h-1.5 w-full rounded-full bg-border overflow-hidden">
-              <div className="h-full w-[90%] rounded-full bg-gradient-to-r from-primary to-accent" />
-            </div>
-            <p className="text-[10px] text-secondary font-semibold mt-1.5 text-right">Excellent ✓</p>
-          </motion.div>
         </motion.div>
 
       </div>
