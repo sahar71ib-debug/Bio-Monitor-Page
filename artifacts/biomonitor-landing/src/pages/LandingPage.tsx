@@ -163,46 +163,189 @@ const Navbar = () => {
 };
 
 const Hero = () => (
-  <section className="relative overflow-hidden pt-24 pb-32 lg:pt-32 lg:pb-40">
-    <div className="absolute inset-0 z-0">
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background/90 to-background/20 z-10" />
-      <img 
-        src={heroImg} 
-        alt="Immune cells illustration" 
-        className="w-full h-full object-cover object-center opacity-40 mix-blend-luminosity"
-      />
-    </div>
-    <div className="container relative z-20 mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <motion.div 
-        initial="hidden"
-        animate="visible"
-        variants={staggerContainer}
-        className="max-w-4xl mx-auto flex flex-col items-center"
-      >
-        <motion.div variants={fadeIn} className="mb-6 flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary backdrop-blur-sm">
-          <BookOpen className="h-4 w-4" />
-          <span>Grade 12 Life Sciences — Lebanese Official Curriculum</span>
+  <section className="relative bg-white pt-28 pb-20 lg:pt-36 lg:pb-28" style={{ clipPath: 'inset(0)' }}>
+
+    {/* ── Background layers ── */}
+    {/* Soft radial glow top-left */}
+    <div className="pointer-events-none absolute -top-32 -left-32 h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,hsl(191_95%_44%/0.12),transparent_70%)]" />
+    {/* Teal glow bottom-right */}
+    <div className="pointer-events-none absolute -bottom-24 -right-24 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,hsl(165_60%_45%/0.10),transparent_70%)]" />
+    {/* Subtle dot grid */}
+    <div
+      className="pointer-events-none absolute inset-0 opacity-[0.035]"
+      style={{
+        backgroundImage: 'radial-gradient(circle, hsl(211 79% 28%) 1px, transparent 1px)',
+        backgroundSize: '28px 28px',
+      }}
+    />
+
+    <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
+
+        {/* ── Left column: copy ── */}
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+          className="flex flex-col items-start"
+        >
+          {/* Curriculum badge */}
+          <motion.div
+            variants={fadeIn}
+            className="mb-7 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary"
+          >
+            <BookOpen className="h-3.5 w-3.5 flex-shrink-0" />
+            <span>Grade 12 Life Sciences · Lebanese Official Curriculum</span>
+          </motion.div>
+
+          {/* Headline */}
+          <motion.h1
+            variants={fadeIn}
+            className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl mb-6"
+          >
+            Master the{' '}
+            <span className="text-gradient">Immune Response</span>
+            <br />
+            with AI-Powered Precision
+          </motion.h1>
+
+          {/* Sub-headline */}
+          <motion.p
+            variants={fadeIn}
+            className="text-lg text-muted-foreground leading-relaxed mb-3 max-w-xl"
+          >
+            The only study platform built specifically for Lebanese Baccalaureate Biology —
+            interactive diagrams, step-by-step immunity pathways, and AI that corrects your
+            exam answers against the official marking scheme.
+          </motion.p>
+
+          {/* Micro-proof line */}
+          <motion.p variants={fadeIn} className="text-sm text-muted-foreground/70 mb-9 flex items-center gap-1.5">
+            <CheckCircle2 className="h-4 w-4 text-secondary flex-shrink-0" />
+            Aligned with the CRDP official biology programme · Humoral &amp; cell-mediated immunity
+          </motion.p>
+
+          {/* CTAs */}
+          <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto mb-12">
+            <Button
+              size="lg"
+              className="h-13 px-8 text-base font-semibold rounded-full bg-gradient-to-r from-primary to-[hsl(191_95%_38%)] text-white shadow-lg shadow-primary/25 hover:opacity-90 hover:scale-[1.02] transition-all duration-200"
+              onClick={() => document.querySelector('#cta')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Start Learning Free
+              <ArrowRight className="ml-2 h-4.5 w-4.5" />
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="h-13 px-8 text-base font-medium rounded-full border-primary/25 text-primary hover:bg-primary/5 hover:border-primary/40 transition-all duration-200"
+              onClick={() => document.querySelector('#ai-correction')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              <Zap className="mr-2 h-4.5 w-4.5 text-accent" />
+              See AI Correction
+            </Button>
+          </motion.div>
+
+          {/* Stats row */}
+          <motion.div
+            variants={fadeIn}
+            className="flex items-center gap-6 sm:gap-10 flex-wrap"
+          >
+            {[
+              { value: '2', label: 'Immunity\nPathways', icon: Shield },
+              { value: '40+', label: 'Concept\nCards', icon: Microscope },
+              { value: 'AI', label: 'Answer\nCorrection', icon: Brain },
+            ].map(({ value, label, icon: Icon }) => (
+              <div key={value} className="flex items-center gap-3 group">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/8 text-primary group-hover:bg-primary/15 transition-colors">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-xl font-bold text-foreground leading-none">{value}</p>
+                  <p className="text-xs text-muted-foreground whitespace-pre-line mt-0.5">{label}</p>
+                </div>
+              </div>
+            ))}
+          </motion.div>
         </motion.div>
-        
-        <motion.h1 variants={fadeIn} className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-foreground mb-8">
-          Understand Every Step of the <span className="text-gradient">Immune Response</span>
-        </motion.h1>
-        
-        <motion.p variants={fadeIn} className="text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed">
-          Master humoral and cell-mediated immunity for your Lebanese Baccalaureate. Combine stunning biological diagrams with AI-powered exam answer correction built specifically for the official marking scheme.
-        </motion.p>
-        
-        <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-          <Button size="lg" className="h-14 px-8 text-base shadow-xl shadow-primary/20 bg-primary hover:bg-primary/90">
-            Start Learning Immunity
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
-          <Button size="lg" variant="outline" className="h-14 px-8 text-base border-primary/20 bg-background/50 backdrop-blur-sm hover:bg-primary/5">
-            <Microscope className="mr-2 h-5 w-5 text-primary" />
-            See How AI Corrects Answers
-          </Button>
+
+        {/* ── Right column: visual card ── */}
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
+          className="hidden lg:block relative"
+          style={{ padding: '40px 48px 40px 0' }}
+        >
+          {/* Image card — overflow-hidden stays here, badges are siblings OUTSIDE */}
+          <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-primary/15 border border-white/60 ring-1 ring-primary/10">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/25 via-transparent to-secondary/20 z-10 mix-blend-multiply pointer-events-none" />
+            <img
+              src={heroImg}
+              alt="Microscopic view of immune cells"
+              className="w-full aspect-[4/3] object-cover object-center"
+            />
+            <div className="absolute bottom-0 left-0 right-0 z-20 bg-gradient-to-t from-foreground/80 to-transparent px-6 py-5 pointer-events-none">
+              <p className="text-white/70 text-[10px] font-semibold tracking-[0.15em] uppercase mb-1">Scanning Electron Microscopy</p>
+              <p className="text-white text-sm font-semibold">Human Lymphocytes engaging a target cell</p>
+            </div>
+          </div>
+
+          {/* Badge: Humoral — top-left */}
+          <motion.div
+            initial={{ opacity: 0, x: -10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1, duration: 0.4 }}
+            className="absolute top-6 -left-4 z-40 glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 shadow-xl border border-white/50"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent/15 text-accent flex-shrink-0">
+              <Target className="h-3.5 w-3.5" />
+            </div>
+            <div>
+              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide leading-none mb-0.5">Humoral Immunity</p>
+              <p className="text-xs font-bold text-foreground">B-cell Activation</p>
+            </div>
+          </motion.div>
+
+          {/* Badge: Cell-Mediated — bottom-left */}
+          <motion.div
+            initial={{ opacity: 0, x: -10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.4 }}
+            className="absolute bottom-6 -left-4 z-40 glass-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 shadow-xl border border-white/50"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-secondary/15 text-secondary flex-shrink-0">
+              <Dna className="h-3.5 w-3.5" />
+            </div>
+            <div>
+              <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide leading-none mb-0.5">Cell-Mediated</p>
+              <p className="text-xs font-bold text-foreground">TC Cytotoxicity</p>
+            </div>
+          </motion.div>
+
+          {/* Badge: AI Score — right, vertically centred */}
+          <motion.div
+            initial={{ opacity: 0, x: 10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.15, duration: 0.4 }}
+            className="absolute top-1/2 -translate-y-1/2 -right-4 z-40 glass-card rounded-2xl px-4 py-3 shadow-xl border border-white/50 min-w-[108px]"
+          >
+            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mb-2">AI Score</p>
+            <div className="flex items-end gap-1 mb-2">
+              <span className="text-3xl font-extrabold text-foreground leading-none">18</span>
+              <span className="text-sm text-muted-foreground mb-0.5">/ 20</span>
+            </div>
+            <div className="h-1.5 w-full rounded-full bg-border overflow-hidden">
+              <div className="h-full w-[90%] rounded-full bg-gradient-to-r from-primary to-accent" />
+            </div>
+            <p className="text-[10px] text-secondary font-semibold mt-1.5 text-right">Excellent ✓</p>
+          </motion.div>
         </motion.div>
-      </motion.div>
+
+      </div>
     </div>
   </section>
 );

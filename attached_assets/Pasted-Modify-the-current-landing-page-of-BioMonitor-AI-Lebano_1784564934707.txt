@@ -1,0 +1,90 @@
+Modify the current landing page of “BioMonitor AI Lebanon” so that it presents the general importance of the application, not only immunology.
+
+Keep the existing design style, colors, layout, navigation, illustration style, responsiveness, buttons, cards, animations, and overall structure. Change only the content and visual emphasis where necessary.
+
+The application supports Grade 12 Life Sciences students preparing for the Lebanese official Biology examination. It should be presented as a complete Biology learning, exam-practice, and answer-improvement platform.
+
+Update the hero section as follows:
+
+Main headline:
+“Learn Biology. Improve Every Answer. Prepare Smarter.”
+
+Subtitle:
+“BioMonitor AI helps Grade 12 students understand Biology, analyze scientific documents, master official exam action verbs, and improve their written answers through visual learning and intelligent feedback.”
+
+Supporting line:
+“Designed for Lebanese official Biology exam preparation.”
+
+Keep these buttons:
+
+* Start Learning
+* Try Exam Practice
+* Meet the AI Tutor
+
+Update the hero illustration so that it represents Biology in general, not only the immune system.
+
+The illustration should show a student using a laptop or tablet, surrounded by a balanced selection of Biology and exam-related elements such as:
+
+* DNA helix
+* cell
+* chromosome
+* human body silhouette
+* microscope
+* plant or leaf
+* graph and data table
+* scientific document
+* exam answer sheet
+* AI feedback panel
+* correction check marks
+
+Do not make antibodies, immune cells, viruses, or immunology the dominant elements.
+
+The illustration should communicate:
+
+* Biology learning
+* scientific reasoning
+* document analysis
+* official exam preparation
+* AI-assisted answer correction
+* student progress
+
+Update the three feature cards:
+
+Card 1:
+Title: Visual Biology Lessons
+Text: “Understand complex biological concepts through diagrams, images, animations, and short explanations.”
+
+Card 2:
+Title: Smart Answer Correction
+Text: “Paste or write your answer and receive structured feedback on scientific accuracy, missing ideas, vocabulary, and answer quality.”
+
+Card 3:
+Title: Official Exam Preparation
+Text: “Practise Lebanese-style Biology questions, analyze documents, and master the action verbs used in official exams.”
+
+Add a fourth feature card:
+
+Title: Personalized Progress
+Text: “Identify your strengths, repeated mistakes, weak lessons, and the skills you should practise next.”
+
+Update the mission section:
+
+Title:
+“Why BioMonitor AI?”
+
+Text:
+“Many students understand Biology lessons but lose marks because they struggle to interpret documents, use scientific evidence, apply action verbs, and organize complete answers. BioMonitor AI connects learning, practice, correction, and progress monitoring in one platform.”
+
+Add a short section titled:
+“More Than a Biology Tutor”
+
+Include four concise points:
+
+* Learn biological concepts visually
+* Practise document-based questions
+* Improve official exam answers
+* Monitor progress and repeated mistakes
+
+Make sure the landing page presents the application as useful across different Biology topics, including genetics, immunity, nervous regulation, reproduction, molecular biology, ecology, and other Grade 12 Life Sciences chapters.
+
+Do not create the other application pages yet. Only update the landing page content and illustration so that the general value of the full application is immediately clear.
