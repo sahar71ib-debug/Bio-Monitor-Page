@@ -8,12 +8,16 @@ import { Progress } from '@/components/ui/progress';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import {
   ArrowLeft, ChevronRight, Clock, BarChart2, BookOpen, PlayCircle,
-  BookmarkPlus, CheckCircle2, AlertCircle, Search, Flame, Microscope,
-  FlaskConical, Zap, Droplets, Target, ShieldCheck, Shield,
+  BookmarkPlus, CheckCircle2, AlertCircle, Search, Microscope,
+  Target, ShieldCheck, Shield, Layers, Link2,
   RefreshCw, ChevronLeft, FileText, Lightbulb, Save, Eye, Info,
-  Activity, Brain, BookMarked, Bug, XCircle, RotateCcw, Trophy, X,
+  Activity, Brain, Bug, XCircle, RotateCcw, Trophy, X,
   GraduationCap, Award, ListChecks, ArrowRight, Sparkles,
 } from 'lucide-react';
+import {
+  PathwayIllustration, PhagoCellIllustration,
+  T4ActivationDiagram, HumoralDiagram, CellMediatedDiagram,
+} from '@/components/immunology/ImmunologyVisuals';
 
 /* ─────────────────── PATHWAY DATA ─────────────────── */
 
@@ -26,7 +30,7 @@ const PATHWAY_STAGES = [
     terms: ['Pathogen', 'Antigen', 'Natural barrier'],
   },
   {
-    id: 1, Icon: Flame, title: 'Inflammation', short: 'Inflam.',
+    id: 1, Icon: Activity, title: 'Inflammation', short: 'Inflam.',
     color: '#EA580C', bgStyle: { background: '#FFF7ED' }, dotStyle: { background: '#EA580C' },
     explanation: 'Injured tissues and immune cells release chemical mediators that cause vasodilation and attract phagocytic cells.',
     cells: ['Mast cells', 'Basophils', 'Damaged tissue cells'],
@@ -40,21 +44,21 @@ const PATHWAY_STAGES = [
     terms: ['Macrophage', 'Phagosome', 'Lysosome', 'Digestion'],
   },
   {
-    id: 3, Icon: FlaskConical, title: 'Antigen Presentation', short: 'APC',
+    id: 3, Icon: Layers, title: 'Antigen Presentation', short: 'APC',
     color: '#4338CA', bgStyle: { background: '#EEF2FF' }, dotStyle: { background: '#4338CA' },
     explanation: 'The macrophage displays an antigenic peptide associated with MHC-II on its membrane, acting as an antigen-presenting cell.',
     cells: ['Macrophage (APC)', 'Dendritic cells'],
     terms: ['Antigen-presenting cell', 'Antigenic peptide', 'MHC-II'],
   },
   {
-    id: 4, Icon: Zap, title: 'T4 Activation', short: 'T4',
+    id: 4, Icon: Link2, title: 'T4 Activation', short: 'T4',
     color: '#0D9488', bgStyle: { background: '#F0FDFA' }, dotStyle: { background: '#0D9488' },
     explanation: 'A specific helper T lymphocyte recognizes the antigen-MHC-II complex through its TCR and becomes activated, releasing interleukins.',
     cells: ['Helper T lymphocyte (CD4+)', 'Activated macrophage (APC)'],
     terms: ['T4 lymphocyte', 'TCR', 'MHC-II', 'Interleukins', 'Clonal expansion'],
   },
   {
-    id: 5, Icon: Droplets, title: 'Humoral Response', short: 'Humoral',
+    id: 5, Icon: Shield, title: 'Humoral Response', short: 'Humoral',
     color: '#0369A1', bgStyle: { background: '#F0F9FF' }, dotStyle: { background: '#0369A1' },
     explanation: 'Activated B lymphocytes multiply and differentiate into plasma cells and memory B cells. Plasma cells secrete specific antibodies.',
     cells: ['B lymphocyte', 'Plasma cell', 'Memory B cell'],
@@ -75,7 +79,7 @@ const PATHWAY_STAGES = [
     terms: ['Neutralization', 'Immune complex', 'Apoptosis'],
   },
   {
-    id: 8, Icon: BookMarked, title: 'Memory Cells', short: 'Memory',
+    id: 8, Icon: Brain, title: 'Memory Cells', short: 'Memory',
     color: '#6D28D9', bgStyle: { background: '#F5F3FF' }, dotStyle: { background: '#6D28D9' },
     explanation: 'Memory lymphocytes remain in the body and mount a faster and stronger response during a second exposure to the same antigen.',
     cells: ['Memory B cells', 'Memory T cells'],
@@ -1770,11 +1774,9 @@ const ImmunologyLesson = () => {
                 </div>
                 <div className="bg-white p-5 grid sm:grid-cols-3 gap-5">
                   <div className="sm:col-span-1">
-                    <div className="rounded-xl overflow-hidden border border-border/30 p-5 flex flex-col items-center gap-3" style={currentStage.bgStyle}>
-                      <div className="flex h-20 w-20 items-center justify-center rounded-2xl shadow-lg" style={{ background: currentStage.color }}>
-                        <currentStage.Icon className="h-10 w-10 text-white" />
-                      </div>
-                      <div className="flex flex-wrap gap-1.5 justify-center">
+                    <div className="rounded-xl overflow-hidden border border-border/30 p-3" style={currentStage.bgStyle}>
+                      <PathwayIllustration stageId={selectedStage} />
+                      <div className="flex flex-wrap gap-1.5 justify-center mt-2">
                         {currentStage.cells.map(cell => (
                           <span key={cell} className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/80 border" style={{ color: currentStage.color, borderColor: currentStage.color + '30' }}>{cell}</span>
                         ))}
@@ -1837,7 +1839,7 @@ const ImmunologyLesson = () => {
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="rounded-xl border border-orange-200 overflow-hidden">
                   <div className="bg-orange-50 px-4 py-3 border-b border-orange-100 flex items-center gap-2">
-                    <Flame className="h-4 w-4 text-orange-600" />
+                    <Activity className="h-4 w-4 text-orange-600" />
                     <h3 className="font-semibold text-orange-800 text-sm">Innate Immune Response</h3>
                   </div>
                   <div className="bg-white p-4 space-y-2">
@@ -1893,7 +1895,7 @@ const ImmunologyLesson = () => {
                 <div className="rounded-xl bg-blue-50 border border-blue-100 p-4">
                   <AnimatePresence mode="wait">
                     <motion.div key={phagoCStep} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                      <PhagoCellSVG step={phagoCStep} />
+                      <PhagoCellIllustration step={phagoCStep} />
                     </motion.div>
                   </AnimatePresence>
                 </div>
@@ -1933,11 +1935,14 @@ const ImmunologyLesson = () => {
           <motion.section {...fadeIn}>
             <div className="flex items-center gap-2.5 mb-5">
               <div className="flex h-8 w-8 items-center justify-center rounded-xl" style={{ background: '#F0FDFA' }}>
-                <Zap className="h-4 w-4" style={{ color: '#0D9488' }} />
+                <Link2 className="h-4 w-4" style={{ color: '#0D9488' }} />
               </div>
               <h2 className="font-display text-xl font-bold text-foreground">How Is the Specific Response Activated?</h2>
             </div>
             <div className="bg-white rounded-2xl border border-border/50 shadow-sm p-5 sm:p-6">
+              <div className="mb-5 rounded-xl bg-teal-50/40 border border-teal-100 p-3 overflow-x-auto">
+                <T4ActivationDiagram />
+              </div>
               <div className="overflow-x-auto mb-5">
                 <div className="flex items-center gap-2 min-w-max py-2">
                   {[
@@ -1973,7 +1978,7 @@ const ImmunologyLesson = () => {
           <motion.section {...fadeIn}>
             <div className="flex items-center gap-2.5 mb-5">
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-50">
-                <Droplets className="h-4 w-4 text-sky-700" />
+                <Shield className="h-4 w-4 text-sky-700" />
               </div>
               <h2 className="font-display text-xl font-bold text-foreground">Humoral Immune Response</h2>
             </div>
@@ -1997,26 +2002,7 @@ const ImmunologyLesson = () => {
                 </div>
               </div>
               <div className="rounded-xl bg-sky-50 border border-sky-100 p-4 mb-4">
-                <p className="text-xs font-bold text-sky-800 uppercase tracking-wide mb-3">Antibodies binding specifically to antigens</p>
-                <svg viewBox="0 0 420 120" className="w-full h-auto max-w-lg mx-auto" fill="none">
-                  {[60, 200, 340].map((cx, i) => (
-                    <g key={i}>
-                      <line x1={cx} y1="90" x2={cx} y2="50" stroke="#0369A1" strokeWidth="5" strokeLinecap="round" />
-                      <line x1={cx} y1="50" x2={cx - 22} y2="20" stroke="#0369A1" strokeWidth="4" strokeLinecap="round" />
-                      <line x1={cx} y1="50" x2={cx + 22} y2="20" stroke="#0369A1" strokeWidth="4" strokeLinecap="round" />
-                      <circle cx={cx} cy="92" r="7" fill="#BAE6FD" stroke="#0369A1" strokeWidth="1.5" />
-                      <circle cx={cx - 22} cy="18" r="5" fill="#0EA5E9" />
-                      <circle cx={cx + 22} cy="18" r="5" fill="#0EA5E9" />
-                      <circle cx={cx - 22} cy="8" r="7" fill="#FEE2E2" stroke="#EF4444" strokeWidth="1.5" />
-                      <circle cx={cx + 22} cy="8" r="7" fill="#FEE2E2" stroke="#EF4444" strokeWidth="1.5" />
-                      {[0, 90, 180, 270].map(deg => {
-                        const r = deg * Math.PI / 180;
-                        return <line key={deg} x1={cx-22+Math.cos(r)*7} y1={8+Math.sin(r)*7} x2={cx-22+Math.cos(r)*10} y2={8+Math.sin(r)*10} stroke="#EF4444" strokeWidth="1" strokeLinecap="round" />;
-                      })}
-                    </g>
-                  ))}
-                  <text x="210" y="115" fontSize="9" fill="#64748B" textAnchor="middle" fontFamily="DM Sans, sans-serif">Antibodies (Y-shapes) binding to antigens (red) — lock-and-key specificity</text>
-                </svg>
+                <HumoralDiagram />
               </div>
               <div className="rounded-xl border-2 border-dashed border-sky-200 bg-sky-50/50 p-5 flex flex-col items-center gap-3 text-center">
                 <div className="h-12 w-12 rounded-2xl bg-sky-100 flex items-center justify-center"><PlayCircle className="h-6 w-6 text-sky-600" /></div>
@@ -2055,9 +2041,12 @@ const ImmunologyLesson = () => {
                   ))}
                 </div>
               </div>
+              <div className="mb-5 rounded-xl bg-purple-50/40 border border-purple-100 p-3 overflow-x-auto">
+                <CellMediatedDiagram />
+              </div>
               <div className="grid sm:grid-cols-2 gap-3 mb-5">
                 <div className="rounded-xl border border-sky-200 bg-sky-50 p-4">
-                  <div className="flex items-center gap-2 mb-2"><Droplets className="h-4 w-4 text-sky-700" /><span className="text-xs font-bold text-sky-800 uppercase tracking-wide">Humoral</span></div>
+                  <div className="flex items-center gap-2 mb-2"><Shield className="h-4 w-4 text-sky-700" /><span className="text-xs font-bold text-sky-800 uppercase tracking-wide">Humoral</span></div>
                   <p className="text-sm text-foreground/80 leading-snug"><strong>Target:</strong> Free pathogens in blood/lymph<br /><strong>Mechanism:</strong> Antibodies neutralize pathogens<br /><strong>Effector:</strong> Plasma cells → antibodies</p>
                 </div>
                 <div className="rounded-xl border border-purple-200 bg-purple-50 p-4">
