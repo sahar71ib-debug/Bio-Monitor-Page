@@ -1,10 +1,12 @@
-# BioMonitor AI — Brand Brief
+# BRAND_BRIEF.md
 
-> This document captures the exact visual design system, voice, and interaction patterns derived directly from the application source code and stylesheet. It is the authoritative reference for all design, marketing, and communication work.
+> This document is the authoritative design reference for BioMonitor AI. It separates **CURRENT** design elements (already implemented in the prototype, verified against source code, screenshots, and the project's existing `BRAND_BRIEF.md`/`README.md`) from **RECOMMENDED** improvements (professional design-system practices adapted to strengthen BioMonitor AI's own identity). No element of BioMonitor AI's logo, name, tagline, or educational purpose has been changed or replaced.
+
+**A note on the reference material:** no separate third-party "professional reference design PDF" was found among the attached project files — the only PDF present (`BIOMONITOR_AI_PROJECT_OVERVIEW.pdf`) is BioMonitor AI's own project description, not an external brand. The recommendations below are therefore drawn from established, brand-neutral professional design-system conventions (8pt spacing grids, type-scale discipline, motif consistency, elevation systems, accessible contrast) rather than copied from any named product. If a specific external reference PDF is provided later, its principles can be layered into this document without disturbing BioMonitor AI's core blue/turquoise identity.
 
 ---
 
-## 1. Brand Identity
+## 1. Brand Identity *(CURRENT)*
 
 | Property | Value |
 |---|---|
@@ -19,23 +21,21 @@
 
 ## 2. Colour System
 
-All colours are defined as HSL CSS custom properties in `src/index.css`. Hex values are derived from those HSL values.
+### 2.1 Core Palette *(CURRENT — keep as-is)*
 
-### 2.1 Core Palette
-
-| Token | HSL | Hex | Name | Usage |
+| Token | HSL | Hex | Name | Role |
 |---|---|---|---|---|
-| `--primary` | `211 79% 28%` | `#0F4580` | Deep Oceanic Blue | Primary buttons, links, active nav, key UI elements |
-| `--secondary` | `165 60% 45%` | `#2EB895` | Biological Green | Secondary badges, success indicators, biology accents |
-| `--accent` | `191 95% 44%` | `#06B4DB` | Teal Cyan | Gradient endpoints, highlights, the AI Tutor accent |
-| `--background` | `210 33% 98%` | `#F5F8FA` | Arctic White | Page background; light, clinical, clean |
-| `--foreground` | `211 50% 15%` | `#132539` | Deep Navy | All body text |
-| `--muted` | `210 20% 92%` | `#E6EDF4` | Soft Cloud | Muted backgrounds, disabled states |
-| `--muted-foreground` | `211 20% 45%` | `#5A7490` | Slate | Captions, labels, secondary text |
-| `--border` | `210 20% 88%` | `#DAE4EE` | Pale Blue-Grey | Card borders, dividers, input outlines |
-| `--card` | `0 0% 100%` | `#FFFFFF` | Pure White | Card backgrounds |
+| Primary / Dominant | `211 79% 28%` | `#0F4580` | Deep Oceanic Blue | Primary buttons, links, active nav, headings, key UI |
+| Secondary | `165 60% 45%` | `#2EB895` | Biological Green | Success indicators, biology accents, secondary badges |
+| Accent | `191 95% 44%` | `#06B4DB` | Teal Cyan | Gradient endpoints, highlights, AI Tutor accent |
+| Background | `210 33% 98%` | `#F5F8FA` | Arctic White | Page background — light, clinical, clean |
+| Text (foreground) | `211 50% 15%` | `#132539` | Deep Navy | All body text |
+| Muted | `210 20% 92%` | `#E6EDF4` | Soft Cloud | Muted backgrounds, disabled states |
+| Muted text | `211 20% 45%` | `#5A7490` | Slate | Captions, labels, secondary text |
+| Border | `210 20% 88%` | `#DAE4EE` | Pale Blue-Grey | Card borders, dividers, input outlines |
+| Card | `0 0% 100%` | `#FFFFFF` | Pure White | Card surfaces |
 
-### 2.2 Semantic / Feedback Colours
+### 2.2 Semantic / Feedback Colours *(CURRENT)*
 
 | Purpose | Colour | Hex |
 |---|---|---|
@@ -43,254 +43,195 @@ All colours are defined as HSL CSS custom properties in `src/index.css`. Hex val
 | Warning / exam tip | Amber | `#D97706` |
 | Error / wrong answer | Red | `#DC2626` |
 | Info / explain tip | Primary blue | `#0F4580` |
-| Purple / cell-mediated immunology | Violet | `#6D28D9` |
+| Cell-mediated immunology accent | Violet | `#6D28D9` |
 
-### 2.3 Gradient Recipes
+### 2.3 Gradients & Elevation *(CURRENT)*
 
-| Name | Value | Usage |
-|---|---|---|
-| Primary CTA gradient | `from-primary to-accent` (`#0F4580` → `#06B4DB`) | Primary buttons, hero CTA, score bars |
-| Hero illustration background | `#050E1C` → dark navy radial | Biology illustration dark panel |
-| Logo mark | `from-primary to-accent` diagonal | App logo square |
+- **Primary CTA gradient:** `#0F4580 → #06B4DB` — buttons, hero CTA, score bars, logo mark
+- **Hero panel:** `#050E1C` dark navy radial, used only for the Biology Orbit illustration panel
+- Elevation: `shadow-sm` (standard cards) → `shadow-lg shadow-primary/25` (primary CTAs) → `shadow-md shadow-primary/20` (logo)
 
-### 2.4 Elevation System
+### 2.4 Recommended Refinements *(RECOMMENDED)*
 
-| Level | Value | Usage |
-|---|---|---|
-| Elevation 1 | `rgba(11, 42, 70, 0.03)` | Subtle hover backgrounds |
-| Elevation 2 | `rgba(11, 42, 70, 0.08)` | Cards lifted above page |
-| Shadow (cards) | `shadow-sm` | Standard card depth |
-| Shadow (primary buttons) | `shadow-lg shadow-primary/25` | CTAs; communicates importance |
-| Shadow (logo) | `shadow-md shadow-primary/20` | Brand mark |
+The palette is strong and should not change hue. Two additive refinements would bring it in line with professional multi-surface systems:
+
+- **Add a tertiary neutral surface token** (`#EDF2F7`-range) between `--card` (white) and `--muted` (`#E6EDF4`) for nested panels (e.g., a card inside a card, such as the model-answer box inside a correction card). This avoids flattening hierarchy when two card levels currently share near-identical backgrounds.
+- **Define a dark-mode / dark-panel text pair** now, rather than ad hoc: on the `#050E1C` hero panel, standardise body text to `#CBD5E1` and headings to `#FFFFFF` so any future dark surface (e.g., a "focus mode" for exam practice) has a ready-made accessible pairing.
 
 ---
 
 ## 3. Typography
 
-| Role | Font Family | Weight | CSS Class | Usage |
-|---|---|---|---|---|
-| **Display / Headings** | Outfit | 600–800 | `font-display` | Page titles, section headings, card titles, hero text |
-| **Body / UI** | DM Sans | 400–700 | `font-sans` | All body copy, labels, buttons, captions, nav |
+### 3.1 Current System *(CURRENT)*
 
-Both fonts are loaded from Google Fonts. Outfit is variable-weight (100–900); DM Sans is optical-size and weight variable.
+| Role | Font | Weight | Usage |
+|---|---|---|---|
+| Display / Headings | Outfit | 600–800 | Page titles, section headings, card titles, hero text |
+| Body / UI | DM Sans | 400–700 | Body copy, labels, buttons, captions, nav |
 
-### 3.1 Type Scale (Tailwind)
+**Type scale:**
 
-| Class | Size | Usage |
+| Size | Px | Usage |
 |---|---|---|
-| `text-xs` | 12px | Micro-labels, badge text, rubric notes, action-verb tags |
-| `text-sm` | 14px | Body copy, question text, feedback cards, nav items |
-| `text-base` | 16px | Standard body text |
+| `text-xs` | 12px | Micro-labels, badges, action-verb tags |
+| `text-sm` | 14px | Body copy, question text, nav items |
+| `text-base` | 16px | Standard body |
 | `text-lg` | 18px | Section subtitles |
-| `text-xl` | 20px | Section headings (`font-display font-bold`) |
+| `text-xl` | 20px | Section headings (bold) |
 | `text-2xl` | 24px | Scores, highlight numbers |
 | `text-3xl` | 30px | Hero sub-headlines |
-| `text-5xl–6xl` | 48–60px | Hero headline ("Learn Biology.") |
+| `text-5xl–6xl` | 48–60px | Hero headline |
 
-### 3.2 Typography Rules
+**Rules:** Outfit always paired with tight tracking; body copy uses relaxed line-height; uppercase labels are always small, bold, and wide-tracked; italics are reserved exclusively for action verbs in tip cards (e.g. *indicate*, *justify*, *compare*).
 
-- Display font (`Outfit`) always paired with `tracking-tight`
-- Body copy uses `leading-relaxed` for readability
-- Uppercase labels always use `uppercase tracking-wide text-xs font-bold`
-- Strong/bold within prose uses `<strong>` or `font-semibold`
-- Italic used exclusively for action verbs in tip cards (`italic`)
+### 3.2 Recommended Hierarchy Additions *(RECOMMENDED)*
+
+- Introduce one intermediate heading size (`text-4xl`, ~36px) between the section heading (20px) and hero headline (48–60px) for secondary hero-style moments (e.g., a chapter landing header for Genetics or Neuroscience once Phase 2 chapters ship). Currently there is a large jump with nothing in between.
+- Formalise a **line-length rule**: body paragraphs inside lesson content should not exceed ~72 characters per line at `text-sm`/`text-base`, to keep dense biology explanations scannable — this is a spacing/container-width rule, not a new font.
+- Capitalisation rule to standardise: **Title Case** for nav items and card titles, **Sentence case** for body copy and feedback messages, **UPPERCASE** reserved only for micro-labels/badges (never for headings or buttons).
 
 ---
 
 ## 4. Layout System
 
-### 4.1 Grid and Spacing
+### 4.1 Current Grid & Spacing *(CURRENT)*
 
 | Property | Value |
 |---|---|
-| Container max-width | `container mx-auto` (Tailwind default, ~1280px) |
-| Horizontal padding | `px-4 sm:px-6 lg:px-8` |
-| Section vertical spacing | `py-20 sm:py-28` (landing) · `space-y-6` (lesson interior) |
-| Card internal padding | `p-5 sm:p-6` |
-| Gap between grid items | `gap-3` (tight) · `gap-4` (standard) · `gap-6` (loose) |
-| Two-column content grid | `grid sm:grid-cols-2 gap-3` |
+| Container max-width | ~1280px, centred |
+| Horizontal padding | 16px mobile → 24px tablet → 32px desktop |
+| Section vertical rhythm | 80–112px between landing sections; 24px between stacked lesson blocks |
+| Card padding | 20–24px |
+| Grid gaps | 12px (tight) / 16px (standard) / 24px (loose) |
+| Two-column content | Unlocks at 640px |
 
-### 4.2 Responsive Breakpoints (Tailwind defaults)
+**Current page structures:**
+- **Landing:** sticky nav → hero (2-col: text + Biology Orbit) → feature cards → interactive demo → curriculum grid → FAQ accordion → footer
+- **Lesson:** fixed sidebar nav → scrollable fade-in sections → progress bar → floating "complete" action
+- **Dashboard:** sidebar layout (Dashboard, Lessons, Exam Practice, AI Tutor, My Progress, Settings)
 
-| Breakpoint | Width | Behaviour |
-|---|---|---|
-| `sm` | 640px | Two-column grids unlock; mobile nav collapses |
-| `md` | 768px | Desktop nav shown; hero becomes `lg:grid-cols-2` |
-| `lg` | 1024px | Full two-column hero layout |
+### 4.2 Recommended Layout Discipline *(RECOMMENDED)*
 
-### 4.3 Page Structures
-
-**Landing page:** Sticky navbar → Hero (2-col: text + Biology Orbit illustration) → Feature cards → Interactive demo → Curriculum grid → FAQ accordion → Footer
-
-**Lesson page:** Fixed sidebar nav → Scrollable content with `motion.section` fade-in entries → Progress bar → Floating "complete" action
-
-**Dashboard:** Sidebar layout with `DashboardLayout` wrapper; sidebar items: Dashboard, Lessons, Exam Practice, AI Tutor, My Progress, Settings
+- **Adopt an 8px base spacing unit explicitly** across all new components (4/8/12/16/24/32/48/64/96) so every future padding/margin decision traces to one scale rather than being chosen per-component. The current values already mostly fit this scale — this recommendation formalises it rather than changing it.
+- **Consistent card placement rhythm:** on content-dense pages (lesson, exam practice), alternate full-width diagram blocks with two-column supporting-card rows, so the eye gets a predictable "wide → paired → wide" rhythm as it scrolls. This mirrors the strongest recurring rhythm already visible in the Immunology lesson pathway and should be made a deliberate rule for all future chapters.
+- **Sidebar consistency:** ensure the dashboard sidebar and the lesson sidebar share identical width, icon size, and active-state treatment, so navigation feels like one system rather than two similar-but-different ones.
 
 ---
 
-## 5. Component Design Patterns
+## 5. Repeated Visual Motif
 
-### 5.1 Border Radius
+### 5.1 Current Strongest Motif *(CURRENT)*
 
-All radius values derive from `--radius: 1rem` (16px base):
+The **numbered pathway node** — a circular, colour-coded step marker connected by directional lines/arrows — is BioMonitor AI's strongest recurring visual device. It already appears in:
+- The Immunology lesson pathway (step-by-step immune response stages)
+- The Biology Orbit hero illustration (dashed connection paths with travelling dots)
+- Progress indicators (step dots along a lesson's completion bar)
 
-| Token | Value | Usage |
-|---|---|---|
-| `rounded-sm` | 12px | Minor elements |
-| `rounded-md` | 14px | Inputs |
-| `rounded-lg` | 16px | Standard cards |
-| `rounded-xl` | 20px | Prominent cards, answer areas |
-| `rounded-2xl` | 24px | Section containers, major cards |
-| `rounded-full` | 9999px | Buttons (CTAs, pill badges), avatars |
+### 5.2 How to Extend It Without Copying Anyone Else's Identity *(RECOMMENDED)*
 
-### 5.2 Cards
+Because this motif is already original to BioMonitor AI, the recommendation is to **systematise it as a first-class UI primitive**, not to import a new one:
 
-| Type | Pattern |
-|---|---|
-| **Standard card** | `bg-white rounded-2xl border border-border/50 shadow-sm p-5 sm:p-6` |
-| **Coloured tip card** | Left border accent `border-l-4 border-amber-500` + `bg-amber-50` header |
-| **Feedback correct** | `bg-emerald-50 border border-emerald-200 rounded-xl` |
-| **Feedback incorrect** | `bg-red-50 border border-red-200 rounded-xl` |
-| **Info card** | `bg-primary/5 border border-primary/15 rounded-xl` |
-| **Dark hero card** | `bg-[#050E1C]` gradient with dot-grid overlay; teal line-art illustration |
-
-### 5.3 Buttons
-
-| Type | Classes | Usage |
-|---|---|---|
-| **Primary CTA** | `rounded-full px-6 bg-gradient-to-r from-primary to-accent text-white font-semibold shadow-lg shadow-primary/25 hover:opacity-90 hover:scale-105` | "Start Learning", hero CTAs |
-| **Secondary outline** | `rounded-full border border-primary/30 text-primary hover:bg-primary/5` | Secondary actions |
-| **Small action** | `rounded-full px-4 py-1.5 text-sm` + colour variant | Save, Show Model Answer, etc. |
-| **Icon button** | `p-1.5 rounded-lg border border-border/40 bg-white/80` | Carousel nav, step controls |
-| **Disabled state** | `disabled:opacity-40 disabled:cursor-not-allowed` | All interactive buttons |
-
-All primary buttons use the `from-primary to-accent` gradient and `rounded-full` to convey action and energy.
-
-### 5.4 Badges and Tags
-
-| Type | Pattern |
-|---|---|
-| Curriculum badge | `rounded-full border border-border bg-background text-foreground/70 text-xs px-3 py-1` |
-| Action-verb tag | `rounded-full bg-emerald-700/15 text-emerald-800 border border-emerald-300 text-[10px] uppercase tracking-wide` |
-| Score badge | `rounded-xl px-2 py-0.5 font-bold text-xs` with colour based on score level |
-
-### 5.5 Form Elements
-
-| Element | Pattern |
-|---|---|
-| Textarea | `rounded-xl border border-border/60 focus:border-primary/50 min-h-[120px] text-sm resize-none` |
-| Progress bar | `h-2.5 rounded-full bg-muted` + inner `bg-gradient-to-r from-primary to-accent` animated via Framer Motion |
+- Define one reusable "pathway node" component with three states — *upcoming* (outline, muted), *active* (filled, primary gradient, subtle pulse), *complete* (filled, emerald, checkmark) — and reuse it everywhere a sequence exists: lesson steps, exam-practice question 1-of-2, dashboard chapter progress, and the AI correction rubric checklist.
+- Apply the same dashed-connector-with-travelling-dot treatment (currently only in the hero) to the lesson sidebar progress line, so the "biological signal travelling along a path" idea reinforces the brand every time a student moves through content — not just once on the landing page.
+- Keep the motif strictly geometric (circles, dashed lines, arrows) and colour-coded by the existing palette — this keeps it clearly BioMonitor AI's own graphic language rather than any borrowed brand device.
 
 ---
 
-## 6. Illustration and Visual Style
+## 6. Interface Components
 
-### 6.1 Biology Orbit (Hero Illustration)
-
-The hero right-column illustration establishes the brand's visual identity:
-
-- **Background:** Dark navy (`#050E1C`) with radial gradient glows and subtle dot-grid overlay
-- **Central figure:** Human anatomy outline in teal (`#2DD4BF`) and blue (`#60A5FA`) line-art — head with brain, heart, ribcage, spine, lungs, arms and legs
-- **Orbital domains:** Six biology chapters orbit the central figure, each rendered as a distinct SVG group:
-  - DNA double helix (sky blue, top)
-  - Eukaryotic cell cross-section (teal, upper-right)
-  - Immune response mini-graph (slate-blue, right)
-  - Antibody Y-shape + lymphocytes (rose-pink, lower-right)
-  - Chromosome pair (green, lower-left)
-  - Neuron with dendrites (violet, left)
-- **Connections:** Dashed SVG paths between body and orbital domains; `<animateMotion>` dots travel each path in a continuous loop
-- **Overlay cards:** Four floating HTML cards with Framer Motion continuous float loops (AI Feedback, Exam Document, Progress chart, Achievement badge)
-- **Contrast principle:** Dark biology panel against the white page background — a deliberate light/dark split
-
-### 6.2 Diagram Style (Lesson Illustrations)
-
-- **Pathway diagrams:** Numbered step nodes connected by arrows; each node colour-coded by immune system layer
-- **Scientific graphs:** SVG Bézier curves with peak markers; peak dots sit exactly at curve maxima (enforced by horizontal tangent rule: CP2_y = peak_y on rise, CP1_y = peak_y on fall)
-- **Anatomical illustrations:** Uploaded PNG images (e.g., cell-mediated immune response diagram) displayed full-width inside rounded bordered containers
-- **Icon system:** Lucide React icons throughout the UI; custom SVG components for biology-specific visuals (antibody Y-shape, neuron, CTL attack, pathway icons)
-
-### 6.3 Animation
-
-| Effect | Implementation | Usage |
+| Component | Current *(CURRENT)* | Recommended refinement *(RECOMMENDED)* |
 |---|---|---|
-| Section fade-in | `framer-motion` `opacity: 0 → 1, y: 20 → 0` | All lesson sections |
-| Score bar fill | `framer-motion` width animation, `easeOut 0.8s` | Correction result bars |
-| Float loop | `framer-motion` y oscillation, infinite | Hero overlay cards |
-| SVG dot motion | `<animateMotion>` on `<circle>` | Biology orbit connection paths |
-| Accordion open/close | `AnimatePresence` + `height: 0 → auto` | FAQ, model answers |
-| Hover scale | `hover:scale-105 transition-all` | Primary buttons, logo |
+| **Navigation** | Sticky top nav (landing); fixed sidebar (dashboard/lesson) with Lucide icons | Unify active-state indicator (left accent bar + primary-tinted background) across both nav types |
+| **Hero section** | Two-column: headline + CTA left, dark-panel Biology Orbit illustration right | Add a lighter secondary hero variant (no dark panel) for chapter-intro pages so every chapter doesn't need a full orbit illustration |
+| **Lesson cards** | White, `rounded-2xl`, `shadow-sm`, 20–24px padding, fade-in on scroll | Add a subtle top-left colour tab per biology domain (immunology = violet, genetics = green, etc.) for at-a-glance chapter recognition once more chapters ship |
+| **Quiz cards** | White card, options as pill buttons, immediate colour feedback (emerald/red) | Add a neutral "not yet answered" pill state distinct from both correct/incorrect, so pre-answer state is visually calmer |
+| **Official exam practice panels** | Two-question sequential flow, document panel + answer textarea, action-verb tip cards with italic verbs | Persist a small progress chip ("Question 1 of 2") pinned near the panel top so position in the flow is always visible without scrolling |
+| **AI correction feedback** | Rubric-criterion cards, emerald/red backgrounds, animated score bar fill | Add a criterion-level checklist icon (✓ / –) beside each rubric line before the score bar, so students see *why* before they see the number |
+| **AI Tutor** | Chat interface, accent-teal bubbles for AI, neutral bubbles for student | Add a lightweight "source concept" tag under AI replies (e.g. "Immunology · Humoral response") to reinforce curriculum-anchored trust |
+| **Progress dashboard** | Sidebar layout, per-chapter progress, quiz scores | Add the pathway-node motif (Section 5) as the visual spine of the chapter list instead of a plain progress bar |
+| **Buttons** | Primary: `rounded-full`, primary→accent gradient, shadow-lg; Secondary: outline pill; disabled: 40% opacity | Add a distinct **tertiary/ghost** button style (no border, text-only, primary colour) for low-emphasis actions like "Skip" or "Show hint later" |
+| **Forms** | Rounded textarea, primary-tinted focus ring, min-height 120px | Add inline character/word-count helper text below long-answer textareas, since exam answers have implicit length expectations |
+| **Progress indicators** | Rounded gradient-fill bar, animated width | Pair every progress bar with a numeric label (e.g. "3 of 6 objectives") — never colour/fill alone |
+| **Charts & scientific diagrams** | SVG Bézier curves with true peak markers; colour-coded pathway nodes; full-width bordered anatomical PNGs | Standardise axis label size (`text-xs`) and always include a plain-language caption above each graph stating what it shows, for accessibility and exam-literacy training |
 
 ---
 
-## 7. Brand Voice
+## 7. Logo Guidance *(CURRENT — do not modify)*
 
-### 7.1 Tone Principles
-
-| Principle | Description |
+| Element | Specification |
 |---|---|
-| **Precise** | Use exact scientific terminology. Never oversimplify biology. |
-| **Encouraging** | Feedback is always constructive — "here is what to add" not "this is wrong". |
-| **Direct** | Short sentences. Action-oriented. The student always knows what to do next. |
-| **Curriculum-honest** | Never invent marking criteria. All feedback anchors to the official CRDP rubric. |
-| **Non-condescending** | Students are intelligent; they lack exam technique, not ability. |
+| Container | 36×36px square, `rounded-xl`, primary→accent gradient fill, `shadow-md` |
+| Primary icon | Activity/pulse icon, white, centred |
+| Badge icon | Small activity icon, white, bottom-right, on accent circle |
+| Wordmark | "BioMonitor **AI** Lebanon" in Outfit, bold, tight tracking |
 
-### 7.2 Voice Examples
+**Placement & spacing:** minimum clear space equal to the height of the logo container (36px) on all sides; never place other UI elements inside that clear-space zone.
 
-| Context | ❌ Avoid | ✓ Use |
-|---|---|---|
-| Marking feedback | "Your answer is incomplete." | "Add: antibody concentration increases from 0 a.u. to 35 a.u." |
-| Action-verb tip | "Compare means look at both things." | "To compare, use the same criteria for both, state similarities or differences, and support with values from the document." |
-| Empty answer state | "You haven't written anything." | "Write your answer above, then submit for correction." |
-| Score result | "You scored 1/2." | "1 / 2 — One criterion is missing. See the rubric below." |
-| Progress encouragement | "Great job!" | "Lesson complete — 6 objectives covered." |
+**Minimum size:** logo mark never smaller than 24×24px (mobile nav); wordmark never smaller than 14px text.
 
-### 7.3 Language Rules
+**On light backgrounds:** use the full gradient mark with dark navy wordmark text.
+**On dark backgrounds** (e.g. the hero's `#050E1C` panel): use the gradient mark unchanged, but set wordmark text to white — never navy-on-dark.
 
-- Use "indicate" not "mention" (align with official CRDP exam verb)
-- Use "humoral immune response" not "antibody response" (official terminology)
-- Use "a.u." for antibody units when referencing graph values
-- Chapter and domain names remain in English regardless of UI language
-- Bilingual labels (EN/FR) on the landing page; lesson content is English-first
+This logo is BioMonitor AI's own mark. No element of any reference brand's logo, symbol, or wordmark treatment has been used or adapted here.
 
 ---
 
-## 8. Accessibility Rules
+## 8. Tone of Voice *(CURRENT, formalised into 3 rules)*
+
+1. **Be precise, never vague.** Use exact CRDP scientific terminology and anchor every piece of feedback to a specific, named rubric criterion — never a generic "this is wrong" or "good job."
+   - ❌ "Your answer is incomplete." → ✓ "Add: antibody concentration increases from 0 a.u. to 35 a.u."
+
+2. **Be encouraging without softening the science.** Frame gaps as next actions, not failures, while keeping the biology itself fully rigorous — students are treated as capable, missing technique rather than ability.
+   - ❌ "You scored 1/2." → ✓ "1 / 2 — one criterion is missing. See the rubric below."
+
+3. **Be direct and student-friendly.** Short sentences, action-oriented language, official exam action verbs used consistently (*indicate, justify, explain, compare, deduce, show*) so students internalise real exam vocabulary rather than a simplified paraphrase.
+
+---
+
+## 9. Accessibility
+
+### 9.1 Current Rules *(CURRENT)*
 
 | Rule | Implementation |
 |---|---|
 | Colour contrast | Primary `#0F4580` on white exceeds WCAG AA 4.5:1 for normal text |
-| Focus states | All interactive elements use `ring` utility derived from `--ring: 211 79% 28%` |
-| Disabled states | `disabled:opacity-40` plus `cursor-not-allowed`; never rely on colour alone |
-| Image alt text | All `<img>` elements carry descriptive `alt` attributes |
-| Motion safety | `framer-motion` animations use short durations (0.28–0.4s); no persistent flashing |
-| Semantic HTML | Lesson sections use `<section>`, headings use `<h2>`, questions use `<p>` with role context |
-| Font size floor | Minimum `text-xs` (12px) for any visible label; never smaller |
-| Touch targets | All buttons minimum 44×44px effective touch area on mobile |
+| Minimum text size | 12px floor for any visible label; never smaller |
+| Focus states | All interactive elements use a visible ring tied to the primary colour |
+| Disabled states | Reduced opacity + `not-allowed` cursor; never colour alone |
+| Touch targets | Minimum 44×44px effective area on mobile |
+| Motion | Short animation durations (0.28–0.4s); no persistent flashing |
+| Semantic structure | Proper `<section>`/`<h2>`/`<p>` usage; descriptive image `alt` text throughout |
+
+### 9.2 Recommended Additions *(RECOMMENDED)*
+
+- **Contrast audit for feedback colours:** verify amber (`#D97706`) and violet (`#6D28D9`) text-on-tint combinations meet AA at small sizes (12–14px), since amber in particular can fall short at low weights — adjust tint darkness rather than hue if needed.
+- **Keyboard accessibility:** ensure the exam-practice question stepper, quiz option pills, and AI Tutor chat input are all reachable and operable via Tab/Enter/Space with a visible focus ring at every stop — not just mouse/touch.
+- **Mobile responsiveness:** on screens under 375px, stack the exam-practice document panel above (not beside) the answer textarea, and confirm the pathway-node motif collapses to a vertical single-column sequence.
+- **Clear feedback states:** every AI correction result should combine colour + icon + text label (e.g. emerald + check + "Criterion met") so colour-blind students never rely on hue alone.
 
 ---
 
-## 9. Logo and Mark
-
-| Element | Specification |
-|---|---|
-| Container | 36×36px square, `rounded-xl`, `bg-gradient-to-br from-primary to-accent`, `shadow-md shadow-primary/20` |
-| Primary icon | `Activity` (Lucide) — white, centred |
-| Badge icon | `Activity` (Lucide) — white, 14×14px, positioned `absolute -bottom-1 -right-1`, on `bg-accent rounded-full p-0.5` |
-| Wordmark | "BioMonitor **AI** Lebanon" — `font-display text-lg font-bold tracking-tight`; "AI" is visually distinct (same weight, brand context provides differentiation) |
-
-The logo communicates: scientific monitoring, biological activity, and technological intelligence — in a compact, professional mark.
-
----
-
-## 10. Do's and Don'ts
+## 10. Do's and Don'ts *(CURRENT, retained)*
 
 | ✓ Do | ✗ Don't |
 |---|---|
-| Use `rounded-full` for all primary action buttons | Use sharp corners (`rounded-none`) on interactive elements |
-| Use the `from-primary to-accent` gradient for primary CTAs | Use a solid single colour for primary buttons |
-| Keep the biology illustration on a dark panel | Place the illustration on a white or light background |
-| Use `font-display` (Outfit) for all headings | Use DM Sans for headings or Outfit for body copy |
+| Use `rounded-full` for all primary action buttons | Use sharp corners on interactive elements |
+| Use the primary→accent gradient for primary CTAs | Use a flat single colour for primary buttons |
+| Keep the Biology Orbit illustration on a dark panel | Place it on a white/light background |
+| Use Outfit for all headings, DM Sans for all body copy | Swap the two fonts' roles |
 | Anchor all feedback to explicit rubric criteria | Give generic praise or generic criticism |
-| Use emerald for success, amber for tips, red for errors | Use arbitrary colours for feedback states |
-| Keep action-verb names in italic within tip card headings | Render action verbs in plain text without visual distinction |
-| Test all colour combinations for WCAG AA contrast | Assume light-on-light or low-contrast combinations are acceptable |
+| Use emerald / amber / red consistently for success / tip / error | Use arbitrary colours for feedback states |
+| Keep action verbs italicised in tip-card headings | Render action verbs as plain text |
+| Test every colour pairing for WCAG AA contrast | Assume a pairing is fine without checking |
+
+---
+
+## 11. Practical Notes for Implementation
+
+- **For Claude / Replit / GitHub:** all tokens above map directly to the existing HSL CSS custom properties in `src/index.css`; no renaming is required — recommended items are additive tokens, not replacements.
+- **For Canva / presentation decks:** use the core palette hex values in Section 2.1–2.2 directly as brand swatches; use Outfit (headings) and DM Sans (body) as the deck's font pair to keep pitch materials visually consistent with the product.
+- **Versioning:** treat Sections 1–5, 7–8, 10 as stable brand law; treat Section 6 and 9.2 as an evolving backlog to be implemented alongside Phase 2 chapter rollout.
+
+---
+
+*BioMonitor AI Lebanon — built for every Lebanese student who deserves to understand exactly what the examiner is asking.*
