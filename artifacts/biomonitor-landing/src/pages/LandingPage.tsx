@@ -424,566 +424,591 @@ const Navbar = () => {
    HERO — Biology learning illustration (custom vector composition)
 ══════════════════════════════════════════════════════════════════════════ */
 
-const BiologyIllustration = () => {
-  const floatY = (duration: number, delay = 0, range = 9) => ({
-    animate: { y: [0, -range, 0] as number[] },
-    transition: { duration, repeat: Infinity, ease: 'easeInOut' as const, delay },
-  });
+const BiologyIllustration = () => (
+  <div className="relative w-full select-none" style={{ aspectRatio: '11/10' }}>
 
-  return (
-    <div className="relative w-full select-none" style={{ aspectRatio: '11/10' }}>
-
-      {/* ── Soft background blobs ── */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl">
-        <div className="absolute -top-12 right-0 w-72 h-72 rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(14,165,233,0.16) 0%, transparent 65%)' }} />
-        <div className="absolute -bottom-12 left-0 w-60 h-60 rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.13) 0%, transparent 65%)' }} />
-        <div className="absolute top-1/2 right-1/3 w-52 h-52 -translate-y-1/2 rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(30,58,95,0.05) 0%, transparent 65%)' }} />
-      </div>
-
-      {/* ══════════════════════════════════════════════
-          MAIN SVG SCENE  (desk + student + laptop)
-         ══════════════════════════════════════════════ */}
-      <svg
-        viewBox="0 0 560 510"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="ilBodyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#3B6DB5" />
-            <stop offset="100%" stopColor="#2A5098" />
-          </linearGradient>
-          <linearGradient id="ilDeskGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#E8EFF8" />
-            <stop offset="100%" stopColor="#C8D5EC" />
-          </linearGradient>
-          <linearGradient id="ilScreenGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#EFF6FF" />
-            <stop offset="100%" stopColor="#F0FDFA" />
-          </linearGradient>
-          <linearGradient id="ilProgBar" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#1E3A5F" />
-            <stop offset="100%" stopColor="#0EA5E9" />
-          </linearGradient>
-          <linearGradient id="ilArmGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#3B6DB5" />
-            <stop offset="100%" stopColor="#2A5098" />
-          </linearGradient>
-          <filter id="ilShadow">
-            <feDropShadow dx="0" dy="5" stdDeviation="8" floodColor="rgba(20,36,60,0.18)" />
-          </filter>
-          <filter id="ilSoftShadow">
-            <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="rgba(20,36,60,0.11)" />
-          </filter>
-        </defs>
-
-        {/* ── Desk surface ── */}
-        <rect x="28" y="408" width="504" height="18" rx="6" fill="url(#ilDeskGrad)" />
-        <rect x="28" y="424" width="504" height="32" rx="4" fill="#BCC9DF" />
-        {/* Desk legs */}
-        <rect x="80" y="456" width="16" height="52" rx="6" fill="#B0BDD6" />
-        <rect x="464" y="456" width="16" height="52" rx="6" fill="#B0BDD6" />
-        {/* Desk edge highlight */}
-        <rect x="28" y="408" width="504" height="3" rx="3" fill="white" opacity="0.35" />
-
-        {/* ── Student: Chair ── */}
-        <rect x="34" y="342" width="84" height="68" rx="12" fill="#C8D8EE" />
-        <rect x="34" y="342" width="84" height="16" rx="8" fill="#B0C2DA" />
-        {/* Chair back */}
-        <rect x="104" y="270" width="15" height="76" rx="7" fill="#B8C6DC" />
-        {/* Chair back top curve */}
-        <rect x="100" y="266" width="24" height="12" rx="6" fill="#B0C2DA" />
-
-        {/* ── Student: Legs (barely visible under desk) ── */}
-        <rect x="50" y="406" width="20" height="8" rx="3" fill="#1A2638" opacity="0.22" />
-        <rect x="78" y="406" width="20" height="8" rx="3" fill="#1A2638" opacity="0.22" />
-
-        {/* ── Student: Torso / Uniform ── */}
-        <rect x="44" y="272" width="72" height="74" rx="16" fill="url(#ilBodyGrad)" />
-        {/* Collar V-line */}
-        <path d="M 64 272 L 80 296 L 96 272" stroke="#1E3060" strokeWidth="2.2" fill="none" opacity="0.35" />
-        {/* Chest pocket */}
-        <rect x="90" y="290" width="18" height="14" rx="3.5" fill="#2A5098" opacity="0.45" />
-        {/* Shoulder highlights */}
-        <ellipse cx="52" cy="278" rx="10" ry="5" fill="white" opacity="0.09" transform="rotate(-15,52,278)" />
-        <ellipse cx="108" cy="278" rx="10" ry="5" fill="white" opacity="0.09" transform="rotate(15,108,278)" />
-
-        {/* ── Student: Left Arm → keyboard ── */}
-        <path d="M 54 300 C 90 322 148 358 208 374" stroke="url(#ilArmGrad)" strokeWidth="22" strokeLinecap="round" fill="none" />
-        {/* Left hand */}
-        <ellipse cx="210" cy="376" rx="13" ry="10" fill="#F2BE8A" />
-        {/* Fingers */}
-        <path d="M 200 370 C 196 362 198 357 202 362" stroke="#E8A870" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-        <path d="M 206 368 C 204 360 207 355 210 361" stroke="#E8A870" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-        <path d="M 213 368 C 213 360 216 356 218 362" stroke="#E8A870" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-
-        {/* ── Student: Right Arm → keyboard ── */}
-        <path d="M 106 300 C 140 320 172 354 228 376" stroke="url(#ilArmGrad)" strokeWidth="22" strokeLinecap="round" fill="none" />
-        {/* Right hand */}
-        <ellipse cx="232" cy="378" rx="13" ry="10" fill="#F2BE8A" />
-
-        {/* ── Student: Neck ── */}
-        <rect x="72" y="246" width="22" height="30" rx="10" fill="#F2BE8A" />
-
-        {/* ── Student: Head ── */}
-        <circle cx="83" cy="232" r="35" fill="#F2BE8A" filter="url(#ilSoftShadow)" />
-        {/* Ear */}
-        <ellipse cx="48" cy="232" rx="6" ry="9" fill="#EAB07A" />
-        <ellipse cx="118" cy="232" rx="6" ry="9" fill="#EAB07A" />
-
-        {/* ── Student: Hair ── */}
-        <path d="M 50 222 Q 54 188 83 192 Q 112 188 116 222 Q 110 204 83 202 Q 56 204 50 222 Z" fill="#2E1A10" />
-        {/* Hair sides */}
-        <path d="M 50 222 C 47 234 47 246 50 254 C 52 246 52 234 55 224 Z" fill="#2E1A10" />
-        <path d="M 116 222 C 119 234 119 246 116 254 C 114 246 114 234 111 224 Z" fill="#2E1A10" />
-        {/* Hair top highlight */}
-        <path d="M 65 198 Q 83 196 100 198" stroke="#4A2C1C" strokeWidth="2.5" strokeLinecap="round" fill="none" opacity="0.4" />
-
-        {/* ── Student: Face ── */}
-        {/* Eyes */}
-        <ellipse cx="70" cy="230" rx="5" ry="5.5" fill="#1A0E08" />
-        <ellipse cx="96" cy="230" rx="5" ry="5.5" fill="#1A0E08" />
-        {/* Eye shine */}
-        <ellipse cx="72" cy="228" rx="1.8" ry="2.2" fill="white" opacity="0.88" />
-        <ellipse cx="98" cy="228" rx="1.8" ry="2.2" fill="white" opacity="0.88" />
-        {/* Eyebrows */}
-        <path d="M 64 222 Q 70 218 76 221" stroke="#2E1A10" strokeWidth="2" strokeLinecap="round" fill="none" />
-        <path d="M 90 221 Q 96 218 102 221" stroke="#2E1A10" strokeWidth="2" strokeLinecap="round" fill="none" />
-        {/* Nose */}
-        <path d="M 83 234 L 80 244 Q 83 247 86 244" stroke="#D9996A" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-        {/* Smile */}
-        <path d="M 73 250 Q 83 258 93 250" stroke="#C44030" strokeWidth="2.2" strokeLinecap="round" fill="none" />
-        {/* Cheek blush */}
-        <ellipse cx="62" cy="242" rx="8" ry="5" fill="#E8A870" opacity="0.4" />
-        <ellipse cx="104" cy="242" rx="8" ry="5" fill="#E8A870" opacity="0.4" />
-
-        {/* ══════════════════════════
-            LAPTOP
-           ══════════════════════════ */}
-        {/* Keyboard deck */}
-        <rect x="186" y="376" width="298" height="38" rx="7" fill="#1C2A3E" filter="url(#ilShadow)" />
-        <rect x="196" y="382" width="278" height="26" rx="5" fill="#162032" />
-        {/* Key row 1 */}
-        {Array.from({ length: 11 }, (_, i) => (
-          <rect key={`k1${i}`} x={204 + i * 24} y="386" width="18" height="10" rx="3" fill="#243450" />
-        ))}
-        {/* Key row 2 */}
-        {Array.from({ length: 10 }, (_, i) => (
-          <rect key={`k2${i}`} x={210 + i * 24} y="400" width="18" height="6" rx="2.5" fill="#1F2D46" />
-        ))}
-        {/* Trackpad */}
-        <rect x="303" y="392" width="56" height="14" rx="4" fill="#1F2D46" />
-        {/* Touchpad line */}
-        <line x1="303" y1="400" x2="359" y2="400" stroke="#2A3D58" strokeWidth="0.8" />
-
-        {/* Hinge */}
-        <rect x="186" y="372" width="298" height="7" rx="3.5" fill="#151E2E" />
-
-        {/* Screen frame */}
-        <rect x="186" y="98" width="298" height="276" rx="12" fill="#1A2636" filter="url(#ilShadow)" />
-        {/* Camera */}
-        <circle cx="335" cy="108" r="3.2" fill="#243450" />
-        <circle cx="335" cy="108" r="1.5" fill="#0A1624" />
-
-        {/* ── Screen glass ── */}
-        <rect x="196" y="116" width="278" height="252" rx="6" fill="url(#ilScreenGrad)" />
-
-        {/* ═══════════════════════════════════════════
-            SCREEN CONTENT: Biology lesson app UI
-           ═══════════════════════════════════════════ */}
-
-        {/* App header bar */}
-        <rect x="196" y="116" width="278" height="32" rx="6" fill="#1E3A5F" />
-        <rect x="196" y="136" width="278" height="12" fill="#1E3A5F" />
-
-        {/* App logo / branding */}
-        <circle cx="210" cy="132" r="7" fill="#0EA5E9" opacity="0.85" />
-        <rect x="221" y="128" width="52" height="6" rx="2" fill="white" opacity="0.88" />
-        <rect x="221" y="137" width="36" height="4" rx="1.5" fill="white" opacity="0.5" />
-
-        {/* Nav tabs */}
-        <rect x="284" y="124" width="48" height="18" rx="4.5" fill="#0EA5E9" opacity="0.28" />
-        <rect x="284" y="124" width="48" height="18" rx="4.5" fill="none" stroke="#0EA5E9" strokeWidth="0.8" opacity="0.55" />
-        <rect x="338" y="124" width="48" height="18" rx="4.5" fill="white" opacity="0.06" />
-        <rect x="392" y="124" width="48" height="18" rx="4.5" fill="white" opacity="0.06" />
-        <rect x="292" y="130" width="32" height="5" rx="1.5" fill="white" opacity="0.7" />
-        <rect x="346" y="130" width="32" height="5" rx="1.5" fill="white" opacity="0.3" />
-        <rect x="400" y="130" width="32" height="5" rx="1.5" fill="white" opacity="0.3" />
-
-        {/* ── Left sidebar: chapter list ── */}
-        <rect x="196" y="148" width="86" height="220" fill="#F0F7FF" />
-        {/* Sidebar title */}
-        <rect x="204" y="156" width="64" height="5" rx="2" fill="#94A3B8" opacity="0.65" />
-
-        {/* Chapter items */}
-        {([
-          ['#2D6FBF', true],
-          ['#0EA5E9', false],
-          ['#10B981', false],
-          ['#2D6FBF', false],
-          ['#7C3AED', false],
-          ['#10B981', false],
-          ['#E55C35', false],
-        ] as [string, boolean][]).map(([color, active], idx) => (
-          <g key={idx}>
-            {active && <rect x="196" y={166 + idx * 28} width="86" height="26" fill={color} opacity="0.09" />}
-            {active && <rect x="196" y={166 + idx * 28} width="3.5" height="26" fill={color} rx="1" />}
-            <circle cx="212" cy={179 + idx * 28} r="6" fill={color} opacity={active ? 0.95 : 0.55} />
-            <rect x="224" y={175 + idx * 28} width={active ? 52 : 44} height="5.5" rx="2"
-              fill={active ? '#1E3A5F' : '#94A3B8'} opacity={active ? 0.8 : 0.5} />
-            {active && <rect x="224" y={184 + idx * 28} width="38" height="3.5" rx="1.5" fill="#94A3B8" opacity="0.4" />}
-          </g>
-        ))}
-
-        {/* ── Main content area ── */}
-        <rect x="282" y="148" width="192" height="220" fill="#FAFCFF" />
-
-        {/* Vertical divider */}
-        <line x1="282" y1="148" x2="282" y2="368" stroke="#E2EAF4" strokeWidth="1" />
-
-        {/* Content title + subtitle */}
-        <rect x="292" y="158" width="152" height="9" rx="3" fill="#1E3A5F" opacity="0.82" />
-        <rect x="292" y="172" width="108" height="6" rx="2" fill="#64748B" opacity="0.6" />
-
-        {/* Divider line */}
-        <line x1="292" y1="185" x2="462" y2="185" stroke="#E2EAF4" strokeWidth="1" />
-
-        {/* ── Cell diagram ── */}
-        <g transform="translate(292,190)">
-          {/* Outer cell wall */}
-          <ellipse cx="72" cy="56" rx="68" ry="56" fill="#EFF6FF" stroke="#2D6FBF" strokeWidth="2" opacity="0.88" />
-          {/* Cytoplasm fill */}
-          <ellipse cx="72" cy="56" rx="63" ry="51" fill="#F8FBFF" opacity="0.7" />
-          {/* Nucleus envelope */}
-          <ellipse cx="72" cy="56" rx="26" ry="21" fill="#DBEAFE" stroke="#1E40AF" strokeWidth="1.6" opacity="0.9" />
-          {/* Chromatin */}
-          <path d="M 58 52 Q 65 46 72 52 Q 79 58 86 52" stroke="#1E40AF" strokeWidth="1.3" fill="none" opacity="0.5" />
-          <path d="M 58 62 Q 65 68 72 62 Q 79 56 86 62" stroke="#1E40AF" strokeWidth="1.3" fill="none" opacity="0.4" />
-          {/* Nucleolus */}
-          <circle cx="72" cy="56" r="8.5" fill="#3B82F6" opacity="0.42" />
-          {/* Mitochondrion 1 */}
-          <g transform="rotate(-40 28 34)">
-            <ellipse cx="28" cy="34" rx="13" ry="6" fill="#BAE6FD" stroke="#0EA5E9" strokeWidth="1.3" opacity="0.85" />
-            <path d="M 19 34 Q 23 29 27 34 Q 31 39 35 34 Q 39 29 40 34" stroke="#0EA5E9" strokeWidth="0.9" fill="none" opacity="0.6" />
-          </g>
-          {/* Mitochondrion 2 */}
-          <g transform="rotate(25 112 76)">
-            <ellipse cx="112" cy="76" rx="11" ry="5.5" fill="#BAE6FD" stroke="#0EA5E9" strokeWidth="1.2" opacity="0.8" />
-          </g>
-          {/* Chloroplast */}
-          <g transform="rotate(18 28 78)">
-            <ellipse cx="28" cy="78" rx="12" ry="6" fill="#A7F3D0" stroke="#10B981" strokeWidth="1.3" opacity="0.88" />
-            <line x1="18" y1="78" x2="38" y2="78" stroke="#10B981" strokeWidth="0.9" opacity="0.55" />
-          </g>
-          {/* Vacuole */}
-          <ellipse cx="100" cy="36" rx="10" ry="8" fill="#E0F2FE" stroke="#BAE6FD" strokeWidth="1" opacity="0.72" />
-          {/* Ribosomes */}
-          {([[92,28],[98,38],[48,30],[40,72],[106,68],[60,94],[84,94]] as [number,number][]).map(([x,y],i)=>(
-            <circle key={i} cx={x} cy={y} r="3" fill="#6EE7B7" opacity="0.72" />
-          ))}
-          {/* Endoplasmic reticulum (simplified wavy lines) */}
-          <path d="M 52 76 Q 58 70 64 76 Q 70 82 76 76 Q 82 70 88 76" stroke="#A5B4FC" strokeWidth="1.2" fill="none" opacity="0.6" />
-        </g>
-
-        {/* Text lines below cell */}
-        <rect x="292" y="332" width="144" height="5" rx="2" fill="#94A3B8" opacity="0.5" />
-        <rect x="292" y="342" width="172" height="5" rx="2" fill="#94A3B8" opacity="0.38" />
-        <rect x="292" y="352" width="110" height="5" rx="2" fill="#94A3B8" opacity="0.3" />
-
-        {/* ── Mini bar chart (scientific graph, bottom-right of screen) ── */}
-        <g transform="translate(394,192)">
-          <rect x="0" y="0" width="72" height="62" rx="5" fill="white" stroke="#E2EAF4" strokeWidth="1" />
-          <rect x="6" y="5" width="60" height="5" rx="1.5" fill="#94A3B8" opacity="0.5" />
-          {/* Bars */}
-          {([
-            [10, 24, '#2D6FBF'],
-            [22, 38, '#0EA5E9'],
-            [34, 18, '#10B981'],
-            [46, 44, '#2D6FBF'],
-            [58, 30, '#0EA5E9'],
-          ] as [number,number,string][]).map(([x,h,c],i) => (
-            <rect key={i} x={x} y={54-h} width="9" height={h} rx="2.5" fill={c} opacity="0.78" />
-          ))}
-          <line x1="6" y1="54" x2="66" y2="54" stroke="#E2EAF4" strokeWidth="0.8" />
-          {/* Y-axis dots */}
-          {[12,24,36,48].map(y => (
-            <line key={y} x1="6" y1={y} x2="66" y2={y} stroke="#E2EAF4" strokeWidth="0.5" strokeDasharray="2 2" />
-          ))}
-        </g>
-
-        {/* ── Progress bar at bottom of screen ── */}
-        <rect x="196" y="360" width="278" height="8" rx="0" fill="#EFF6FF" />
-        {/* Left sidebar progress */}
-        <rect x="204" y="363" width="68" height="3" rx="1.5" fill="#CBD5E1" opacity="0.5" />
-        {/* Main content progress */}
-        <rect x="292" y="363" width="162" height="3" rx="1.5" fill="#E2EAF4" />
-        <rect x="292" y="363" width="97" height="3" rx="1.5" fill="url(#ilProgBar)" />
-        <text x="460" y="367" fontSize="6.5" fill="#64748B" fontFamily="sans-serif">60%</text>
-
-        {/* Screen bottom bar */}
-        <rect x="196" y="360" width="278" height="8" rx="0" fill="#EFF6FF" />
-
-        {/* ── Human body silhouette — decorative, far right ── */}
-        <g transform="translate(498,140)" opacity="0.14">
-          <circle cx="15" cy="13" r="11" fill="#1E3A5F" />
-          <rect x="7" y="24" width="16" height="32" rx="7" fill="#1E3A5F" />
-          <rect x="1" y="26" width="8" height="26" rx="4" fill="#1E3A5F" />
-          <rect x="23" y="26" width="8" height="26" rx="4" fill="#1E3A5F" />
-          <rect x="7" y="56" width="7" height="24" rx="3.5" fill="#1E3A5F" />
-          <rect x="16" y="56" width="7" height="24" rx="3.5" fill="#1E3A5F" />
-        </g>
-
-        {/* ── Chromosome (X-shape) — decorative near lower-left ── */}
-        <g transform="translate(32,330)" opacity="0.2">
-          <path d="M 13 2 Q 16 10 13 17 Q 16 24 13 32" stroke="#2D6FBF" strokeWidth="5" strokeLinecap="round" fill="none" />
-          <path d="M 2 13 Q 10 16 17 13 Q 24 16 32 13" stroke="#10B981" strokeWidth="5" strokeLinecap="round" fill="none" />
-          <circle cx="16" cy="17" r="4.5" fill="#0EA5E9" opacity="0.55" />
-        </g>
-
-        {/* ── DNA helix — decorative large background, behind screen ── */}
-        <g transform="translate(496,248)" opacity="0.13">
-          {([0,1,2,3,4,5,6] as number[]).map(i => (
-            <g key={i}>
-              <circle cx={8+Math.sin(i*1.05)*8} cy={i*14} r="5" fill="#1E3A5F" />
-              <circle cx={24+Math.sin(i*1.05+Math.PI)*8} cy={i*14} r="5" fill="#0EA5E9" />
-              <line x1={8+Math.sin(i*1.05)*8} y1={i*14} x2={24+Math.sin(i*1.05+Math.PI)*8} y2={i*14}
-                stroke="#10B981" strokeWidth="2" />
-            </g>
-          ))}
-        </g>
-
-      </svg>
-
-      {/* ══════════════════════════════════════════════════
-          FLOATING BIOLOGY ICONS (animated, outside SVG)
-         ══════════════════════════════════════════════════ */}
-
-      {/* DNA Helix — top right */}
-      <motion.div className="absolute z-10" style={{ top: '3%', right: '2%' }} {...floatY(3.6, 0)}>
-        <div className="w-12 h-12 rounded-2xl bg-white shadow-xl border border-blue-100/80 flex items-center justify-center">
-          <svg viewBox="0 0 30 38" width="20" height="26" aria-hidden="true" fill="none">
-            {([0,1,2,3,4] as number[]).map(i => (
-              <g key={i}>
-                <circle cx={8+Math.sin(i*1.26)*6} cy={3+i*8} r="3.5" fill="hsl(211,79%,28%)" opacity="0.9" />
-                <circle cx={22+Math.sin(i*1.26+Math.PI)*6} cy={3+i*8} r="3.5" fill="hsl(191,95%,44%)" opacity="0.82" />
-                <line x1={8+Math.sin(i*1.26)*6} y1={3+i*8} x2={22+Math.sin(i*1.26+Math.PI)*6} y2={3+i*8}
-                  stroke="hsl(191,95%,44%)" strokeWidth="1.4" opacity="0.38" />
-              </g>
-            ))}
-          </svg>
-        </div>
-      </motion.div>
-
-      {/* Microscope — lower right */}
-      <motion.div className="absolute z-10" style={{ bottom: '20%', right: '2%' }} {...floatY(4.2, 0.9)}>
-        <div className="w-12 h-12 rounded-2xl bg-white shadow-xl border border-teal-100/80 flex items-center justify-center">
-          <svg viewBox="0 0 26 30" width="18" height="22" aria-hidden="true" fill="none">
-            <rect x="10" y="2" width="7" height="14" rx="2.5" fill="hsl(191,95%,38%)" />
-            <rect x="7" y="14" width="12" height="4.5" rx="2" fill="hsl(211,79%,28%)" />
-            <rect x="5" y="18" width="16" height="3.5" rx="1.5" fill="hsl(211,79%,32%)" />
-            <rect x="3" y="24" width="20" height="5" rx="2.5" fill="hsl(211,79%,28%)" />
-            <rect x="10" y="3" width="13" height="3.5" rx="1.5" fill="hsl(165,60%,42%)" />
-            <rect x="21" y="3" width="3.5" height="12" rx="1.5" fill="hsl(165,60%,42%)" />
-            <circle cx="13" cy="3" r="3.5" fill="hsl(211,79%,18%)" />
-            <ellipse cx="13" cy="21.5" rx="5" ry="2" fill="hsl(191,95%,44%)" opacity="0.5" />
-          </svg>
-        </div>
-      </motion.div>
-
-      {/* Plant Leaf — left middle */}
-      <motion.div className="absolute z-10" style={{ top: '34%', left: '1%' }}
-        animate={{ y: [0,-8,0], rotate: [0,4,0,-4,0] as number[] }}
-        transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-      >
-        <div className="w-12 h-12 rounded-2xl bg-white shadow-xl border border-green-100/80 flex items-center justify-center">
-          <svg viewBox="0 0 26 30" width="18" height="22" aria-hidden="true" fill="none">
-            <path d="M 13 28 C 13 28 2 20 4 11 C 6 2 13 2 13 2 C 13 2 20 2 22 11 C 24 20 13 28 13 28 Z"
-              fill="hsl(165,60%,45%)" opacity="0.88" />
-            <path d="M 13 28 L 13 6" stroke="white" strokeWidth="1.1" opacity="0.65" />
-            <path d="M 13 20 C 9 17 6 13 6 13" stroke="white" strokeWidth="0.9" opacity="0.55" strokeLinecap="round" />
-            <path d="M 13 20 C 17 17 20 13 20 13" stroke="white" strokeWidth="0.9" opacity="0.55" strokeLinecap="round" />
-            <path d="M 13 24 C 10 22 8 19 8 19" stroke="white" strokeWidth="0.8" opacity="0.4" strokeLinecap="round" />
-            <path d="M 13 24 C 16 22 18 19 18 19" stroke="white" strokeWidth="0.8" opacity="0.4" strokeLinecap="round" />
-          </svg>
-        </div>
-      </motion.div>
-
-      {/* Neuron — top left area */}
-      <motion.div className="absolute z-10" style={{ top: '4%', left: '20%' }} {...floatY(4, 1.4)}>
-        <div className="w-12 h-12 rounded-2xl bg-white shadow-xl border border-purple-100/80 flex items-center justify-center">
-          <svg viewBox="0 0 30 30" width="22" height="22" aria-hidden="true" fill="none">
-            <circle cx="15" cy="15" r="7" fill="hsl(191,95%,38%)" opacity="0.88" />
-            <path d="M 22 15 L 30 15" stroke="hsl(211,79%,28%)" strokeWidth="2.5" strokeLinecap="round" />
-            <path d="M 10 10 L 4 4" stroke="hsl(191,95%,44%)" strokeWidth="2" strokeLinecap="round" />
-            <path d="M 10 15 L 2 15" stroke="hsl(191,95%,44%)" strokeWidth="2" strokeLinecap="round" />
-            <path d="M 10 20 L 4 26" stroke="hsl(191,95%,44%)" strokeWidth="2" strokeLinecap="round" />
-            <path d="M 15 10 L 15 2" stroke="hsl(191,95%,44%)" strokeWidth="2" strokeLinecap="round" />
-            <path d="M 20 10 L 25 4" stroke="hsl(191,95%,44%)" strokeWidth="2" strokeLinecap="round" />
-            <circle cx="4" cy="4" r="2.5" fill="hsl(165,60%,45%)" />
-            <circle cx="2" cy="15" r="2.5" fill="hsl(165,60%,45%)" />
-            <circle cx="4" cy="26" r="2.5" fill="hsl(165,60%,45%)" />
-            <circle cx="15" cy="2" r="2.5" fill="hsl(165,60%,45%)" />
-            <circle cx="25" cy="4" r="2.5" fill="hsl(165,60%,45%)" />
-            <circle cx="30" cy="15" r="3" fill="hsl(211,79%,28%)" />
-          </svg>
-        </div>
-      </motion.div>
-
-      {/* ══════════════════════════════════════
-          OVERLAY CARDS (HTML, z-20)
-         ══════════════════════════════════════ */}
-
-      {/* AI Feedback card — bottom right */}
-      <motion.div
-        className="absolute z-20 rounded-2xl shadow-xl border border-slate-100/90 p-3"
-        style={{ bottom: '13%', right: '1%', width: 166, background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(10px)' }}
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.55 }}
-      >
-        <div className="flex items-center gap-1.5 mb-2">
-          <div className="w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(14,165,233,0.14)' }}>
-            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <circle cx="6" cy="6" r="5" stroke="hsl(191,95%,38%)" strokeWidth="1.5" />
-              <path d="M 3 6 L 5 8 L 9 4" stroke="hsl(191,95%,38%)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-          <span className="text-[9px] font-bold text-slate-700 uppercase tracking-wide">AI Feedback</span>
-          <span className="ml-auto text-[9px] font-extrabold" style={{ color: 'hsl(165,60%,38%)' }}>18/20</span>
-        </div>
-        {([
-          ['Scientific accuracy', 90, 'hsl(211,79%,28%)', 'hsl(191,95%,44%)'],
-          ['Key vocabulary',      75, 'hsl(191,95%,44%)', 'hsl(165,60%,45%)'],
-          ['Answer structure',    82, 'hsl(165,60%,45%)', 'hsl(191,95%,44%)'],
-        ] as [string,number,string,string][]).map(([label,val,c1,c2]) => (
-          <div key={label} className="mb-1.5 last:mb-0">
-            <div className="flex justify-between mb-0.5">
-              <span className="text-[8px] text-slate-500 leading-none">{label}</span>
-              <span className="text-[8px] font-bold text-slate-700">{val}</span>
-            </div>
-            <div className="h-1.5 rounded-full overflow-hidden" style={{ background: '#E2E8F0' }}>
-              <div className="h-full rounded-full" style={{ width:`${val}%`, background:`linear-gradient(to right,${c1},${c2})` }} />
-            </div>
-          </div>
-        ))}
-        <div className="mt-2 pt-1.5 border-t border-slate-100">
-          <p className="text-[8px] leading-snug" style={{ color: '#475569' }}>
-            <span style={{ color: '#0EA5E9' }}>✦</span>{' '}Add mitosis stages for full marks
-          </p>
-          <p className="text-[8px] leading-snug mt-0.5" style={{ color: '#475569' }}>
-            <span style={{ color: '#10B981' }}>✦</span>{' '}Mention role of ATP synthesis
-          </p>
-        </div>
-      </motion.div>
-
-      {/* Exam answer card — top center */}
-      <motion.div
-        className="absolute z-20 rounded-xl shadow-lg border border-slate-100/90 p-2.5"
-        style={{ top: '2%', left: '30%', width: 148, background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(10px)' }}
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.7, duration: 0.5 }}
-      >
-        <div className="flex items-center gap-1.5 mb-2">
-          <div className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(30,58,95,0.1)' }}>
-            <svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <rect x="1" y="1" width="8" height="8" rx="1.5" stroke="hsl(211,79%,28%)" strokeWidth="1.2" />
-              <path d="M 2.5 5 L 4 6.5 L 7.5 3.5" stroke="hsl(211,79%,28%)" strokeWidth="1.2" strokeLinecap="round" />
-            </svg>
-          </div>
-          <span className="text-[9px] font-bold text-slate-700">Exam Practice</span>
-          <div className="ml-auto text-[8px] px-1.5 py-0.5 rounded-full font-semibold"
-            style={{ background: 'rgba(16,185,129,0.12)', color: 'hsl(165,60%,38%)' }}>
-            Bac 2024
-          </div>
-        </div>
-        {/* Answer lines with correction marks */}
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-1.5">
-            <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(16,185,129,0.15)' }}>
-              <svg width="7" height="7" viewBox="0 0 8 8" fill="none" aria-hidden="true">
-                <path d="M 1.5 4 L 3 5.5 L 6.5 2" stroke="hsl(165,60%,45%)" strokeWidth="1.3" strokeLinecap="round" />
-              </svg>
-            </div>
-            <div className="flex-1 h-2 rounded-full" style={{ background: '#E2E8F0' }} />
-          </div>
-          <div className="flex items-center gap-1.5">
-            <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(16,185,129,0.15)' }}>
-              <svg width="7" height="7" viewBox="0 0 8 8" fill="none" aria-hidden="true">
-                <path d="M 1.5 4 L 3 5.5 L 6.5 2" stroke="hsl(165,60%,45%)" strokeWidth="1.3" strokeLinecap="round" />
-              </svg>
-            </div>
-            <div className="flex-1 h-2 rounded-full" style={{ background: '#E2E8F0' }} />
-          </div>
-          <div className="flex items-center gap-1.5">
-            <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(245,158,11,0.15)' }}>
-              <svg width="7" height="7" viewBox="0 0 8 8" fill="none" aria-hidden="true">
-                <path d="M 2 4 L 6 4" stroke="#F59E0B" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-            </div>
-            <div className="flex-1 h-2 rounded-full" style={{ background: '#E2E8F0' }} />
-          </div>
-        </div>
-        <div className="flex items-center gap-1 mt-2 pt-1.5" style={{ borderTop: '1px solid #F1F5F9' }}>
-          <span className="text-[8px] font-bold" style={{ color: 'hsl(165,60%,38%)' }}>Score: 17/20</span>
-          <span className="ml-auto text-[8px] text-slate-400">Official Exam Style</span>
-        </div>
-      </motion.div>
-
-      {/* Achievement badge — bottom left */}
-      <motion.div
-        className="absolute z-20 rounded-xl shadow-lg border border-amber-100/80 flex items-center gap-2 px-2.5 py-2"
-        style={{ bottom: '24%', left: '1%', background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(10px)' }}
-        animate={{ y:[0,-6,0] as number[], scale:[1,1.04,1] as number[] }}
-        transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 1.6 }}
-      >
-        <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(251,191,36,0.14)' }}>
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M 10 2 L 12.4 7.5 L 18.5 8.2 L 14 12.5 L 15.3 18.5 L 10 15.5 L 4.7 18.5 L 6 12.5 L 1.5 8.2 L 7.6 7.5 Z"
-              fill="#FBBF24" stroke="#F59E0B" strokeWidth="0.7" />
-          </svg>
-        </div>
-        <div>
-          <p className="text-[9px] font-bold leading-none" style={{ color: '#334155' }}>Achievement</p>
-          <p className="text-[8px] leading-none mt-0.5" style={{ color: '#D97706' }}>Biology Expert 🎓</p>
-        </div>
-      </motion.div>
-
-      {/* Progress indicator — left, below neuron */}
-      <motion.div
-        className="absolute z-20 rounded-xl shadow-md border border-slate-100/80 p-2.5"
-        style={{ top: '20%', left: '1%', width: 118, background: 'rgba(255,255,255,0.95)', backdropFilter: 'blur(10px)' }}
-        initial={{ opacity: 0, x: -10 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.9, duration: 0.5 }}
-      >
-        <p className="text-[8px] font-bold uppercase tracking-wide mb-1.5" style={{ color: '#64748B' }}>Your Progress</p>
-        {([
-          ['Genetics',   88, 'hsl(211,79%,28%)'],
-          ['Cell Bio',   72, 'hsl(191,95%,44%)'],
-          ['Ecology',    60, 'hsl(165,60%,45%)'],
-        ] as [string,number,string][]).map(([label,val,c]) => (
-          <div key={label} className="mb-1 last:mb-0">
-            <div className="flex justify-between mb-0.5">
-              <span className="text-[7.5px]" style={{ color: '#94A3B8' }}>{label}</span>
-              <span className="text-[7.5px] font-bold" style={{ color: '#475569' }}>{val}%</span>
-            </div>
-            <div className="h-1 rounded-full overflow-hidden" style={{ background: '#E2E8F0' }}>
-              <div className="h-full rounded-full" style={{ width:`${val}%`, background: c }} />
-            </div>
-          </div>
-        ))}
-      </motion.div>
-
+    {/* ── Dark biology-world background card ── */}
+    <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none"
+      style={{ background: 'linear-gradient(145deg, #050E1C 0%, #0C1F38 55%, #060F1C 100%)' }}>
+      <div className="absolute inset-0" style={{
+        backgroundImage: 'radial-gradient(circle, rgba(96,165,250,0.10) 1px, transparent 1px)',
+        backgroundSize: '26px 26px'
+      }} />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[440px] h-[440px] rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(14,165,233,0.16) 0%, transparent 65%)', opacity: 0.55 }} />
+      <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(74,222,128,0.13) 0%, transparent 65%)', opacity: 0.4 }} />
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-64 h-64 rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(167,139,250,0.11) 0%, transparent 65%)', opacity: 0.35 }} />
     </div>
-  );
-};
 
+    {/* ════════════════════════════════════════════════════════════
+        MAIN SVG — biology world
+       ════════════════════════════════════════════════════════════ */}
+    <svg viewBox="0 0 680 600" fill="none" xmlns="http://www.w3.org/2000/svg"
+      className="relative z-10 w-full h-full" aria-hidden="true">
+      <defs>
+        <filter id="bglow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="sglow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="1.8" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <radialGradient id="bodyAura" cx="50%" cy="38%" r="52%">
+          <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.13"/>
+          <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0"/>
+        </radialGradient>
+      </defs>
+
+      {/* Faint orbital guide ring */}
+      <ellipse cx="340" cy="300" rx="212" ry="190"
+        stroke="rgba(96,165,250,0.05)" strokeWidth="1" fill="none" strokeDasharray="7 9"/>
+
+      {/* ══ CONNECTION PATHWAYS (animated dots travel along these) ══ */}
+      <path id="cpDna"    d="M 340,148 C 340,130 340,113 340,96"       stroke="rgba(96,165,250,0.28)"  strokeWidth="1.5" strokeDasharray="5 4"/>
+      <path id="cpCell"   d="M 372,222 C 418,196 458,170 496,150"      stroke="rgba(45,212,191,0.28)"  strokeWidth="1.5" strokeDasharray="5 4"/>
+      <path id="cpGraph"  d="M 378,292 C 428,292 474,294 518,296"      stroke="rgba(96,165,250,0.24)"  strokeWidth="1.5" strokeDasharray="5 4"/>
+      <path id="cpImmune" d="M 368,350 C 408,376 450,396 492,412"      stroke="rgba(244,114,182,0.28)" strokeWidth="1.5" strokeDasharray="5 4"/>
+      <path id="cpChrom"  d="M 308,350 C 266,378 224,404 184,424"      stroke="rgba(74,222,128,0.28)"  strokeWidth="1.5" strokeDasharray="5 4"/>
+      <path id="cpNeuron" d="M 303,246 C 263,246 222,246 182,246"      stroke="rgba(167,139,250,0.28)" strokeWidth="1.5" strokeDasharray="5 4"/>
+
+      {/* Traveling molecular dots */}
+      <circle r="3" fill="#60A5FA" opacity="0.95" filter="url(#bglow)">
+        <animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#cpDna"/></animateMotion>
+      </circle>
+      <circle r="3" fill="#2DD4BF" opacity="0.95" filter="url(#bglow)">
+        <animateMotion dur="3.1s" repeatCount="indefinite" begin="0.6s"><mpath href="#cpCell"/></animateMotion>
+      </circle>
+      <circle r="3" fill="#60A5FA" opacity="0.9" filter="url(#bglow)">
+        <animateMotion dur="2.9s" repeatCount="indefinite" begin="1.1s"><mpath href="#cpGraph"/></animateMotion>
+      </circle>
+      <circle r="3" fill="#F472B6" opacity="0.95" filter="url(#bglow)">
+        <animateMotion dur="3.3s" repeatCount="indefinite" begin="0.4s"><mpath href="#cpImmune"/></animateMotion>
+      </circle>
+      <circle r="3" fill="#4ADE80" opacity="0.95" filter="url(#bglow)">
+        <animateMotion dur="2.7s" repeatCount="indefinite" begin="0.9s"><mpath href="#cpChrom"/></animateMotion>
+      </circle>
+      <circle r="3" fill="#A78BFA" opacity="0.95" filter="url(#bglow)">
+        <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.4s"><mpath href="#cpNeuron"/></animateMotion>
+      </circle>
+
+      {/* ══ CENTRAL HUMAN ANATOMY FIGURE ══════════════════════════ */}
+      <ellipse cx="340" cy="298" rx="68" ry="108" fill="url(#bodyAura)"/>
+
+      {/* Head */}
+      <circle cx="340" cy="176" r="30" stroke="#2DD4BF" strokeWidth="1.6"
+        fill="rgba(45,212,191,0.07)" filter="url(#sglow)"/>
+      {/* Brain outline */}
+      <path d="M 323,169 Q 328,161 335,164 Q 340,157 346,164 Q 353,161 357,169 Q 360,176 355,181 Q 358,188 352,191 Q 340,195 328,191 Q 322,188 325,181 Q 320,176 323,169 Z"
+        stroke="#60A5FA" strokeWidth="0.9" fill="rgba(96,165,250,0.08)" opacity="0.75"/>
+      {/* Eye dots */}
+      <circle cx="333" cy="177" r="2.5" fill="#2DD4BF" opacity="0.7"/>
+      <circle cx="348" cy="177" r="2.5" fill="#2DD4BF" opacity="0.7"/>
+
+      {/* Neck */}
+      <rect x="333" y="204" width="14" height="17" rx="6"
+        stroke="#2DD4BF" strokeWidth="1.2" fill="rgba(45,212,191,0.05)"/>
+
+      {/* Shoulders */}
+      <path d="M 296,229 Q 308,223 340,221 Q 372,223 384,229"
+        stroke="#2DD4BF" strokeWidth="1.5" fill="none"/>
+
+      {/* Torso */}
+      <path d="M 307,229 L 307,356 Q 324,364 340,366 Q 356,364 373,356 L 373,229 Z"
+        stroke="#2DD4BF" strokeWidth="1.5" fill="rgba(45,212,191,0.03)"/>
+
+      {/* Spine dashed line */}
+      <line x1="340" y1="221" x2="340" y2="356"
+        stroke="#60A5FA" strokeWidth="0.7" strokeDasharray="3 4" opacity="0.25"/>
+
+      {/* Ribcage arcs */}
+      <path d="M 315,252 Q 340,246 365,252" stroke="#60A5FA" strokeWidth="0.7" fill="none" opacity="0.22"/>
+      <path d="M 314,270 Q 340,264 366,270" stroke="#60A5FA" strokeWidth="0.7" fill="none" opacity="0.20"/>
+      <path d="M 313,288 Q 340,282 367,288" stroke="#60A5FA" strokeWidth="0.7" fill="none" opacity="0.18"/>
+      <path d="M 312,306 Q 340,300 368,306" stroke="#60A5FA" strokeWidth="0.7" fill="none" opacity="0.15"/>
+
+      {/* Heart */}
+      <path d="M 332,265 C 332,259 340,255 340,262 C 340,255 349,259 349,265 C 349,272 340,281 340,281 C 340,281 332,272 332,265 Z"
+        stroke="#F472B6" strokeWidth="1.3" fill="rgba(244,114,182,0.13)" filter="url(#sglow)"/>
+
+      {/* Lungs */}
+      <ellipse cx="321" cy="299" rx="10" ry="18"
+        stroke="#60A5FA" strokeWidth="0.9" fill="rgba(96,165,250,0.06)"/>
+      <ellipse cx="360" cy="299" rx="10" ry="18"
+        stroke="#60A5FA" strokeWidth="0.9" fill="rgba(96,165,250,0.06)"/>
+
+      {/* Trachea + bronchi */}
+      <line x1="340" y1="221" x2="340" y2="259"
+        stroke="#2DD4BF" strokeWidth="1.2" strokeDasharray="2 2" opacity="0.5"/>
+      <path d="M 340,259 Q 332,269 321,279" stroke="#2DD4BF" strokeWidth="1" fill="none" opacity="0.4"/>
+      <path d="M 340,259 Q 348,269 360,279" stroke="#2DD4BF" strokeWidth="1" fill="none" opacity="0.4"/>
+
+      {/* Diaphragm */}
+      <path d="M 309,320 Q 340,326 371,320"
+        stroke="#2DD4BF" strokeWidth="0.8" fill="none" opacity="0.35"/>
+
+      {/* Intestines simplified loop */}
+      <path d="M 322,333 Q 340,327 358,333 Q 370,341 356,349 Q 340,355 324,349 Q 310,341 322,333 Z"
+        stroke="#4ADE80" strokeWidth="0.9" fill="rgba(74,222,128,0.05)" opacity="0.6"/>
+
+      {/* Pelvis curve */}
+      <path d="M 307,356 Q 317,369 340,373 Q 363,369 373,356"
+        stroke="#2DD4BF" strokeWidth="1.3" fill="none"/>
+
+      {/* Arms */}
+      <path d="M 307,245 Q 280,276 263,316" stroke="#2DD4BF" strokeWidth="1.3" fill="none"/>
+      <path d="M 263,316 Q 255,336 251,356" stroke="#2DD4BF" strokeWidth="1.1" fill="none"/>
+      <path d="M 373,245 Q 400,276 417,316" stroke="#2DD4BF" strokeWidth="1.3" fill="none"/>
+      <path d="M 417,316 Q 425,336 429,356" stroke="#2DD4BF" strokeWidth="1.1" fill="none"/>
+
+      {/* Legs */}
+      <path d="M 321,371 Q 317,417 313,463" stroke="#2DD4BF" strokeWidth="1.3" fill="none"/>
+      <path d="M 313,463 Q 311,483 309,503" stroke="#2DD4BF" strokeWidth="1.1" fill="none"/>
+      <path d="M 360,371 Q 364,417 368,463" stroke="#2DD4BF" strokeWidth="1.3" fill="none"/>
+      <path d="M 368,463 Q 370,483 372,503" stroke="#2DD4BF" strokeWidth="1.1" fill="none"/>
+
+      {/* ══ 1. DNA DOUBLE HELIX — top center ═════════════════════ */}
+      <g transform="translate(298, 14)">
+        {/* Label */}
+        <rect x="2" y="0" width="80" height="14" rx="7"
+          fill="rgba(96,165,250,0.16)" stroke="rgba(96,165,250,0.32)" strokeWidth="0.8"/>
+        <text x="42" y="10" fontSize="6.5" fill="#93C5FD" textAnchor="middle"
+          fontFamily="DM Sans, sans-serif" fontWeight="600" letterSpacing="0.5">DNA &amp; GENETICS</text>
+        {/* Strand A — blue, S-curve */}
+        <path d="M 42,18 C 42,23.5 56,28.5 56,34 C 56,39.5 42,44.5 42,50 C 42,55.5 28,60.5 28,66 C 28,71.5 42,76.5 42,82 C 42,87.5 56,92.5 56,98"
+          stroke="#60A5FA" strokeWidth="2" fill="none" strokeLinecap="round"/>
+        {/* Strand B — green, mirror S-curve */}
+        <path d="M 42,18 C 42,23.5 28,28.5 28,34 C 28,39.5 42,44.5 42,50 C 42,55.5 56,60.5 56,66 C 56,71.5 42,76.5 42,82 C 42,87.5 28,92.5 28,98"
+          stroke="#34D399" strokeWidth="2" fill="none" strokeLinecap="round"/>
+        {/* Base-pair rungs at max-spread positions */}
+        <line x1="29" y1="34" x2="55" y2="34" stroke="rgba(255,255,255,0.22)" strokeWidth="1.3"/>
+        <circle cx="56" cy="34" r="3.5" fill="#60A5FA" opacity="0.9"/>
+        <circle cx="28" cy="34" r="3.5" fill="#34D399" opacity="0.9"/>
+        <line x1="29" y1="50" x2="55" y2="50" stroke="rgba(255,255,255,0.22)" strokeWidth="1.3"/>
+        <circle cx="28" cy="50" r="3.5" fill="#60A5FA" opacity="0.9"/>
+        <circle cx="56" cy="50" r="3.5" fill="#34D399" opacity="0.9"/>
+        <line x1="29" y1="66" x2="55" y2="66" stroke="rgba(255,255,255,0.22)" strokeWidth="1.3"/>
+        <circle cx="56" cy="66" r="3.5" fill="#60A5FA" opacity="0.9"/>
+        <circle cx="28" cy="66" r="3.5" fill="#34D399" opacity="0.9"/>
+        <line x1="29" y1="82" x2="55" y2="82" stroke="rgba(255,255,255,0.22)" strokeWidth="1.3"/>
+        <circle cx="28" cy="82" r="3.5" fill="#60A5FA" opacity="0.9"/>
+        <circle cx="56" cy="82" r="3.5" fill="#34D399" opacity="0.9"/>
+        {/* Crossing dots */}
+        <circle cx="42" cy="18" r="2" fill="white" opacity="0.25"/>
+        <circle cx="42" cy="50" r="2" fill="white" opacity="0.22"/>
+        <circle cx="42" cy="82" r="2" fill="white" opacity="0.22"/>
+      </g>
+
+      {/* ══ 2. EUKARYOTIC CELL — upper right ═════════════════════ */}
+      <g transform="translate(486, 88)">
+        {/* Label */}
+        <rect x="-4" y="-14" width="88" height="14" rx="7"
+          fill="rgba(45,212,191,0.16)" stroke="rgba(45,212,191,0.32)" strokeWidth="0.8"/>
+        <text x="40" y="-4" fontSize="6.5" fill="#5EEAD4" textAnchor="middle"
+          fontFamily="DM Sans, sans-serif" fontWeight="600" letterSpacing="0.5">CELL BIOLOGY</text>
+        {/* Outer membrane */}
+        <ellipse cx="50" cy="52" rx="50" ry="44"
+          stroke="#2DD4BF" strokeWidth="1.6" fill="rgba(45,212,191,0.06)" opacity="0.9"/>
+        <ellipse cx="50" cy="52" rx="50" ry="44"
+          stroke="rgba(45,212,191,0.18)" strokeWidth="0.5" fill="none" strokeDasharray="2 3"/>
+        {/* Nucleus */}
+        <ellipse cx="50" cy="52" rx="18" ry="15"
+          stroke="#60A5FA" strokeWidth="1.4" fill="rgba(96,165,250,0.14)"/>
+        {/* Nuclear pores */}
+        <circle cx="68" cy="52" r="1.5" fill="#60A5FA" opacity="0.5"/>
+        <circle cx="59" cy="38" r="1.5" fill="#60A5FA" opacity="0.5"/>
+        <circle cx="41" cy="38" r="1.5" fill="#60A5FA" opacity="0.5"/>
+        <circle cx="32" cy="52" r="1.5" fill="#60A5FA" opacity="0.5"/>
+        <circle cx="41" cy="66" r="1.5" fill="#60A5FA" opacity="0.5"/>
+        <circle cx="59" cy="66" r="1.5" fill="#60A5FA" opacity="0.5"/>
+        {/* Nucleolus */}
+        <circle cx="50" cy="52" r="6" fill="#60A5FA" opacity="0.32"/>
+        {/* Chromatin */}
+        <path d="M 42,49 Q 46,45 50,49 Q 54,53 58,49"
+          stroke="#818CF8" strokeWidth="1" fill="none" opacity="0.6"/>
+        <path d="M 42,56 Q 46,60 50,56 Q 54,52 58,56"
+          stroke="#818CF8" strokeWidth="1" fill="none" opacity="0.5"/>
+        {/* Mitochondria */}
+        <g transform="rotate(-35 20 30)">
+          <ellipse cx="20" cy="30" rx="10" ry="5"
+            stroke="#0EA5E9" strokeWidth="1.2" fill="rgba(14,165,233,0.14)"/>
+          <path d="M 13,30 Q 16,27 19,30 Q 22,33 25,30"
+            stroke="#0EA5E9" strokeWidth="0.8" fill="none" opacity="0.6"/>
+        </g>
+        <g transform="rotate(20 76 72)">
+          <ellipse cx="76" cy="72" rx="9" ry="4.5"
+            stroke="#0EA5E9" strokeWidth="1.1" fill="rgba(14,165,233,0.12)"/>
+        </g>
+        {/* Chloroplast */}
+        <g transform="rotate(18 18 72)">
+          <ellipse cx="18" cy="72" rx="11" ry="5.5"
+            stroke="#34D399" strokeWidth="1.2" fill="rgba(52,211,153,0.13)"/>
+          <line x1="9" y1="72" x2="27" y2="72" stroke="#34D399" strokeWidth="0.8" opacity="0.5"/>
+        </g>
+        {/* Endoplasmic reticulum */}
+        <path d="M 33,66 Q 38,60 44,66 Q 50,72 56,66 Q 62,60 66,66"
+          stroke="#A78BFA" strokeWidth="1" fill="none" opacity="0.5"/>
+        {/* Ribosomes */}
+        <circle cx="76" cy="36" r="2.5" fill="#6EE7B7" opacity="0.68"/>
+        <circle cx="82" cy="50" r="2.5" fill="#6EE7B7" opacity="0.68"/>
+        <circle cx="68" cy="26" r="2.5" fill="#6EE7B7" opacity="0.68"/>
+        <circle cx="28" cy="26" r="2.5" fill="#6EE7B7" opacity="0.68"/>
+        <circle cx="16" cy="48" r="2.5" fill="#6EE7B7" opacity="0.68"/>
+        {/* Vacuole */}
+        <ellipse cx="68" cy="36" rx="8" ry="6"
+          stroke="#BAE6FD" strokeWidth="0.9" fill="rgba(186,230,253,0.08)" opacity="0.7"/>
+      </g>
+
+      {/* ══ 3. SCIENTIFIC GRAPH — right middle ═══════════════════ */}
+      <g transform="translate(522, 250)">
+        <rect x="0" y="0" width="114" height="85" rx="8"
+          fill="rgba(4,12,26,0.90)" stroke="rgba(96,165,250,0.26)" strokeWidth="1"/>
+        <rect x="8" y="7" width="72" height="13" rx="6.5" fill="rgba(96,165,250,0.14)"/>
+        <text x="44" y="16.5" fontSize="6.5" fill="#93C5FD" textAnchor="middle"
+          fontFamily="DM Sans, sans-serif" fontWeight="600" letterSpacing="0.3">IMMUNE GRAPH</text>
+        {/* Graph area */}
+        <rect x="10" y="24" width="94" height="53" rx="4" fill="rgba(8,22,48,0.65)"/>
+        {/* Grid */}
+        <line x1="16" y1="36" x2="100" y2="36" stroke="rgba(96,165,250,0.10)" strokeWidth="0.5"/>
+        <line x1="16" y1="48" x2="100" y2="48" stroke="rgba(96,165,250,0.10)" strokeWidth="0.5"/>
+        <line x1="16" y1="60" x2="100" y2="60" stroke="rgba(96,165,250,0.10)" strokeWidth="0.5"/>
+        {/* Primary response curve */}
+        <path d="M 16,75 L 25,75 C 33,75 38,61 44,53 C 50,45 54,55 60,65 C 64,71 70,73 78,74"
+          stroke="#60A5FA" strokeWidth="1.8" fill="none"/>
+        <path d="M 16,75 L 25,75 C 33,75 38,61 44,53 C 50,45 54,55 60,65 C 64,71 70,73 78,74 L 78,75 Z"
+          fill="rgba(96,165,250,0.14)"/>
+        {/* Secondary response curve */}
+        <path d="M 60,75 L 65,75 C 69,63 72,30 76,27 C 80,27 84,39 88,51 C 92,62 96,70 100,73"
+          stroke="#34D399" strokeWidth="1.8" fill="none"/>
+        <path d="M 60,75 L 65,75 C 69,63 72,30 76,27 C 80,27 84,39 88,51 C 92,62 96,70 100,73 L 100,75 Z"
+          fill="rgba(52,211,153,0.14)"/>
+        {/* Peak dots */}
+        <circle cx="44" cy="53" r="2.5" fill="#60A5FA" filter="url(#bglow)"/>
+        <circle cx="76" cy="27" r="2.5" fill="#34D399" filter="url(#bglow)"/>
+        {/* Axes */}
+        <line x1="16" y1="75" x2="102" y2="75" stroke="rgba(255,255,255,0.18)" strokeWidth="0.8"/>
+        <line x1="16" y1="24" x2="16" y2="75" stroke="rgba(255,255,255,0.18)" strokeWidth="0.8"/>
+        {/* Legend */}
+        <line x1="10" y1="83" x2="20" y2="83" stroke="#60A5FA" strokeWidth="1.5"/>
+        <text x="22" y="85" fontSize="5.5" fill="#93C5FD" fontFamily="DM Sans, sans-serif">Primary</text>
+        <line x1="58" y1="83" x2="68" y2="83" stroke="#34D399" strokeWidth="1.5"/>
+        <text x="70" y="85" fontSize="5.5" fill="#6EE7B7" fontFamily="DM Sans, sans-serif">Secondary</text>
+      </g>
+
+      {/* ══ 4. IMMUNE CELLS + ANTIBODY — lower right ═════════════ */}
+      <g transform="translate(474, 370)">
+        {/* Label */}
+        <rect x="-4" y="-14" width="90" height="14" rx="7"
+          fill="rgba(244,114,182,0.16)" stroke="rgba(244,114,182,0.32)" strokeWidth="0.8"/>
+        <text x="41" y="-4" fontSize="6.5" fill="#F9A8D4" textAnchor="middle"
+          fontFamily="DM Sans, sans-serif" fontWeight="600" letterSpacing="0.5">IMMUNOLOGY</text>
+        {/* B-lymphocyte */}
+        <circle cx="22" cy="32" r="18" stroke="#F472B6" strokeWidth="1.3" fill="rgba(244,114,182,0.08)"/>
+        <line x1="40" y1="32" x2="45" y2="32" stroke="#F472B6" strokeWidth="1" opacity="0.5"/>
+        <line x1="37" y1="19" x2="41" y2="15" stroke="#F472B6" strokeWidth="1" opacity="0.5"/>
+        <line x1="27" y1="14" x2="27" y2="9"  stroke="#F472B6" strokeWidth="1" opacity="0.5"/>
+        <line x1="14" y1="19" x2="10" y2="15" stroke="#F472B6" strokeWidth="1" opacity="0.5"/>
+        <line x1="4"  y1="32" x2="-1" y2="32" stroke="#F472B6" strokeWidth="1" opacity="0.5"/>
+        <line x1="14" y1="45" x2="10" y2="49" stroke="#F472B6" strokeWidth="1" opacity="0.5"/>
+        <line x1="27" y1="50" x2="27" y2="55" stroke="#F472B6" strokeWidth="1" opacity="0.5"/>
+        <line x1="37" y1="45" x2="41" y2="49" stroke="#F472B6" strokeWidth="1" opacity="0.5"/>
+        <circle cx="22" cy="32" r="9" fill="rgba(244,114,182,0.18)" stroke="#F472B6" strokeWidth="0.8"/>
+        {/* T-lymphocyte */}
+        <circle cx="68" cy="32" r="16" stroke="#E879F9" strokeWidth="1.3" fill="rgba(232,121,249,0.08)"/>
+        <line x1="84" y1="32" x2="88" y2="32" stroke="#E879F9" strokeWidth="1" opacity="0.5"/>
+        <line x1="79" y1="21" x2="83" y2="17" stroke="#E879F9" strokeWidth="1" opacity="0.5"/>
+        <line x1="68" y1="16" x2="68" y2="12" stroke="#E879F9" strokeWidth="1" opacity="0.5"/>
+        <line x1="57" y1="21" x2="53" y2="17" stroke="#E879F9" strokeWidth="1" opacity="0.5"/>
+        <line x1="52" y1="32" x2="48" y2="32" stroke="#E879F9" strokeWidth="1" opacity="0.5"/>
+        <line x1="57" y1="43" x2="53" y2="47" stroke="#E879F9" strokeWidth="1" opacity="0.5"/>
+        <circle cx="68" cy="32" r="8" fill="rgba(232,121,249,0.18)" stroke="#E879F9" strokeWidth="0.8"/>
+        {/* Y-shaped antibody */}
+        <path d="M 114,66 L 114,52 C 114,50 116,48 118,48 C 120,48 122,50 122,52 L 122,66"
+          stroke="#F472B6" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+        <rect x="112" y="64" width="12" height="5" rx="2.5"
+          fill="rgba(244,114,182,0.2)" stroke="#F472B6" strokeWidth="0.8"/>
+        <line x1="118" y1="48" x2="118" y2="42" stroke="#F472B6" strokeWidth="2.5" strokeLinecap="round"/>
+        <path d="M 118,42 C 114,36 108,30 104,24"
+          stroke="#F472B6" strokeWidth="2" fill="none" strokeLinecap="round"/>
+        <circle cx="104" cy="24" r="4" fill="rgba(244,114,182,0.25)" stroke="#F472B6" strokeWidth="1.2"/>
+        <path d="M 118,42 C 122,36 128,30 132,24"
+          stroke="#F472B6" strokeWidth="2" fill="none" strokeLinecap="round"/>
+        <circle cx="132" cy="24" r="4" fill="rgba(244,114,182,0.25)" stroke="#F472B6" strokeWidth="1.2"/>
+        {/* Antigen dots */}
+        <circle cx="26" cy="66" r="4" stroke="#FCA5A5" strokeWidth="0.8" fill="rgba(252,165,165,0.1)"/>
+        <circle cx="26" cy="66" r="1.8" fill="#FCA5A5" opacity="0.6"/>
+        <circle cx="56" cy="68" r="4" stroke="#FCA5A5" strokeWidth="0.8" fill="rgba(252,165,165,0.1)"/>
+        <circle cx="56" cy="68" r="1.8" fill="#FCA5A5" opacity="0.6"/>
+        <circle cx="80" cy="65" r="4" stroke="#FCA5A5" strokeWidth="0.8" fill="rgba(252,165,165,0.1)"/>
+        <circle cx="80" cy="65" r="1.8" fill="#FCA5A5" opacity="0.6"/>
+      </g>
+
+      {/* ══ 5. CHROMOSOME PAIR — lower left ══════════════════════ */}
+      <g transform="translate(88, 384)">
+        {/* Label */}
+        <rect x="-4" y="-14" width="90" height="14" rx="7"
+          fill="rgba(74,222,128,0.16)" stroke="rgba(74,222,128,0.32)" strokeWidth="0.8"/>
+        <text x="41" y="-4" fontSize="6.5" fill="#86EFAC" textAnchor="middle"
+          fontFamily="DM Sans, sans-serif" fontWeight="600" letterSpacing="0.5">CHROMOSOME</text>
+        {/* X-chromosome */}
+        <path d="M 16,0 Q 20,10 16,20 Q 20,30 16,40"
+          stroke="#4ADE80" strokeWidth="6.5" strokeLinecap="round" fill="none"/>
+        <path d="M 0,16 Q 10,20 20,16 Q 30,20 38,16"
+          stroke="#60A5FA" strokeWidth="6.5" strokeLinecap="round" fill="none"/>
+        <circle cx="19" cy="18" r="5.5" fill="#4ADE80" opacity="0.9"/>
+        <rect x="14" y="3"  width="5" height="3.5" rx="1.5" fill="#86EFAC" opacity="0.6"/>
+        <rect x="14" y="34" width="5" height="3.5" rx="1.5" fill="#86EFAC" opacity="0.6"/>
+        <rect x="4"  y="14" width="3.5" height="4" rx="1.5" fill="#93C5FD" opacity="0.6"/>
+        <rect x="31" y="14" width="3.5" height="4" rx="1.5" fill="#93C5FD" opacity="0.6"/>
+        {/* Y-chromosome */}
+        <path d="M 58,34 L 58,52" stroke="#34D399" strokeWidth="5.5" strokeLinecap="round"/>
+        <path d="M 58,34 Q 52,26 47,18" stroke="#34D399" strokeWidth="5.5" strokeLinecap="round"/>
+        <path d="M 58,34 Q 64,26 69,18" stroke="#34D399" strokeWidth="5.5" strokeLinecap="round"/>
+        <circle cx="58" cy="34" r="5" fill="#34D399"/>
+        <rect x="56" y="42" width="4.5" height="3" rx="1.5" fill="#6EE7B7" opacity="0.7"/>
+        {/* Base-pair snippet */}
+        <circle cx="16" cy="62" r="3" fill="#4ADE80" opacity="0.7"/>
+        <circle cx="72" cy="62" r="3" fill="#60A5FA" opacity="0.7"/>
+        <line x1="19" y1="62" x2="69" y2="62" stroke="rgba(255,255,255,0.18)" strokeWidth="1.1"/>
+        <text x="38" y="65.5" fontSize="6" fill="rgba(255,255,255,0.28)" textAnchor="middle"
+          fontFamily="monospace">A-T</text>
+        <circle cx="16" cy="76" r="3" fill="#4ADE80" opacity="0.7"/>
+        <circle cx="72" cy="76" r="3" fill="#60A5FA" opacity="0.7"/>
+        <line x1="19" y1="76" x2="69" y2="76" stroke="rgba(255,255,255,0.18)" strokeWidth="1.1"/>
+        <text x="38" y="79.5" fontSize="6" fill="rgba(255,255,255,0.28)" textAnchor="middle"
+          fontFamily="monospace">G-C</text>
+      </g>
+
+      {/* ══ 6. NEURON — left ══════════════════════════════════════ */}
+      <g transform="translate(46, 170)">
+        {/* Label */}
+        <rect x="12" y="-14" width="90" height="14" rx="7"
+          fill="rgba(167,139,250,0.16)" stroke="rgba(167,139,250,0.32)" strokeWidth="0.8"/>
+        <text x="57" y="-4" fontSize="6.5" fill="#C4B5FD" textAnchor="middle"
+          fontFamily="DM Sans, sans-serif" fontWeight="600" letterSpacing="0.5">NEUROSCIENCE</text>
+        {/* Soma */}
+        <circle cx="60" cy="62" r="20" stroke="#A78BFA" strokeWidth="1.5" fill="rgba(167,139,250,0.10)"/>
+        <circle cx="60" cy="62" r="10" fill="rgba(167,139,250,0.18)" stroke="#A78BFA" strokeWidth="0.8"/>
+        <circle cx="60" cy="62" r="4"  fill="#A78BFA" opacity="0.4"/>
+        {/* Dendrites */}
+        <path d="M 46,46 C 34,30 22,20 14,12" stroke="#A78BFA" strokeWidth="1.5" fill="none"/>
+        <path d="M 34,30 C 26,26 18,26 12,30"  stroke="#A78BFA" strokeWidth="1"   fill="none"/>
+        <path d="M 22,20 C 16,16 10,18 7,23"   stroke="#A78BFA" strokeWidth="0.9" fill="none"/>
+        <path d="M 42,62 C 28,60 16,58 8,54"   stroke="#A78BFA" strokeWidth="1.5" fill="none"/>
+        <path d="M 20,58 C 14,52 8,48 4,42"    stroke="#A78BFA" strokeWidth="1"   fill="none"/>
+        <path d="M 46,76 C 32,84 20,90 10,94"  stroke="#A78BFA" strokeWidth="1.5" fill="none"/>
+        <path d="M 28,87 C 22,93 18,100 16,108" stroke="#A78BFA" strokeWidth="0.9" fill="none"/>
+        <path d="M 58,44 C 56,30 52,18 48,8"   stroke="#A78BFA" strokeWidth="1.3" fill="none"/>
+        <path d="M 52,24 C 46,20 40,20 36,24"  stroke="#A78BFA" strokeWidth="0.9" fill="none"/>
+        {/* Axon */}
+        <path d="M 80,64 C 92,64 104,66 118,68" stroke="#60A5FA" strokeWidth="2" fill="none"/>
+        {/* Myelin sheaths */}
+        <rect x="85"  y="61" width="5" height="7" rx="2.5" fill="rgba(96,165,250,0.22)" stroke="#60A5FA" strokeWidth="0.6"/>
+        <rect x="93"  y="61" width="5" height="7" rx="2.5" fill="rgba(96,165,250,0.22)" stroke="#60A5FA" strokeWidth="0.6"/>
+        <rect x="101" y="61" width="5" height="7" rx="2.5" fill="rgba(96,165,250,0.22)" stroke="#60A5FA" strokeWidth="0.6"/>
+        {/* Axon terminals */}
+        <circle cx="118" cy="64" r="3"   fill="#60A5FA" opacity="0.7"/>
+        <circle cx="116" cy="72" r="2.5" fill="#60A5FA" opacity="0.55"/>
+        <circle cx="122" cy="70" r="2"   fill="#60A5FA" opacity="0.45"/>
+        {/* Dendrite terminal bulbs */}
+        <circle cx="14" cy="12"  r="3" fill="#A78BFA" opacity="0.65"/>
+        <circle cx="7"  cy="23"  r="3" fill="#A78BFA" opacity="0.65"/>
+        <circle cx="4"  cy="42"  r="3" fill="#A78BFA" opacity="0.65"/>
+        <circle cx="8"  cy="54"  r="3" fill="#A78BFA" opacity="0.65"/>
+        <circle cx="10" cy="94"  r="3" fill="#A78BFA" opacity="0.65"/>
+        {/* Synaptic vesicles */}
+        <circle cx="58" cy="57" r="2" fill="rgba(167,139,250,0.55)"/>
+        <circle cx="64" cy="60" r="2" fill="rgba(167,139,250,0.55)"/>
+        <circle cx="57" cy="67" r="2" fill="rgba(167,139,250,0.55)"/>
+        <circle cx="65" cy="68" r="2" fill="rgba(167,139,250,0.55)"/>
+      </g>
+
+      {/* Ambient scattered molecules */}
+      <circle cx="470" cy="55"  r="2" fill="#60A5FA" opacity="0.50"/>
+      <circle cx="514" cy="85"  r="2" fill="#34D399" opacity="0.40"/>
+      <circle cx="578" cy="170" r="2" fill="#A78BFA" opacity="0.40"/>
+      <circle cx="596" cy="342" r="2" fill="#F472B6" opacity="0.38"/>
+      <circle cx="572" cy="516" r="2" fill="#4ADE80" opacity="0.35"/>
+      <circle cx="416" cy="542" r="2" fill="#60A5FA" opacity="0.40"/>
+      <circle cx="218" cy="530" r="2" fill="#34D399" opacity="0.42"/>
+      <circle cx="94"  cy="490" r="2" fill="#A78BFA" opacity="0.38"/>
+      <circle cx="56"  cy="374" r="2" fill="#60A5FA" opacity="0.35"/>
+      <circle cx="62"  cy="134" r="2" fill="#4ADE80" opacity="0.42"/>
+      <circle cx="196" cy="78"  r="2" fill="#F472B6" opacity="0.35"/>
+      <circle cx="382" cy="42"  r="2" fill="#34D399" opacity="0.40"/>
+    </svg>
+
+    {/* ════════════════════════════════════════════════════════════
+        HTML OVERLAY CARDS (Framer Motion)
+       ════════════════════════════════════════════════════════════ */}
+
+    {/* AI Feedback Panel */}
+    <motion.div
+      className="absolute z-20 rounded-2xl p-3"
+      style={{
+        bottom: '11%', right: '1%', width: 164,
+        background: 'rgba(4,12,26,0.94)',
+        backdropFilter: 'blur(18px)',
+        border: '1px solid rgba(96,165,250,0.24)',
+        boxShadow: '0 8px 32px rgba(0,0,0,0.48), 0 0 0 1px rgba(96,165,250,0.07)'
+      }}
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: [0,-6,0] as number[] }}
+      transition={{ delay: 0.5, duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+    >
+      <div className="flex items-center gap-1.5 mb-2.5">
+        <div className="w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0"
+          style={{ background: 'rgba(14,165,233,0.22)' }}>
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <circle cx="6" cy="6" r="5" stroke="#38BDF8" strokeWidth="1.5"/>
+            <path d="M3 6L5 8L9 4" stroke="#38BDF8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </div>
+        <span className="text-[8.5px] font-bold text-sky-300 uppercase tracking-wider">AI Feedback</span>
+        <span className="ml-auto text-[8.5px] font-extrabold" style={{ color: '#34D399' }}>18/20</span>
+      </div>
+      {([
+        ['Scientific accuracy', 90, '#60A5FA', '#2DD4BF'],
+        ['Key vocabulary',      76, '#2DD4BF', '#4ADE80'],
+        ['Answer structure',    83, '#4ADE80', '#60A5FA'],
+      ] as [string,number,string,string][]).map(([label,val,c1,c2]) => (
+        <div key={label} className="mb-1.5 last:mb-0">
+          <div className="flex justify-between mb-0.5">
+            <span className="text-[7px]" style={{ color: '#94A3B8' }}>{label}</span>
+            <span className="text-[7px] font-bold" style={{ color: '#CBD5E1' }}>{val}%</span>
+          </div>
+          <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.08)' }}>
+            <div className="h-full rounded-full"
+              style={{ width:`${val}%`, background:`linear-gradient(to right,${c1},${c2})` }}/>
+          </div>
+        </div>
+      ))}
+      <div className="mt-2 pt-1.5" style={{ borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+        <p className="text-[7px] leading-snug" style={{ color: '#94A3B8' }}>
+          <span style={{ color: '#38BDF8' }}>✦</span>{' '}Add membrane transport steps
+        </p>
+        <p className="text-[7px] leading-snug mt-0.5" style={{ color: '#94A3B8' }}>
+          <span style={{ color: '#34D399' }}>✦</span>{' '}Mention ATP synthesis role
+        </p>
+      </div>
+    </motion.div>
+
+    {/* Exam Document Card */}
+    <motion.div
+      className="absolute z-20 rounded-xl p-2.5"
+      style={{
+        top: '3%', left: '33%', width: 142,
+        background: 'rgba(4,12,26,0.94)',
+        backdropFilter: 'blur(16px)',
+        border: '1px solid rgba(45,212,191,0.22)',
+        boxShadow: '0 8px 24px rgba(0,0,0,0.42)'
+      }}
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: [0,-5,0] as number[] }}
+      transition={{ delay: 0.7, duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+    >
+      <div className="flex items-center gap-1.5 mb-2">
+        <div className="w-4 h-4 rounded flex items-center justify-center flex-shrink-0"
+          style={{ background: 'rgba(45,212,191,0.18)' }}>
+          <svg width="8" height="8" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="8" height="8" rx="1.5" stroke="#2DD4BF" strokeWidth="1.2"/>
+            <path d="M2.5 5L4 6.5L7.5 3.5" stroke="#2DD4BF" strokeWidth="1.2" strokeLinecap="round"/>
+          </svg>
+        </div>
+        <span className="text-[8.5px] font-bold text-teal-300">Exam Practice</span>
+        <div className="ml-auto text-[6.5px] px-1.5 py-0.5 rounded-full font-semibold"
+          style={{ background: 'rgba(74,222,128,0.15)', color: '#4ADE80' }}>Bac 2024</div>
+      </div>
+      <div className="space-y-1.5">
+        {[true,true,false].map((done,i) => (
+          <div key={i} className="flex items-center gap-1.5">
+            <div className="w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0"
+              style={{ background: done ? 'rgba(52,211,153,0.2)' : 'rgba(251,191,36,0.15)' }}>
+              {done
+                ? <svg width="7" height="7" viewBox="0 0 8 8" fill="none"><path d="M1.5 4L3 5.5L6.5 2" stroke="#34D399" strokeWidth="1.3" strokeLinecap="round"/></svg>
+                : <svg width="7" height="7" viewBox="0 0 8 8" fill="none"><path d="M2 4L6 4" stroke="#FBBF24" strokeWidth="1.5" strokeLinecap="round"/></svg>
+              }
+            </div>
+            <div className="flex-1 h-1.5 rounded-full" style={{ background: 'rgba(255,255,255,0.07)' }}>
+              <div className="h-full rounded-full"
+                style={{ width: done ? '100%' : '60%', background: done ? 'rgba(52,211,153,0.5)' : 'rgba(251,191,36,0.4)' }}/>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center gap-1 mt-2 pt-1.5"
+        style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <span className="text-[7px] font-bold" style={{ color: '#34D399' }}>Score: 17/20</span>
+        <span className="ml-auto text-[6.5px]" style={{ color: '#475569' }}>Official Style</span>
+      </div>
+    </motion.div>
+
+    {/* Progress Card */}
+    <motion.div
+      className="absolute z-20 rounded-xl p-2.5"
+      style={{
+        top: '21%', left: '0%', width: 116,
+        background: 'rgba(4,12,26,0.92)',
+        backdropFilter: 'blur(14px)',
+        border: '1px solid rgba(167,139,250,0.22)',
+        boxShadow: '0 6px 20px rgba(0,0,0,0.40)'
+      }}
+      initial={{ opacity: 0, x: -10 }}
+      animate={{ opacity: 1, y: [0,-4,0] as number[] }}
+      transition={{ delay: 0.9, duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+    >
+      <p className="text-[7px] font-bold uppercase tracking-wide mb-1.5" style={{ color: '#A78BFA' }}>
+        Your Progress
+      </p>
+      {([
+        ['Genetics',     88, '#4ADE80'],
+        ['Immunology',   74, '#F472B6'],
+        ['Cell Biology', 78, '#60A5FA'],
+        ['Neuroscience', 66, '#A78BFA'],
+        ['Ecology',      60, '#34D399'],
+      ] as [string,number,string][]).map(([label,val,c]) => (
+        <div key={label} className="mb-1 last:mb-0">
+          <div className="flex justify-between mb-0.5">
+            <span className="text-[6.5px]" style={{ color: '#64748B' }}>{label}</span>
+            <span className="text-[6.5px] font-bold" style={{ color: '#94A3B8' }}>{val}%</span>
+          </div>
+          <div className="h-1 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.06)' }}>
+            <div className="h-full rounded-full" style={{ width:`${val}%`, background: c }}/>
+          </div>
+        </div>
+      ))}
+    </motion.div>
+
+    {/* Achievement Badge */}
+    <motion.div
+      className="absolute z-20 rounded-xl flex items-center gap-2 px-2.5 py-2"
+      style={{
+        bottom: '20%', left: '0%',
+        background: 'rgba(4,12,26,0.92)',
+        backdropFilter: 'blur(14px)',
+        border: '1px solid rgba(251,191,36,0.25)',
+        boxShadow: '0 6px 16px rgba(0,0,0,0.34)'
+      }}
+      animate={{ y:[0,-6,0] as number[], scale:[1,1.03,1] as number[] }}
+      transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1.8 }}
+    >
+      <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
+        style={{ background: 'rgba(251,191,36,0.15)' }}>
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 2L12.4 7.5L18.5 8.2L14 12.5L15.3 18.5L10 15.5L4.7 18.5L6 12.5L1.5 8.2L7.6 7.5Z"
+            fill="#FBBF24" stroke="#F59E0B" strokeWidth="0.7"/>
+        </svg>
+      </div>
+      <div>
+        <p className="text-[8px] font-bold leading-none" style={{ color: '#E2E8F0' }}>Achievement</p>
+        <p className="text-[7.5px] leading-none mt-0.5" style={{ color: '#FBBF24' }}>Biology Expert 🎓</p>
+      </div>
+    </motion.div>
+
+  </div>
+);
 const Hero = () => {
   const [, navigate] = useLocation();
   const { t } = useLang();
