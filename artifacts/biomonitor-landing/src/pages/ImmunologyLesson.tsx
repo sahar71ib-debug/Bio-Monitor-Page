@@ -1520,6 +1520,61 @@ const ExamPracticeQuestions = () => {
   );
 };
 
+/* ─────────────────── DOCUMENT ANALYSIS SCORING ─────────────────── */
+
+interface DocScores {
+  correctType: boolean;
+  wrongType: boolean;
+  hasZero: boolean;
+  has35: boolean;
+  hasIncrease: boolean;
+  c2Pass: boolean;
+  c3Pass: boolean;
+  c1: number;
+  c2: number;
+  c3: number;
+  total: number;
+}
+
+const DOC_MODEL_ANSWER =
+  'This is a humoral specific immune response. The graph shows that after the first antigen exposure, the antibody concentration increases from 0 a.u. to 35 a.u. Antibodies are the effector molecules of the humoral immune response.';
+
+function scoreDocAnswer(text: string): DocScores {
+  const t = text.toLowerCase();
+
+  const correctType =
+    t.includes('humoral') ||
+    t.includes('humorale') ||
+    t.includes('humoraux');
+
+  const wrongType =
+    !correctType &&
+    (t.includes('cell') || t.includes('cellul') || t.includes('innate') ||
+     t.includes('innée') || t.includes('non spéc') || t.includes('cytotox'));
+
+  const hasZero    = /\b0\b/.test(t) || t.includes('zéro') || t.includes('zero');
+  const has35      = t.includes('35');
+  const hasIncrease =
+    t.includes('increas') || t.includes('augment') || t.includes('rise') ||
+    t.includes('rises') || t.includes('rose') || t.includes('croît') ||
+    t.includes('croit') || t.includes('hausse') || t.includes('monte');
+
+  const c2Pass = hasZero && has35 && hasIncrease;
+
+  const c3Pass =
+    (t.includes('antibod') || t.includes('anticorp') || t.includes('immunoglobulin')) &&
+    (t.includes('effector') || t.includes('effecteur') || t.includes('molecule') ||
+     t.includes('molécule') || t.includes('produc') || t.includes('sécrét') ||
+     t.includes('secret'));
+
+  const c1 = wrongType ? 0 : correctType ? 0.5 : 0;
+  const c2 = wrongType ? 0 : c2Pass ? 1 : 0;
+  const c3 = wrongType ? 0 : c3Pass ? 0.5 : 0;
+  const total = Math.round((c1 + c2 + c3) * 10) / 10;
+
+  return { correctType, wrongType, hasZero, has35, hasIncrease, c2Pass, c3Pass, c1, c2, c3, total };
+}
+
 /* ─────────────────── MAIN PAGE ─────────────────── */
 
 const ImmunologyLesson = () => {
