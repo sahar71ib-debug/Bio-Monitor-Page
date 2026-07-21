@@ -2411,9 +2411,9 @@ const ImmunologyLesson = () => {
                 <div className="flex items-start gap-2.5">
                   <div className="h-5 w-5 rounded-full bg-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><span className="text-white text-xs font-bold">Q</span></div>
                   <div>
-                    <p className="text-sm font-semibold text-emerald-900 leading-snug">Specify the type of specific immune response revealed by the graph. Justify your answer using information from the graph.</p>
+                    <p className="text-sm font-semibold text-emerald-900 leading-snug">Indicate the type of specific immune response revealed by the graph. Justify your answer using information from the graph.</p>
                     <div className="flex flex-wrap items-center gap-2 mt-1.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-700/15 text-emerald-800 border border-emerald-300">Action verbs: Specify · Justify</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-700/15 text-emerald-800 border border-emerald-300">Action verbs: Indicate · Justify</span>
                       <span className="text-[10px] font-semibold text-emerald-700">2 marks</span>
                     </div>
                   </div>
@@ -2511,7 +2511,7 @@ const ImmunologyLesson = () => {
                     <div className="rounded-2xl border border-border/50 bg-white shadow-sm overflow-hidden">
                       <div className="px-5 py-3 border-b border-border/30 bg-emerald-50 flex items-center justify-between">
                         <span className="text-sm font-bold text-emerald-800">Marking Rubric — {docScores.total} / 2</span>
-                        <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">Specify + Justify</span>
+                        <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">Indicate + Justify</span>
                       </div>
                       <div className="divide-y divide-border/20">
                         {([
