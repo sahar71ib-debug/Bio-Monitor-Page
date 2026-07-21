@@ -2373,8 +2373,12 @@ const ImmunologyLesson = () => {
                   ))}
                 </div>
               </div>
-              <div className="mb-5 rounded-xl bg-purple-50/40 border border-purple-100 p-3 overflow-x-auto">
-                <CellMediatedDiagram />
+              <div className="mb-5 rounded-xl border border-purple-100 overflow-hidden">
+                <img
+                  src="/images/cell-mediated-immune-response.png"
+                  alt="Cell-Mediated Immune Response — Activation of T8 Cytotoxic Lymphocytes and Elimination of Infected Cells"
+                  className="w-full h-auto block"
+                />
               </div>
               <div className="grid sm:grid-cols-2 gap-3 mb-5">
                 <div className="rounded-xl border border-sky-200 bg-sky-50 p-4">
