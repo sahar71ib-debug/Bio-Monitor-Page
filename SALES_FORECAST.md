@@ -32,7 +32,7 @@ All projections are built on conservative bottom-up estimates derived from the L
 | Q4 (Jul–Sep) — off-season | 1,500 | 140 | 3 | $950 | $2,400 |
 | **Year 1 Total** | | | | | **~$10,950** |
 
-### Year 2 — Grade 9 + Teacher Dashboard + Mobile App
+### Year 2 — Grade 9 Expansion + Mobile App
 
 | Quarter | MAU | Paying Students | Institutional Contracts | MRR (end of quarter) | Quarterly Revenue |
 |---|---|---|---|---|---|
@@ -103,7 +103,7 @@ Lebanese Biology exam preparation follows a predictable academic calendar:
 | Customer Acquisition Cost (CAC) — organic (target) | < $3 |
 | Customer Acquisition Cost (CAC) — paid (target) | < $8 |
 | Customer Lifetime Value (LTV) — student (7-month avg) | ~$30 (monthly) / $40 (annual) |
-| LTV : CAC ratio (target) | > 5:1 |
+| LTV : CAC ratio (target) | > 5:1 (blended/organic); paid-channel ratio is closer to 4–5:1 at CAC < $8 and LTV ~$30–40 |
 | Gross Margin (SaaS, excl. AI API costs) | ~75–82% |
 
 ---

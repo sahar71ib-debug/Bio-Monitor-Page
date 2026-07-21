@@ -82,10 +82,15 @@ Immunology is one of the highest-weight topics in the Grade 12 Biology Baccalaur
 | Free | 3,000 | — | 0 | $0 | $0 |
 | Student Monthly | 3,000 | 8% | 240 | $4.99 | $1,198 |
 | Student Annual | 3,000 | 5% | 150 | $3.33 | $500 |
+| Student + Tutor | — | — | — | — | not yet modeled (see note) |
 | Institutional | 5 contracts | — | 5 | $41.58 avg | $208 |
 | **Total** | | | | | **~$1,906 MRR** |
 
-> Year 1 target MRR range: $1,500–$3,000. Year 2 target (with Grade 9 + teacher dashboard): $6,000–$10,000 MRR.
+> Year 1 target MRR range: $1,500–$3,000. Year 2 target (with Grade 9 + mobile app): $6,000–$10,000 MRR.
+
+> **Note — conversion rates:** The 8% (Monthly) and 5% (Annual) figures above reflect peak exam-season behaviour (approximately Q3, March–May). The annual-average freemium conversion across the full year is modeled at 8–10% in the Sales Forecast. The two figures describe different points in the seasonal cycle, not conflicting estimates.
+
+> **Note — Student + Tutor tier:** This tier is defined in §3 above but is not yet modeled in revenue projections. It will be incorporated once the teacher-dashboard feature (Phase 2) is live and adoption data is available.
 
 ---
 

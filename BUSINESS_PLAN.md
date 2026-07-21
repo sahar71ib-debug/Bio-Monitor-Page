@@ -35,6 +35,7 @@ BioMonitor AI delivers the following in one integrated platform:
 - **Visual Lessons** — step-by-step pathway animations, labeled diagrams, and illustrated biology concepts aligned to each official learning objective
 - **Interactive Quiz** — multiple-choice questions with instant feedback and explanations
 - **Document Analysis Practice** — graph- and document-based questions that mirror official exam format
+- **Official Exam Practice** — a sequential two-question practice flow that mirrors official exam timing and format, with draft autosave and the same rubric-based AI correction used elsewhere on the platform
 - **AI Answer Correction** — rubric-based keyword detection that scores written answers against official marking criteria and returns actionable, criterion-level feedback
 - **Action-Verb Guidance** — embedded tips that teach students what *indicate*, *justify*, *explain*, *compare*, and *show* require in an answer
 - **AI Tutor** — conversational assistance for concept clarification
@@ -65,7 +66,7 @@ BioMonitor AI delivers the following in one integrated platform:
 - Lebanese students increasingly rely on digital tools after school-disruption periods (2019 economic crisis, COVID-19, 2020 Beirut explosion)
 - Mobile-first internet adoption is high among Lebanese 16–18-year-olds
 - Demand for structured, rubric-aligned exam prep tools is unmet; the closest competitors are static PDF repositories and general-purpose tutoring videos
-- AI-powered tutoring is a globally growing segment projected to exceed $10B by 2030
+- AI-powered tutoring is a fast-growing global category, driven by rising demand for personalised, curriculum-aligned learning support
 
 ### 4.4 Competitive Landscape
 
@@ -148,7 +149,7 @@ BioMonitor AI delivers the following in one integrated platform:
 
 | Metric | Phase 1 Target | Phase 2 Target |
 |---|---|---|
-| Monthly Active Users (MAU) | 500 | 5,000 |
+| Monthly Active Users (MAU) | 500 | 3,000 (peak, exam season) |
 | Lesson completion rate | > 60% | > 65% |
 | Answer submission rate (doc analysis) | > 40% of lesson completers | > 50% |
 | Subscription conversion (freemium → paid) | — | 8–12% |
