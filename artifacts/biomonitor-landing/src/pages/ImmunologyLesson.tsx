@@ -2711,13 +2711,13 @@ const ImmunologyLesson = () => {
               <div className="rounded-2xl border-l-4 border-amber-500 bg-white border border-border/50 shadow-sm overflow-hidden">
                 <div className="bg-amber-50 px-5 py-3 border-b border-amber-100 flex items-center gap-2">
                   <div className="h-6 w-6 rounded-lg bg-amber-500 flex items-center justify-center shrink-0"><Lightbulb className="h-3.5 w-3.5 text-white" /></div>
-                  <p className="text-sm font-bold text-amber-900">Official Exam Tip: <span className="italic">Show</span></p>
+                  <p className="text-sm font-bold text-amber-900">Official Exam Tip: <span className="italic">Indicate &amp; Justify</span></p>
                 </div>
                 <div className="p-5">
-                  <p className="text-sm text-foreground/80 leading-relaxed mb-4">To <strong>show</strong>, use data from the document as direct evidence to demonstrate that a statement is true. Quote or cite specific values — do not just restate the claim.</p>
+                  <p className="text-sm text-foreground/80 leading-relaxed mb-4"><strong>Indicate</strong> means state a fact directly and precisely from the document — one clear sentence, no explanation needed. <strong>Justify</strong> means back up that statement with evidence or biological reasoning from the document.</p>
                   <div className="grid sm:grid-cols-2 gap-3">
-                    <div className="rounded-xl border border-red-200 bg-red-50 p-3"><p className="text-xs font-bold text-red-700 uppercase tracking-wide mb-1.5">❌ Weak answer</p><p className="text-sm text-foreground/70 italic">"The graph shows that the secondary response is stronger."</p></div>
-                    <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3"><p className="text-xs font-bold text-emerald-700 uppercase tracking-wide mb-1.5">✓ Improved answer</p><p className="text-sm text-foreground/80 leading-snug">"The graph shows that the secondary antibody level reaches 120 a.u., compared to 40 a.u. in the primary response, demonstrating a stronger and faster immune reaction."</p></div>
+                    <div className="rounded-xl border border-red-200 bg-red-50 p-3"><p className="text-xs font-bold text-red-700 uppercase tracking-wide mb-1.5">❌ Weak answer</p><p className="text-sm text-foreground/70 italic">"It is a secondary response because it is stronger."</p></div>
+                    <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3"><p className="text-xs font-bold text-emerald-700 uppercase tracking-wide mb-1.5">✓ Improved answer</p><p className="text-sm text-foreground/80 leading-snug">"This is a secondary humoral immune response. The graph shows a faster onset and a peak antibody level of 120 a.u. — three times higher than the primary response — indicating prior sensitisation to the antigen."</p></div>
                   </div>
                 </div>
               </div>
